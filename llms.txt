@@ -95,4 +95,5 @@ Guides written by the Pomi developer: 17 Turkish and 13 English articles. Full t
 ## Optional
 
 - [Privacy Policy](https://pomifocus.com/privacy.html)
+- [Política de Privacidade (LGPD, pt-BR)](https://pomifocus.com/pt/privacidade.html)
 - [Terms of Use](https://pomifocus.com/terms.html)
