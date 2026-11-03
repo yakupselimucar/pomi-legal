@@ -15,6 +15,7 @@ python3 .github/blog-tools/build_blog.py
 | `posts_students.py` | TR: sınav planı, telefon, çalışma teknikleri, Forest alternatifleri |
 | `posts_product.py` | TR: Pomi rehberi, fetih haritası, oyunlaştırma |
 | `posts_en.py` | EN çiftler (hreflang ile TR'ye bağlı) |
+| `posts_pt.py` + `posts_pt_*.py` | pt-BR yazılar: İngilizce çiftlerin birebir çevirisi değil, Brezilya'ya yerelleştirilmiş sürümleri (hreflang tr/en/pt-BR) |
 | `brand_mark.py` | Ana sayfadaki `pomi(1)` logosunun statik SVG hâli; index.html'deki ızgara değişirse yeniden üret |
 
 ## Yeni yazı eklemek
@@ -24,6 +25,18 @@ python3 .github/blog-tools/build_blog.py
 3. Commit + push; Search Console ve Bing'de sitemap'i yeniden gönder.
 
 Elle düzenlenmiş HTML'ler betik çalışınca ezilir; içerik değişikliği her zaman `posts_*.py` üzerinden yapılmalı.
+
+## Portekizce (pt-BR) yazılar
+
+`pt` yazıların `pair` alanı **Türkçe** yazının slug'ıdır (hreflang grubu buradan kurulur); `lang="pt"`, `section` Portekizce ("Básico", "Guia", "Comparação", "Estudantes", "Pomi"). Betik `blog/pt.html` dizinini, hreflang üçlüsünü (tr/en/pt-BR, x-default = EN) ve `llms`/sitemap girdilerini üretir.
+
+Yerelleştirme kuralları (çeviri değil uyarlama):
+- Sınav/öğrenci bağlamı: Enem, vestibular, concurso, OAB, residência, TCC, simulado, "questões de provas anteriores"; YKS/KPSS gibi Türkiye'ye özgü şeyler yazma.
+- Fetih haritası: Brezilya'da **27 estado**, kullanıcı "şehir" değil "estado" seçer, Brezilya'nın Türkiye'den ayrı bir ligi var. "81 şehir" yalnızca TR/EN yazılarda geçer.
+- Mağaza bağlantıları BR storefront (`IOS_PT`, `ANDROID_PT`); destek/hakkında bağlantıları `?lang=pt`.
+- İç bağlantılar pt slug'larına gider; yazı gövdesinde `@@IOS@@`/`@@ANDROID@@` yer tutucusu kullan (yüzde işareti biçimlendirmesi değil).
+- Rakip uygulama verileri "setembro de 2026" tarihli; güncelleme yapılırsa üç dilde birlikte.
+- Açılış sayfaları (`landing_content.py`): pt sürümleri `/timer-pomodoro/` ve `/estudar-junto/`; `pair` = TR sayfanın slug'ı, hreflang dörtlüsü (tr/en/pt-BR/x-default) otomatik. Zamanlayıcı metinleri `TIMER_UI["pt"]`.
 
 ## Kurallar
 

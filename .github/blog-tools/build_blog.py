@@ -5,6 +5,7 @@ posts*.py modüllerindeki içerikten şunları üretir:
   blog/<slug>.html   her yazı (BlogPosting + BreadcrumbList + FAQPage [+ ItemList] JSON-LD)
   blog/index.html    Türkçe dizin (kategori gruplu)
   blog/en.html       İngilizce dizin
+  blog/pt.html       Brezilya Portekizcesi dizin
   blog/feed.xml      RSS
   sitemap.xml        kök sitemap (statik sayfalar + tüm yazılar)
   llms-full.txt      tüm yazıların düz metni (yapay zeka botları için)
@@ -15,13 +16,14 @@ posts*.py modüllerindeki içerikten şunları üretir:
 Neden tek betik: yeni yazı eklenince sitemap/llms/feed'in elle güncellenmesi
 unutuluyordu; her şey tek kaynaktan türeyince tutarsızlık kalmıyor.
 """
-import json, html, os, re, sys
+import json, html, os, re, sys, unicodedata
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(__file__))
 from brand_mark import BRAND_SVG
-import posts, posts_technique, posts_students, posts_product, posts_en, landing_content
+import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, landing_content
 
-POSTS = posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS + posts_en.POSTS
+POSTS = (posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS
+         + posts_en.POSTS + posts_pt.POSTS)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "blog")
@@ -31,6 +33,18 @@ LOGO = "https://play-lh.googleusercontent.com/WaWFwXR226D_Io_QAYJtJhSvobvVXbsYmC
 IOS = "https://apps.apple.com/tr/app/id6784132034"
 ANDROID = "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi"
 RELATED_MAX = 3
+
+# Üç dil: tr (birincil), en, pt-BR. Çeviri grubu anahtarı Türkçe yazının slug'ıdır
+# (en ve pt yazıların `pair` alanı Türkçe slug'ı gösterir).
+LANGS = ["tr", "en", "pt"]
+HTML_LANG = {"tr": "tr", "en": "en", "pt": "pt-BR"}    # <html lang>, hreflang, inLanguage
+OG_LOCALE = {"tr": "tr_TR", "en": "en_US", "pt": "pt_BR"}
+# Brezilya mağazası: index.html'deki STORE.pt ile aynı olmalı.
+IOS_PT = "https://apps.apple.com/br/app/id6784132034?l=pt-BR"
+ANDROID_PT = "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&hl=pt_BR&gl=BR"
+STORES = {"tr": (IOS, ANDROID), "en": (IOS, ANDROID), "pt": (IOS_PT, ANDROID_PT)}
+HOME_REL = {"tr": "../", "en": "../en/", "pt": "../pt/"}   # blog/ ve açılış sayfalarından bakınca
+BLOG_FILE = {"tr": "", "en": "en.html", "pt": "pt.html"}
 
 # Ana sayfa (index.html) ile birebir aynı favicon.
 FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' rx='3' fill='%23FBF4E4'/><rect x='7' y='2' width='2' height='2' fill='%2346C39A'/><rect x='5' y='3' width='6' height='2' fill='%2346C39A'/><rect x='3' y='5' width='10' height='8' fill='%2327223D'/><rect x='4' y='6' width='8' height='6' fill='%23E8455B'/><rect x='5' y='7' width='2' height='1' fill='%23FF7A8C'/><rect x='6' y='9' width='1' height='1' fill='%2327223D'/><rect x='9' y='9' width='1' height='1' fill='%2327223D'/></svg>"
@@ -44,7 +58,7 @@ T = {
              ios="App Store", android="Google Play",
              disclosure="Şeffaflık notu: Bu yazı Pomi'nin geliştiricisi tarafından yazıldı. Diğer uygulamalarla ilgili bilgiler yazının yayımlandığı tarihte herkese açık mağaza sayfalarına dayanır; fiyat ve özellikler değişebilir. Bir hata görürsen <a href=\"mailto:support@pomifocus.com\">yaz</a>, düzeltelim.",
              copyright="© 2026 Pomi — Yakup Selim Uçar tarafından geliştirildi · Konya, Türkiye", privacy="Gizlilik", terms="Şartlar",
-             other_lang="Read in English", blog_title="Pomi Blog · Odak, Pomodoro ve birlikte çalışma",
+             switch_to="Türkçe oku", blog_title="Pomi Blog · Odak, Pomodoro ve birlikte çalışma",
              blog_desc="Pomodoro tekniği, odaklanma araçları ve öğrenciler için verimlilik rehberleri. Pomi ekibinden kısa, kaynaklı yazılar.",
              blog_h1="Odak üzerine <span class=\"accent\">kısa yazılar</span>",
              blog_lead="Pomodoro tekniği, odaklanma uygulamaları ve birlikte ders çalışma üzerine rehberler. Süslü sözler yok; denenmiş yöntemler ve dürüst karşılaştırmalar.",
@@ -59,37 +73,84 @@ T = {
              ios="App Store", android="Google Play",
              disclosure="Transparency note: This article was written by the developer of Pomi. Information about other apps is based on their public store listings at the time of publishing; prices and features may change. Spotted a mistake? <a href=\"mailto:support@pomifocus.com\">Email us</a> and we will fix it.",
              copyright="© 2026 Pomi — developed by Yakup Selim Uçar · Konya, Türkiye", privacy="Privacy", terms="Terms",
-             other_lang="Türkçe oku", blog_title="Pomi Blog · Focus, Pomodoro and studying together",
+             switch_to="Read in English", blog_title="Pomi Blog · Focus, Pomodoro and studying together",
              blog_desc="Guides on the Pomodoro technique, focus apps and productivity for students. Short, sourced articles from the Pomi team.",
              blog_h1="Short reads on <span class=\"accent\">focus</span>",
              blog_lead="Guides on the Pomodoro technique, focus apps and studying together. No fluff; tested methods and honest comparisons.",
              count="articles", rss="RSS", all_posts="All articles", maker="Maker",
              nav_timer="Pomodoro timer", timer_href="/pomodoro-timer/",
              library="Study together", library_href="/study-together/"),
+  "pt": dict(skip="Ir para o conteúdo", home="Início", blog="Blog", support="Suporte", get="Baixar o app",
+             nav_how="Como funciona", nav_features="Recursos", nav_conquest="Conquista", nav_collection="Coleção",
+             nav_aria="Seções", by="Por", updated="Atualizado em", read="min de leitura",
+             tldr="Resposta rápida", faq="Perguntas frequentes", related="Continue lendo", sources="Fontes",
+             cta_h="Experimente o Pomi de graça", cta_p="Sem anúncios e funciona offline. No iPhone, iPad e Android.",
+             ios="App Store", android="Google Play",
+             disclosure="Nota de transparência: este artigo foi escrito pelo desenvolvedor do Pomi. As informações sobre outros apps se baseiam nas páginas públicas das lojas na data de publicação; preços e recursos podem mudar. Encontrou um erro? <a href=\"mailto:support@pomifocus.com\">Escreva para a gente</a> e vamos corrigir.",
+             copyright="© 2026 Pomi — desenvolvido por Yakup Selim Uçar · Konya, Turquia", privacy="Privacidade", terms="Termos",
+             switch_to="Ler em português", blog_title="Blog do Pomi · Foco, Pomodoro e estudo em grupo",
+             blog_desc="Guias sobre a técnica Pomodoro, apps de foco e produtividade para estudantes. Textos curtos e com fontes, feitos pela equipe do Pomi.",
+             blog_h1="Leituras rápidas sobre <span class=\"accent\">foco</span>",
+             blog_lead="Guias sobre a técnica Pomodoro, apps de foco e estudo em grupo. Sem enrolação: métodos testados e comparações honestas.",
+             count="artigos", rss="RSS", all_posts="Todos os artigos", maker="Criador",
+             nav_timer="Timer Pomodoro", timer_href="/timer-pomodoro/",
+             library="Estudar junto", library_href="/estudar-junto/"),
 }
 
 # Dizin sayfasında kategori sırası (burada olmayanlar sona eklenir).
 SECTION_ORDER = {
   "tr": ["Temel bilgi", "Rehber", "Karşılaştırma", "Öğrenciler", "Pomi"],
   "en": ["Basics", "Guide", "Comparison", "Students", "Pomi"],
+  "pt": ["Básico", "Guia", "Comparação", "Estudantes", "Pomi"],
 }
 
-def nav(lang, current, alt_href=None, base="./"):
+def group_key(p):
+    """Çeviri grubu: Türkçe yazının slug'ı."""
+    return p["slug"] if p["lang"] == "tr" else p.get("pair", p["slug"])
+
+def siblings(p, all_posts):
+    """Aynı yazının diğer dillerdeki sürümleri: {lang: post}."""
+    k = group_key(p)
+    return {q["lang"]: q for q in all_posts if q is not p and group_key(q) == k}
+
+def blog_href(lang, base="./"):
+    return base + BLOG_FILE[lang]
+
+def blog_url(lang):
+    return BLOG + BLOG_FILE[lang]
+
+def x_default_url(p, sibs):
+    """x-default: İngilizce sürüm varsa o, yoksa Türkçe."""
+    group = {**sibs, p["lang"]: p}
+    q = group.get("en") or group.get("tr") or p
+    return BLOG + q["slug"] + ".html"
+
+def switch_link(lang, href):
+    """Başka dile geçiş bağlantısı; tercihi de hatırlatır (ana sayfa dili buna bakar)."""
+    return (f'<a href="{href}" hreflang="{HTML_LANG[lang]}" lang="{HTML_LANG[lang]}" '
+            f'onclick="try{{localStorage.setItem(\'pomi-lang\',\'{lang}\')}}catch(e){{}}">{T[lang]["switch_to"]}</a>')
+
+def nav(lang, current, alts=None, base="./"):
     """Ana sayfayla (index.html) birebir aynı üst bar.
 
     Neden: blogdan ana sayfaya geçerken bar'ın değişmesi ayrı bir siteye
     gidilmiş hissi veriyordu. Bölüm linkleri ../#… ile ana sayfaya döner.
-    alt_href: dil düğmesinin gideceği karşı dildeki sayfa.
+    alts: {dil: href} — bu sayfanın diğer dillerdeki karşılığı. Karşılığı olmayan
+    dil, o dilin blog dizinine gider.
     base: blog dizinine göreli yol (açılış sayfalarında "../blog/").
     """
     t = T[lang]
-    other = "en" if lang == "tr" else "tr"
-    home = "../en/" if lang == "en" else "../"   # en/ statik İngilizce ana sayfa
-    if alt_href is None:
-        alt_href = "en.html" if lang == "tr" else "./"
-    pill = {lang: f'<a class="lang-btn active" href="#" aria-current="true">{lang.upper()}</a>',
-            other: f'<a class="lang-btn" href="{alt_href}" hreflang="{other}" '
-                   f'onclick="try{{localStorage.setItem(\'pomi-lang\',\'{other}\')}}catch(e){{}}">{other.upper()}</a>'}
+    home = HOME_REL[lang]   # en/ ve pt/ statik ana sayfalar
+    alts = alts or {}
+    pill = []
+    for l in LANGS:
+        if l == lang:
+            pill.append(f'<a class="lang-btn active" href="#" aria-current="true">{l.upper()}</a>')
+        else:
+            pill.append(f'<a class="lang-btn" href="{alts.get(l, blog_href(l, base))}" hreflang="{HTML_LANG[l]}" '
+                        f'onclick="try{{localStorage.setItem(\'pomi-lang\',\'{l}\')}}catch(e){{}}">{l.upper()}</a>')
+    pill_html = "\n        ".join(pill)
+    q = "" if lang != "pt" else "?lang=pt"   # destek/yapımcı sayfaları üç dilli; dili URL'den alır
     return f"""  <a class="skip" href="#main">{t['skip']}</a>
   <header class="nav">
     <div class="wrap">
@@ -99,13 +160,12 @@ def nav(lang, current, alt_href=None, base="./"):
         <a href="{home}#features">{t['nav_features']}</a>
         <a href="{home}#conquest">{t['nav_conquest']}</a>
         <a href="{t['timer_href']}"{' aria-current="page"' if current=='timer' else ''}>{t['nav_timer']}</a>
-        <a href="{base}{'' if lang=='tr' else 'en.html'}"{' aria-current="page"' if current=='blog' else ''}>{t['blog']}</a>
-        <a href="../about.html">{t['maker']}</a>
-        <a href="../support.html">{t['support']}</a>
+        <a href="{blog_href(lang, base)}"{' aria-current="page"' if current=='blog' else ''}>{t['blog']}</a>
+        <a href="../about.html{q}">{t['maker']}</a>
+        <a href="../support.html{q}">{t['support']}</a>
       </nav>
       <div class="lang" role="group" aria-label="Dil / Language">
-        {pill['tr']}
-        {pill['en']}
+        {pill_html}
       </div>
       <a class="btn btn-primary btn-sm" href="{home}#get">{t['get']}</a>
     </div>
@@ -114,20 +174,22 @@ def nav(lang, current, alt_href=None, base="./"):
 
 def footer(lang, base=""):
     t = T[lang]
+    q = "" if lang != "pt" else "?lang=pt"
+    privacy = "../pt/privacidade.html" if lang == "pt" else "../privacy.html"   # pt'nin statik LGPD sayfası var
     return f"""  <footer class="site">
     <div class="wrap">
       <span>{t['copyright']}</span>
       <span class="fl">
-        <a href="../privacy.html">{t['privacy']}</a>
-        <a href="../terms.html">{t['terms']}</a>
-        <a href="../support.html">{t['support']}</a>
+        <a href="{privacy}">{t['privacy']}</a>
+        <a href="../terms.html{q}">{t['terms']}</a>
+        <a href="../support.html{q}">{t['support']}</a>
         <a href="{t['timer_href']}">{t['nav_timer']}</a>
         <a href="{t['library_href']}">{t['library']}</a>
-        <a href="../about.html">{t['maker']}</a>
+        <a href="../about.html{q}">{t['maker']}</a>
         <a href="{base}feed.xml">{t['rss']}</a>
         <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>
         <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a>
-        <a href="https://apps.apple.com/tr/app/id6784132034" rel="noopener">App Store</a>
+        <a href="{STORES[lang][0]}" rel="noopener">App Store</a>
       </span>
     </div>
   </footer>
@@ -135,7 +197,7 @@ def footer(lang, base=""):
 
 def head_common(title, desc, url, lang, extra="", base=""):
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{HTML_LANG[lang]}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -150,7 +212,7 @@ def head_common(title, desc, url, lang, extra="", base=""):
   <meta property="og:description" content="{html.escape(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{LOGO}" />
-  <meta property="og:locale" content="{'tr_TR' if lang=='tr' else 'en_US'}" />
+  <meta property="og:locale" content="{OG_LOCALE[lang]}" />
   <meta name="twitter:card" content="summary" />
 {extra}  <link rel="icon" href="{FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -188,12 +250,16 @@ def card(q, t, with_meta=False, base=""):
 def post_page(p, all_posts):
     lang = p["lang"]; t = T[lang]
     url = BLOG + p["slug"] + ".html"
-    alt = next((q for q in all_posts if q.get("pair") and q["pair"] == p["slug"]), None)
+    sibs = siblings(p, all_posts)
     extra = f'  <meta property="og:type" content="article" />\n  <meta property="article:published_time" content="{p["date"]}" />\n  <meta property="article:modified_time" content="{p.get("modified", p["date"])}" />\n  <meta property="article:author" content="Yakup Selim Uçar" />\n'
-    if alt:
-        extra += f'  <link rel="alternate" hreflang="{lang}" href="{url}" />\n  <link rel="alternate" hreflang="{alt["lang"]}" href="{BLOG}{alt["slug"]}.html" />\n  <link rel="alternate" hreflang="x-default" href="{url if lang=="en" else BLOG+alt["slug"]+".html"}" />\n'
+    if sibs:
+        extra += f'  <link rel="alternate" hreflang="{HTML_LANG[lang]}" href="{url}" />\n'
+        for l in LANGS:
+            if l in sibs:
+                extra += f'  <link rel="alternate" hreflang="{HTML_LANG[l]}" href="{BLOG}{sibs[l]["slug"]}.html" />\n'
+        extra += f'  <link rel="alternate" hreflang="x-default" href="{x_default_url(p, sibs)}" />\n'
     article = {"@type": "BlogPosting", "@id": url + "#article", "mainEntityOfPage": url, "url": url,
-         "headline": p["title"], "description": p["desc"], "inLanguage": lang,
+         "headline": p["title"], "description": p["desc"], "inLanguage": HTML_LANG[lang],
          "datePublished": p["date"], "dateModified": p.get("modified", p["date"]),
          "author": {"@id": SITE + "#founder"},
          "publisher": {"@id": SITE + "#organization"},
@@ -208,7 +274,7 @@ def post_page(p, all_posts):
     graph = [person(), article,
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Pomi", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": BLOG if lang=="tr" else BLOG + "en.html"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": blog_url(lang)},
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]},
     ]
     if p.get("faq"):
@@ -233,16 +299,16 @@ def post_page(p, all_posts):
         src_html = f'<h2 id="kaynaklar">{t["sources"]}</h2>\n<ol class="sources">\n' + "\n".join(f"  <li>{s}</li>" for s in p["sources"]) + "\n</ol>\n"
 
     rel_html = "".join("    " + card(q, t) + "\n" for q in pick_related(p, all_posts))
-    lang_link = (f'<a href="{alt["slug"]}.html" hreflang="{alt["lang"]}" '
-                 f'onclick="try{{localStorage.setItem(\'pomi-lang\',\'{alt["lang"]}\')}}catch(e){{}}">{t["other_lang"]}</a>') if alt else ""
+    lang_link = " ".join(switch_link(l, f"{sibs[l]['slug']}.html") for l in LANGS if l in sibs)
+    st = STORES[lang]
     body = f"""<body>
-{nav(lang, 'blog', f"{alt['slug']}.html" if alt else None)}
+{nav(lang, 'blog', {l: f"{q['slug']}.html" for l, q in sibs.items()})}
   <main id="main">
     <header class="article-head">
       <div class="wrap">
         <ol class="breadcrumb" aria-label="Breadcrumb">
           <li><a href="../">Pomi</a></li>
-          <li><a href="./{'' if lang=='tr' else 'en.html'}">{t['blog']}</a></li>
+          <li><a href="{blog_href(lang)}">{t['blog']}</a></li>
           <li aria-current="page">{html.escape(p['short'])}</li>
         </ol>
         <p class="kicker">{p['section']}</p>
@@ -270,8 +336,8 @@ def post_page(p, all_posts):
         <h2>{t['cta_h']}</h2>
         <p>{t['cta_p']}</p>
         <div class="stores">
-          <a class="store" href="{IOS}" rel="noopener">{t['ios']}</a>
-          <a class="store" href="{ANDROID}" rel="noopener">{t['android']}</a>
+          <a class="store" href="{st[0]}" rel="noopener">{t['ios']}</a>
+          <a class="store" href="{st[1]}" rel="noopener">{t['android']}</a>
         </div>
       </section>
 
@@ -281,7 +347,7 @@ def post_page(p, all_posts):
         <h2>{t['related']}</h2>
         <ul class="post-list">
 {rel_html}        </ul>
-        <p class="all-link"><a href="./{'' if lang=='tr' else 'en.html'}">{t['all_posts']} →</a></p>
+        <p class="all-link"><a href="{blog_href(lang)}">{t['all_posts']} →</a></p>
       </section>
     </article>
   </main>
@@ -290,19 +356,24 @@ def post_page(p, all_posts):
 """
     return head_common(p["title"], p["desc"], url, lang, extra) + "</head>\n" + body
 
+def section_id(name):
+    """Kategori adından sabit bir #id (ç, ã, é… gibi harfleri sadeleştirir)."""
+    ascii_ = unicodedata.normalize("NFKD", name.lower().replace("ı", "i")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_).strip("-")
+
 def index_page(lang, all_posts):
     t = T[lang]
-    url = BLOG if lang == "tr" else BLOG + "en.html"
-    # Göreli: mutlak adres yerelde canlı siteye atlayıp eski sürümü gösteriyordu.
-    other = "en.html" if lang == "tr" else "./"
+    url = blog_url(lang)
     posts_l = [q for q in all_posts if q["lang"] == lang]
-    extra = f'  <meta property="og:type" content="website" />\n  <link rel="alternate" hreflang="tr" href="{BLOG}" />\n  <link rel="alternate" hreflang="en" href="{BLOG}en.html" />\n  <link rel="alternate" hreflang="x-default" href="{BLOG}en.html" />\n'
+    extra = '  <meta property="og:type" content="website" />\n'
+    extra += "".join(f'  <link rel="alternate" hreflang="{HTML_LANG[l]}" href="{blog_url(l)}" />\n' for l in LANGS)
+    extra += f'  <link rel="alternate" hreflang="x-default" href="{blog_url("en")}" />\n'
     graph = [person(), {
         "@type": "Blog", "@id": BLOG + "#blog", "url": url, "name": "Pomi Blog",
-        "description": t["blog_desc"], "inLanguage": lang,
+        "description": t["blog_desc"], "inLanguage": HTML_LANG[lang],
         "publisher": {"@id": SITE + "#organization"}, "author": {"@id": SITE + "#founder"},
         "isPartOf": {"@id": SITE + "#website"},
-        "blogPost": [{"@type": "BlogPosting", "@id": BLOG + q["slug"] + ".html#article", "headline": q["title"], "url": BLOG + q["slug"] + ".html", "datePublished": q["date"], "inLanguage": q["lang"]} for q in posts_l]},
+        "blogPost": [{"@type": "BlogPosting", "@id": BLOG + q["slug"] + ".html#article", "headline": q["title"], "url": BLOG + q["slug"] + ".html", "datePublished": q["date"], "inLanguage": HTML_LANG[q["lang"]]} for q in posts_l]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Pomi", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]
@@ -313,17 +384,18 @@ def index_page(lang, all_posts):
     groups = ""
     for s in sections:
         items = [q for q in posts_l if q["section"] == s]
-        sid = re.sub(r"[^a-z0-9]+", "-", s.lower().translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")
+        sid = section_id(s)
         groups += f'    <section class="wrap post-section" id="{sid}" aria-labelledby="{sid}-h">\n      <h2 id="{sid}-h" class="section-h">{html.escape(s)} <span class="n">{len(items)}</span></h2>\n      <ul class="post-grid">\n'
         groups += "".join("        " + card(q, t, True) + "\n" for q in items)
         groups += "      </ul>\n    </section>\n"
-    toc = " ".join(f'<a href="#{re.sub(r"[^a-z0-9]+", "-", s.lower().translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")}">{html.escape(s)}</a>' for s in sections)
+    toc = " ".join(f'<a href="#{section_id(s)}">{html.escape(s)}</a>' for s in sections)
+    switch = " ".join(switch_link(l, blog_href(l)) for l in LANGS if l != lang)
     body = f"""<body>
 {nav(lang, 'blog')}
   <main id="main">
     <section class="blog-hero">
       <div class="wrap">
-        <p class="kicker">Pomi Blog <span class="lang-switch"><a href="{other}" hreflang="{'en' if lang=='tr' else 'tr'}" onclick="try{{localStorage.setItem('pomi-lang','{'en' if lang=='tr' else 'tr'}')}}catch(e){{}}">{t['other_lang']}</a></span></p>
+        <p class="kicker">Pomi Blog <span class="lang-switch">{switch}</span></p>
         <h1>{t['blog_h1']}</h1>
         <p>{t['blog_lead']}</p>
         <nav class="topics" aria-label="{t['nav_aria']}">{toc} <span class="total">{len(posts_l)} {t['count']}</span></nav>
@@ -343,15 +415,16 @@ def feed(all_posts):
     <pubDate>{q['rfc822']}</pubDate>
     <description>{html.escape(q['desc'])}</description>
     <category>{html.escape(q['section'])}</category>
+    <dc:language>{HTML_LANG[q['lang']]}</dc:language>
   </item>
 """ for q in sorted(all_posts, key=lambda q: q["date"], reverse=True))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>Pomi Blog</title>
   <link>{BLOG}</link>
   <atom:link href="{BLOG}feed.xml" rel="self" type="application/rss+xml" />
-  <description>Pomodoro tekniği, odaklanma uygulamaları ve birlikte ders çalışma üzerine yazılar. Articles on the Pomodoro technique, focus apps and studying together.</description>
+  <description>Pomodoro tekniği, odaklanma uygulamaları ve birlikte ders çalışma üzerine yazılar. Articles on the Pomodoro technique, focus apps and studying together. Artigos sobre a técnica Pomodoro, apps de foco e estudo em grupo.</description>
   <language>tr</language>
 {items}</channel>
 </rss>
@@ -362,7 +435,7 @@ STATIC_PAGES += [(q["slug"] + "/", q["modified"]) for q in landing_content.PAGES
 
 def sitemap(all_posts):
     latest = max(q.get("modified", q["date"]) for q in all_posts)
-    urls = [(SITE + p, d) for p, d in STATIC_PAGES] + [(BLOG, latest), (BLOG + "en.html", latest)]
+    urls = [(SITE + p, d) for p, d in STATIC_PAGES] + [(blog_url(l), latest) for l in LANGS]
     urls += [(BLOG + q["slug"] + ".html", q.get("modified", q["date"])) for q in all_posts]
     body = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n"
@@ -425,20 +498,29 @@ def timer_widget(lang):
     <script src="/assets/timer.js" defer></script>
 """
 
+def landing_group_key(p):
+    return p["slug"] if p["lang"] == "tr" else p["pair"]
+
+def landing_siblings(p):
+    """Açılış sayfasının diğer dillerdeki karşılıkları: {lang: page}."""
+    k = landing_group_key(p)
+    return {q["lang"]: q for q in landing_content.PAGES if q is not p and landing_group_key(q) == k}
+
 def landing_page(p):
     lang = p["lang"]; t = T[lang]
     url = SITE + p["slug"] + "/"
-    alt = next(q for q in landing_content.PAGES if q["slug"] == p["pair"])
-    alt_url = SITE + alt["slug"] + "/"
-    en_url = url if lang == "en" else alt_url
-    home = SITE + ("en/" if lang == "en" else "")
-    extra = (f'  <meta property="og:type" content="website" />\n'
-             f'  <link rel="alternate" hreflang="{lang}" href="{url}" />\n'
-             f'  <link rel="alternate" hreflang="{alt["lang"]}" href="{alt_url}" />\n'
-             f'  <link rel="alternate" hreflang="x-default" href="{en_url}" />\n')
+    sibs = landing_siblings(p)
+    group = {**sibs, lang: p}
+    en_url = SITE + (group.get("en") or group["tr"])["slug"] + "/"   # x-default: EN, yoksa TR
+    home = SITE + {"tr": "", "en": "en/", "pt": "pt/"}[lang]
+    extra = '  <meta property="og:type" content="website" />\n'
+    for l in LANGS:
+        if l in group:
+            extra += f'  <link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{group[l]["slug"]}/" />\n'
+    extra += f'  <link rel="alternate" hreflang="x-default" href="{en_url}" />\n'
     graph = [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"],
-         "inLanguage": lang, "dateModified": p["modified"], "keywords": p["keywords"],
+         "inLanguage": HTML_LANG[lang], "dateModified": p["modified"], "keywords": p["keywords"],
          "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#app"},
          "publisher": {"@id": SITE + "#organization"},
          "breadcrumb": {"@id": url + "#breadcrumb"}},
@@ -453,7 +535,7 @@ def landing_page(p):
         graph.append({"@type": "WebApplication", "@id": url + "#webapp", "name": w["name"], "url": url,
                       "description": w["description"], "applicationCategory": "ProductivityApplication",
                       "operatingSystem": "Web", "browserRequirements": "Requires JavaScript",
-                      "inLanguage": lang, "isAccessibleForFree": True, "featureList": w["features"],
+                      "inLanguage": HTML_LANG[lang], "isAccessibleForFree": True, "featureList": w["features"],
                       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                       "publisher": {"@id": SITE + "#organization"}, "author": {"@id": SITE + "#founder"}})
     if p.get("howto"):
@@ -466,16 +548,16 @@ def landing_page(p):
         f'  <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p["faq"]) + "\n</div>\n"
     by_slug = {q["slug"]: q for q in POSTS}
     rel_html = "".join("    " + card(by_slug[s], t, base="../blog/") + "\n" for s in p["related"])
-    blog_index = "../blog/" + ("" if lang == "tr" else "en.html")
-    lang_link = (f'<a href="../{alt["slug"]}/" hreflang="{alt["lang"]}" '
-                 f'onclick="try{{localStorage.setItem(\'pomi-lang\',\'{alt["lang"]}\')}}catch(e){{}}">{t["other_lang"]}</a>')
+    blog_index = blog_href(lang, "../blog/")
+    lang_link = " ".join(switch_link(l, f"../{sibs[l]['slug']}/") for l in LANGS if l in sibs)
+    st = STORES[lang]
     body = f"""<body>
-{nav(lang, p.get("nav", ""), f"../{alt['slug']}/", base="../blog/")}
+{nav(lang, p.get("nav", ""), {l: f"../{q['slug']}/" for l, q in sibs.items()}, base="../blog/")}
   <main id="main">
     <header class="article-head landing-head">
       <div class="wrap">
         <ol class="breadcrumb" aria-label="Breadcrumb">
-          <li><a href="{'../en/' if lang == 'en' else '../'}">Pomi</a></li>
+          <li><a href="{HOME_REL[lang]}">Pomi</a></li>
           <li aria-current="page">{html.escape(p['short'])}</li>
         </ol>
         <p class="kicker">{p['kicker']}</p>
@@ -499,8 +581,8 @@ def landing_page(p):
         <h2>{p['cta_h']}</h2>
         <p>{p['cta_p']}</p>
         <div class="stores">
-          <a class="store" href="{IOS}" rel="noopener">{t['ios']}</a>
-          <a class="store" href="{ANDROID}" rel="noopener">{t['android']}</a>
+          <a class="store" href="{st[0]}" rel="noopener">{t['ios']}</a>
+          <a class="store" href="{st[1]}" rel="noopener">{t['android']}</a>
         </div>
       </section>
 
@@ -522,6 +604,7 @@ def validate_landing():
     pages = {q["slug"] for q in landing_content.PAGES}
     for q in landing_content.PAGES:
         assert q["pair"] in pages, f"{q['slug']} çifti yok: {q['pair']}"
+        assert q["lang"] in LANGS, f"{q['slug']} bilinmeyen dil"
         for s in q["related"]: assert s in slugs, f"{q['slug']} related kırık: {s}"
         for m in re.findall(r'href="\.\./blog/([a-z0-9-]+)\.html"', q["body"]):
             assert m in slugs, f"{q['slug']} içinde kırık blog bağlantısı: {m}.html"
@@ -555,7 +638,7 @@ def llms_full(all_posts):
     parts = ["# Pomi Blog — full text\n",
              "> Full text of every article on the Pomi blog (https://pomifocus.com/blog/). "
              "Pomi is a free, ad-free pixel-art Pomodoro and study app for iOS and Android by Yakup Selim Uçar. "
-             "Turkish articles are primary; English versions are marked. Each article ends with its FAQ.\n"]
+             "Turkish articles are primary; English and Brazilian Portuguese (pt-BR) versions are marked with their language. Each article ends with its FAQ.\n"]
     for q in all_posts:
         url = BLOG + q["slug"] + ".html"
         parts.append(f"\n\n---\n\n# {q['title']}\n\nURL: {url}\nLanguage: {q['lang']}\nPublished: {q['date']}\nSection: {q['section']}\n\n{q['desc']}\n\n**{T[q['lang']]['tldr']}:** {to_text(q['tldr'])}\n\n{to_text(q['body'])}")
@@ -567,14 +650,18 @@ def llms_full(all_posts):
 
 def llms_section(all_posts):
     tr = [q for q in all_posts if q["lang"] == "tr"]; en = [q for q in all_posts if q["lang"] == "en"]
+    pt = [q for q in all_posts if q["lang"] == "pt"]
     lines = ["## Blog", "",
-             f"Guides written by the Pomi developer: {len(tr)} Turkish and {len(en)} English articles. "
+             f"Guides written by the Pomi developer: {len(tr)} Turkish, {len(en)} English and {len(pt)} Brazilian Portuguese (pt-BR) articles. "
              "Full text of every article is in llms-full.txt.", "",
              f"- [Pomi Blog (Turkish)]({BLOG}): Index of all Turkish posts",
              f"- [Pomi Blog (English)]({BLOG}en.html): Index of all English posts",
+             f"- [Blog do Pomi (Português do Brasil)]({BLOG}pt.html): Index of all Brazilian Portuguese posts",
              f"- [Full text of all posts]({SITE}llms-full.txt)",
              f"- [RSS feed]({BLOG}feed.xml)", "", "### English articles", ""]
     lines += [f"- [{q['title']}]({BLOG}{q['slug']}.html): {q['desc']}" for q in en]
+    lines += ["", "### Brazilian Portuguese articles (artigos em português)", ""]
+    lines += [f"- [{q['title']}]({BLOG}{q['slug']}.html): {q['desc']}" for q in pt]
     lines += ["", "### Turkish articles", ""]
     lines += [f"- [{q['title']}]({BLOG}{q['slug']}.html): {q['desc']}" for q in tr]
     return "\n".join(lines) + "\n"
@@ -595,6 +682,10 @@ def validate(all_posts):
     assert len(slugs) == len(set(slugs)), "tekrarlanan slug var"
     for q in all_posts:
         if q.get("pair"): assert q["pair"] in slugs, f"{q['slug']} çifti yok: {q['pair']}"
+        assert q["lang"] in LANGS, f"{q['slug']} bilinmeyen dil: {q['lang']}"
+        if q["lang"] != "tr":
+            assert q.get("pair") and next(x for x in all_posts if x["slug"] == q["pair"])["lang"] == "tr", \
+                f"{q['slug']} pair'i Türkçe yazının slug'ı olmalı"
         for m in re.findall(r'href="([a-z0-9-]+)\.html"', q["body"]):
             assert m in slugs, f"{q['slug']} içinde kırık iç bağlantı: {m}.html"
         for s in q.get("related", []): assert s in slugs, f"{q['slug']} related kırık: {s}"
@@ -607,10 +698,9 @@ if __name__ == "__main__":
     for p in POSTS:
         with open(os.path.join(OUT, p["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(post_page(p, POSTS))
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page("tr", POSTS))
-    with open(os.path.join(OUT, "en.html"), "w", encoding="utf-8") as f:
-        f.write(index_page("en", POSTS))
+    for l in LANGS:
+        with open(os.path.join(OUT, BLOG_FILE[l] or "index.html"), "w", encoding="utf-8") as f:
+            f.write(index_page(l, POSTS))
     with open(os.path.join(OUT, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(feed(POSTS))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
@@ -622,4 +712,4 @@ if __name__ == "__main__":
         os.makedirs(os.path.join(ROOT, p["slug"]), exist_ok=True)
         with open(os.path.join(ROOT, p["slug"], "index.html"), "w", encoding="utf-8") as f:
             f.write(landing_page(p))
-    print("built", len(POSTS), "posts;", sum(q["lang"]=="tr" for q in POSTS), "tr /", sum(q["lang"]=="en" for q in POSTS), "en")
+    print("built", len(POSTS), "posts;", " / ".join(f"{sum(q['lang']==l for q in POSTS)} {l}" for l in LANGS))

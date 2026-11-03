@@ -1,5 +1,5 @@
 # Pomi Blog — full text
-> Full text of every article on the Pomi blog (https://pomifocus.com/blog/). Pomi is a free, ad-free pixel-art Pomodoro and study app for iOS and Android by Yakup Selim Uçar. Turkish articles are primary; English versions are marked. Each article ends with its FAQ.
+> Full text of every article on the Pomi blog (https://pomifocus.com/blog/). Pomi is a free, ad-free pixel-art Pomodoro and study app for iOS and Android by Yakup Selim Uçar. Turkish articles are primary; English and Brazilian Portuguese (pt-BR) versions are marked with their language. Each article ends with its FAQ.
 
 
 ---
@@ -17,13 +17,9 @@ Section: Karşılaştırma
 
 ## Bu listeyi nasıl hazırladık?
 
-Pomodoro uygulamalarının çoğu aynı şeyi yapar: 25 dakika say, 5 dakika mola ver. Farkı yaratan, sayacın etrafına ne koyduklarıdır. Her uygulamayı şu altı soruya göre değerlendirdik:
+Pomodoro uygulamalarının çoğu aynı şeyi yapar: 25 dakika say, 5 dakika mola ver. Farkı yaratan, sayacın etrafına ne koyduklarıdır. Her uygulamayı şu dört soruya göre değerlendirdik:
 
 - Ücret ve reklam: Ücretsiz sürüm gerçekten kullanılabilir mi, reklam var mı?
-
-- Çevrimdışı: İnternet yokken sayaç çalışıyor mu?
-
-- Arka plan: Uygulamayı kapatınca sayaç devam ediyor mu?
 
 - Oyunlaştırma: Seans bitince elle tutulur bir şey kazanıyor musun?
 
@@ -33,25 +29,25 @@ Pomodoro uygulamalarının çoğu aynı şeyi yapar: 25 dakika say, 5 dakika mol
 
 ## Karşılaştırma tablosu
 
-| Uygulama | Platform | Ücretsiz sürüm | Reklam | Çevrimdışı | Oyunlaştırma | Birlikte çalışma
+| Uygulama | Platform | Ücretsiz sürüm | Reklam | Oyunlaştırma | Birlikte çalışma
 
-| Pomi | iOS, Android | Evet, tam sayaç | Yok | Evet | Piksel bahçe, fetih haritası, lig | Canlı odalar (herkes kendi sayacıyla)
+| Pomi | iOS, Android | Evet, tam sayaç | Yok | Piksel bahçe, fetih haritası, lig | Canlı odalar (herkes kendi sayacıyla)
 
-| Forest | iOS, Android, tarayıcı eklentisi | Android'de ücretsiz, iOS'ta ücretli | Ücretsiz sürümde var | Evet | Sanal ağaç dikme | Ortak ağaç dikme
+| Forest | iOS, Android, tarayıcı eklentisi | İki platformda da ücretsiz; isteğe bağlı Forest Plus aboneliği | Android'de var | Sanal ağaç dikme | Ortak ağaç dikme
 
-| Focus To-Do | iOS, Android, Windows, macOS, web | Evet | Yok | Evet | Yok, istatistik odaklı | Yok
+| Focus To-Do | iOS, Android, Windows, macOS, Chrome eklentisi | Evet | Yok | Yok, istatistik odaklı | Yok
 
-| Flora | iOS, Android | Evet | Yok | Kısmen | Ağaç dikme | Arkadaşla ortak seans
+| Flora | iOS, Android | Evet | Yok | Ağaç dikme | Arkadaşla ortak seans
 
-| Pomofocus | Web | Evet | Var | Sınırlı | Yok | Yok
+| Pomofocus | Web, masaüstü (Windows, macOS, Linux) | Evet | Var | Yok | Yok
 
-| Tide | iOS, Android | Evet, sınırlı | Yok | Evet | Yok, ses odaklı | Yok
+| Tide | iOS, Android | Evet, sınırlı | Yok | Yok, ses odaklı | Yok
 
-| Study Bunny | iOS, Android | Evet | Var | Evet | Tavşan bakımı, para birimi | Yok
+| Study Bunny | iOS, Android | Evet | Var | Madeni para ve uygulama içi dükkân | Yok
 
-| Be Focused | iOS, macOS | Evet | Ücretsiz sürümde var | Evet | Yok | Yok
+| Be Focused | iOS, macOS | Evet | Ücretsiz sürümde var | Yok | Yok
 
-Bilgiler Eylül 2026'daki mağaza sayfalarına dayanır. Uygulamalar fiyat ve özellik değiştirebilir; indirmeden önce mağaza sayfasını kontrol et.
+Bilgiler Kasım 2026'daki mağaza sayfalarına dayanır. Uygulamalar fiyat ve özellik değiştirebilir; indirmeden önce mağaza sayfasını kontrol et.
 
 ## Uygulamalar tek tek
 
@@ -73,7 +69,7 @@ App Store · Google Play
 
 ### 2. Forest Telefon bağımlılığı
 
-Kategorinin en bilinen uygulaması. Seansı başlatınca bir ağaç dikersin, uygulamadan çıkarsan ağaç kurur. Basit ve etkili bir "telefonu elinden bırak" mekaniği. Android'de reklamlı ücretsiz sürüm var, iOS'ta tek seferlik ücretli.
+Kategorinin en bilinen uygulaması. Seansı başlatınca bir ağaç dikersin, uygulamadan çıkarsan ağaç kurur. Basit ve etkili bir "telefonu elinden bırak" mekaniği. iOS'ta ve Android'de ücretsiz indirilir; Android sürümünde reklam var, ekstra özellikler isteğe bağlı Forest Plus aboneliğinde.
 
 Kime uygun
 Sorunu odaklanmaktan çok telefonu bırakamamak olanlar
@@ -83,7 +79,7 @@ Görev yönetimi zayıf; sosyal özellikler sınırlı.
 
 ### 3. Focus To-Do Görev + sayaç
 
-Pomodoro sayacıyla tam bir görev yöneticisini birleştirir: projeler, alt görevler, tekrar eden işler, tahmini pomodoro sayısı. Telefon, bilgisayar ve web arasında senkronize olur. Oyunlaştırma yok, bu bazıları için artı.
+Pomodoro sayacıyla tam bir görev yöneticisini birleştirir: projeler, alt görevler, tekrar eden işler, tahmini pomodoro sayısı. Telefon ve bilgisayar arasında senkronize olur. Oyunlaştırma yok, bu bazıları için artı.
 
 Kime uygun
 İş takibi yapan profesyoneller, çok cihaz kullananlar
@@ -93,13 +89,13 @@ Arayüz kalabalık; motivasyon katmanı yok.
 
 ### 4. Flora Ücretsiz
 
-Forest'a benzer ağaç dikme mekaniği, ama ücretsiz ve arkadaşınla ortak seans başlatabiliyorsun. Seansı bozan kişi ağacı öldürür; sosyal baskı işe yarıyor.
+Forest'a benzer ağaç dikme mekaniği, ama ücretsiz ve arkadaşınla ortak seans başlatabiliyorsun. Seansı bozan kişi ağacı öldürür; sosyal baskı işe yarıyor. Yapılacaklar listesi ve alışkanlık takibi de içerir.
 
 Kime uygun
 Forest'ı ücretsiz isteyenler, çiftler ve ikili çalışma grupları
 
 Eksik
-İstatistikler ve görev yönetimi yüzeysel.
+Ortak seansta biri bozarsa ağaç herkes için kurur.
 
 ### 5. Pomofocus Web
 
@@ -109,7 +105,7 @@ Kime uygun
 Masaüstünde çalışanlar, uygulama yüklemek istemeyenler
 
 Eksik
-Mobil uygulama yok; sekmeyi kapatınca sayaç durur.
+Yerel mobil uygulama yok (mobil tarayıcıda çalışır); ücretsiz sürümde reklam var.
 
 ### 6. Tide Sesler
 
@@ -123,13 +119,13 @@ Görev ve sosyal özellik yok; ücretsiz sürüm sınırlı.
 
 ### 7. Study Bunny Öğrenci
 
-Çalıştıkça beslediğin bir tavşan karakteri, biriken para birimi ve dükkân. Lise ve üniversite öğrencileri arasında popüler; sevimli ama reklam yoğunluğu yüksek.
+Tavşan temalı bir çalışma sayacı: çalıştıkça para kazanır, dükkânda harcarsın; yapılacaklar listesi, flashcard ve çalışma takibi de içerir. Sevimli ama reklamlı.
 
 Kime uygun
 Sevimli karakter isteyen öğrenciler
 
 Eksik
-Reklamlar; tasarım eski.
+Reklamlar; son App Store güncellemesi Aralık 2024.
 
 ### 8. Be Focused Apple
 
@@ -163,14 +159,14 @@ Reklamsız ve tam özellikli ücretsiz sürüm arıyorsan Pomi ve Focus To-Do ö
 **Arkadaşlarımla birlikte kullanabileceğim bir Pomodoro uygulaması var mı?**
 Evet. Pomi'de 6 haneli davet koduyla canlı odalar kurulur; herkes aynı odada ama kendi sayacıyla çalışır. Flora ve Forest ise ortak ağaç dikme seansı sunar; orada biri seansı bozarsa herkes etkilenir.
 
-**Pomodoro uygulaması telefonu kapatınca çalışmaya devam eder mi?**
-Pomi, Forest, Focus To-Do, Tide ve Be Focused arka planda ve uygulama kapalıyken saymaya devam eder. Web tabanlı Pomofocus'ta sekmeyi kapatırsan sayaç durur.
+**Pomi'nin sayacı uygulama kapalıyken de çalışır mı?**
+Evet. Pomi'nin sayacı arka planda ve uygulama kapalıyken saymaya devam eder. Diğer uygulamalar için mağaza sayfasındaki açıklamaya bak; web tabanlı sayaçlar genellikle sekme ya da tarayıcı kapanınca durur.
 
-**Pomodoro uygulaması çevrimdışı çalışır mı?**
-Pomi, Forest, Focus To-Do, Tide, Study Bunny ve Be Focused internet olmadan çalışır. Pomi'de odalar ve fetih haritası gibi sosyal özellikler için bağlantı gerekir, sayaç ve bahçe çevrimdışı çalışır.
+**Pomi çevrimdışı çalışır mı?**
+Pomi'de sayaç ve bahçe internet olmadan çalışır; odalar, fetih haritası ve lig için bağlantı gerekir. Diğer uygulamaların çevrimdışı davranışını indirmeden önce mağaza sayfasından kontrol et.
 
 **Forest yerine ücretsiz alternatif var mı?**
-Flora aynı ağaç dikme mekaniğini ücretsiz sunar. Pomi de ücretsizdir; ağaç yerine seans başına bir bitki büyütürsün ve ek olarak odalar ve şehir yarışı vardır.
+Forest da ücretsiz indirilir (Android'de reklamlı, isteğe bağlı Forest Plus aboneliği). Reklamsız bir alternatif arıyorsan Flora aynı ağaç dikme mekaniğini ücretsiz sunar. Pomi de ücretsizdir; ağaç yerine seans başına bir bitki büyütürsün ve ek olarak odalar ve şehir yarışı vardır.
 
 
 ---
@@ -188,13 +184,9 @@ The best Pomodoro apps for iPhone and Android in 2026: Pomi, Forest, Focus To-Do
 
 ## How we picked
 
-Most Pomodoro apps do the same core thing: count 25 minutes, then 5. What differs is what they build around the timer. We rated each app on six questions:
+Most Pomodoro apps do the same core thing: count 25 minutes, then 5. What differs is what they build around the timer. We rated each app on four questions:
 
 - Price and ads: Is the free tier actually usable, and does it show ads?
-
-- Offline: Does the timer work without internet?
-
-- Background: Does the timer keep running when you close the app?
 
 - Gamification: Do you earn something tangible when a session ends?
 
@@ -204,25 +196,25 @@ Most Pomodoro apps do the same core thing: count 25 minutes, then 5. What differ
 
 ## Comparison table
 
-| App | Platforms | Free tier | Ads | Offline | Gamification | Study together
+| App | Platforms | Free tier | Ads | Gamification | Study together
 
-| Pomi | iOS, Android | Yes, full timer | None | Yes | Pixel garden, conquest map, weekly league | Live rooms (everyone on their own timer)
+| Pomi | iOS, Android | Yes, full timer | None | Pixel garden, conquest map, weekly league | Live rooms (everyone on their own timer)
 
-| Forest | iOS, Android, browser extension | Free on Android, paid on iOS | In free tier | Yes | Virtual tree planting | Group planting
+| Forest | iOS, Android, browser extension | Free on both; optional Forest Plus subscription | On Android | Virtual tree planting | Group planting
 
-| Focus To-Do | iOS, Android, Windows, macOS, web | Yes | None | Yes | None, stats-focused | No
+| Focus To-Do | iOS, Android, Windows, macOS, Chrome extension | Yes | None | None, stats-focused | No
 
-| Flora | iOS, Android | Yes | None | Partial | Tree planting | Shared session with a friend
+| Flora | iOS, Android | Yes | None | Tree planting | Shared session with a friend
 
-| Pomofocus | Web | Yes | Yes | Limited | None | No
+| Pomofocus | Web, desktop (Windows, macOS, Linux) | Yes | Yes | None | No
 
-| Tide | iOS, Android | Yes, limited | None | Yes | None, sound-focused | No
+| Tide | iOS, Android | Yes, limited | None | None, sound-focused | No
 
-| Study Bunny | iOS, Android | Yes | Yes | Yes | Bunny care, in-app currency | No
+| Study Bunny | iOS, Android | Yes | Yes | Coins and an in-app shop | No
 
-| Be Focused | iOS, macOS | Yes | In free tier | Yes | None | No
+| Be Focused | iOS, macOS | Yes | In free tier | None | No
 
-Based on public store listings as of September 2026. Apps change prices and features; check the store page before downloading.
+Based on public store listings as of November 2026. Apps change prices and features; check the store page before downloading.
 
 ## The apps, one by one
 
@@ -244,7 +236,7 @@ App Store · Google Play
 
 ### 2. Forest Phone addiction
 
-The best-known app in the category. Start a session and you plant a tree; leave the app and the tree dies. A simple, effective "put the phone down" mechanic. Free with ads on Android, a one-time purchase on iOS.
+The best-known app in the category. Start a session and you plant a tree; leave the app and the tree dies. A simple, effective "put the phone down" mechanic. Free to download on iOS and Android; the Android version shows ads, and extras sit behind an optional Forest Plus subscription.
 
 Best for
 People whose real problem is picking up the phone, not focusing
@@ -254,7 +246,7 @@ Weak task management; limited social features.
 
 ### 3. Focus To-Do Tasks + timer
 
-Combines a Pomodoro timer with a full task manager: projects, subtasks, recurring tasks, estimated pomodoros per task. Syncs across phone, desktop and web. No gamification, which some people prefer.
+Combines a Pomodoro timer with a full task manager: projects, subtasks, recurring tasks, estimated pomodoros per task. Syncs across phone and desktop. No gamification, which some people prefer.
 
 Best for
 Professionals tracking work, multi-device users
@@ -264,13 +256,13 @@ Busy interface; no motivation layer.
 
 ### 4. Flora Free
 
-The same tree-planting idea as Forest, but free, and you can start a shared session with a friend. Whoever breaks the session kills the tree. Social pressure works.
+The same tree-planting idea as Forest, but free, and you can start a shared session with a friend. Whoever breaks the session kills the tree. Social pressure works. It also includes a to-do list and habit tracker.
 
 Best for
 People who want Forest for free, couples and study pairs
 
 Missing
-Shallow statistics and task management.
+In a shared session, one person's break kills the tree for everyone.
 
 ### 5. Pomofocus Web
 
@@ -280,7 +272,7 @@ Best for
 Desktop workers, anyone who does not want another app
 
 Missing
-No mobile app; the timer stops when you close the tab.
+No native mobile app (it works in a mobile browser); the free tier shows ads.
 
 ### 6. Tide Sounds
 
@@ -294,13 +286,13 @@ No tasks or social features; limited free tier.
 
 ### 7. Study Bunny Students
 
-A bunny you feed by studying, in-app coins and a shop. Popular with high-school and university students. Cute, but heavy on ads.
+A bunny-themed study timer: earn coins by studying and spend them in a shop; it also includes a to-do list, flashcards and a study tracker. Cute, but ad-supported.
 
 Best for
 Students who want a cute character
 
 Missing
-Ads; dated design.
+Ads; the last App Store update was in December 2024.
 
 ### 8. Be Focused Apple
 
@@ -334,14 +326,14 @@ For an ad-free, fully usable free tier, Pomi and Focus To-Do stand out. Pomi is 
 **Is there a Pomodoro app I can use with friends?**
 Yes. Pomi has live rooms you join with a 6-character invite code; everyone is in the same room but runs their own timer. Flora and Forest offer shared tree-planting sessions, where one person leaving affects everyone.
 
-**Does the timer keep running when I close the app?**
-Pomi, Forest, Focus To-Do, Tide and Be Focused keep counting in the background and when the app is closed. The web-based Pomofocus stops when you close the tab.
+**Does Pomi's timer keep running when I close the app?**
+Yes. Pomi's timer keeps counting in the background and when the app is closed. For other apps, check the store listing; web-based timers generally stop when the tab or browser is closed.
 
-**Do Pomodoro apps work offline?**
-Pomi, Forest, Focus To-Do, Tide, Study Bunny and Be Focused work without internet. In Pomi, social features such as rooms and the conquest map need a connection, while the timer and garden work offline.
+**Does Pomi work offline?**
+In Pomi the timer and garden work without internet; rooms, the conquest map and the league need a connection. Check other apps' store listings for their offline behaviour before downloading.
 
 **Is there a free alternative to Forest?**
-Flora offers the same tree-planting mechanic for free. Pomi is also free; instead of a tree you grow one plant per session, plus rooms and a city competition.
+Forest itself is free to download (with ads on Android and an optional Forest Plus subscription). For the same mechanic without ads, Flora offers it for free. Pomi is also free; instead of a tree you grow one plant per session, plus rooms and a city competition.
 
 
 ---
@@ -1638,42 +1630,42 @@ Section: Karşılaştırma
 
 Forest uygulamasına ücretsiz alternatifler: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant ve Pomofocus. Ağaç dikme mekaniği, telefon kilitleme, birlikte çalışma ve reklam karşılaştırması.
 
-**Kısa cevap:** Kısa cevap: Forest'ın birebir ücretsiz karşılığı Flora: aynı ağaç mekaniği, arkadaşla ortak seans. Ağaç yerine biriken bir bahçe, arkadaşlarla oda ve şehir yarışı istiyorsan Pomi. Görev listesi öncelikse Focus To-Do. Bilgisayardaysan Pomofocus. Hiçbirinde iOS için ön ödeme yok.
+**Kısa cevap:** Kısa cevap: Forest'ın reklamsız birebir karşılığı Flora: aynı ağaç mekaniği, arkadaşla ortak seans. Ağaç yerine biriken bir bahçe, arkadaşlarla oda ve şehir yarışı istiyorsan Pomi. Görev listesi öncelikse Focus To-Do. Bilgisayardaysan Pomofocus. Hiçbirinde iOS için ön ödeme yok.
 
 ## Forest'ı önce hakkıyla anlatalım
 
 Forest, odak uygulamaları kategorisini büyüten uygulama. Mekaniği zekice: seansı başlatınca bir fidan dikersin, süre boyunca uygulamadan çıkarsan fidan kurur. Ağaçlar birikir, orman olur; ayrıca toplanan sanal paralarla gerçek ağaç diktiren bir program var. Tarayıcı eklentisiyle bilgisayarda da çalışır.
 
-İnsanların alternatif aramasının üç nedeni var: iOS'ta ücretli (tek seferlik), Android'de ücretsiz sürüm reklamlı ve mekanik tek boyutlu; ağaç kurma korkusu ilk aylarda çalışıyor, sonra alışılıyor. Bir de "biri çıkınca herkesin ağacı kurusun" tarzı grup seansı, bazı arkadaş gruplarında gerginlik yaratıyor.
+İnsanların alternatif aramasının üç nedeni var: ek özelliklerin Forest Plus aboneliğinde olması, Android sürümündeki reklamlar ve mekaniğin tek boyutlu; ağaç kurma korkusu ilk aylarda çalışıyor, sonra alışılıyor. Bir de "biri çıkınca herkesin ağacı kurusun" tarzı grup seansı, bazı arkadaş gruplarında gerginlik yaratıyor.
 
 ## Karşılaştırma
 
 | Uygulama | Mekanik | Ücretsiz sürüm | Reklam | Telefon kilidi | Birlikte çalışma | Platform
 
-| Forest (referans) | Ağaç dik, çıkarsan kurur | Android'de var, iOS'ta yok | Android ücretsizde var | Var (uygulama izni) | Ortak ağaç, biri bozarsa herkes kaybeder | iOS, Android, tarayıcı
+| Forest (referans) | Ağaç dik, çıkarsan kurur | Evet; isteğe bağlı Forest Plus aboneliği | Android'de var | Var (uygulama izni) | Ortak ağaç, biri bozarsa herkes kaybeder | iOS, Android, tarayıcı
 
 | Pomi | Seans başına bahçeye bitki; fetih haritası ve lig | Evet, tam sayaç | Yok | Yok (mesafe önerir) | Odalar, herkes kendi sayacıyla | iOS, Android
 
 | Flora | Ağaç dik, çıkarsan kurur | Evet | Yok | Var | Ortak ağaç, biri bozarsa herkes kaybeder | iOS, Android
 
-| Focus To-Do | Sayaç + görev yöneticisi | Evet | Yok | Kısmi | Yok | iOS, Android, masaüstü, web
+| Focus To-Do | Sayaç + görev yöneticisi | Evet | Yok | Listede yok | Yok | iOS, Android, masaüstü, Chrome eklentisi
 
-| Study Bunny | Tavşan besle, para biriktir | Evet | Var | Yok | Yok | iOS, Android
+| Study Bunny | Çalışarak para kazan, dükkânda harca | Evet | Var | Listede yok | Listede yok | iOS, Android
 
 | Focus Plant | Yağmur damlası biriktir, bitki yetiştir | Evet | Var | Var | Sınırlı | iOS, Android
 
 | Pomofocus | Sade web sayacı | Evet | Var | Yok | Yok | Web
 
-Eylül 2026 mağaza sayfalarına göre. Ücret ve özellikler değişebilir; indirmeden önce mağazayı kontrol et.
+Kasım 2026 mağaza sayfalarına göre. Ücret ve özellikler değişebilir; indirmeden önce mağazayı kontrol et.
 
 ## Uygulamalar tek tek
 
 ### 1. Flora En yakın ikame
 
-Forest'ın mekaniğini ücretsiz ve reklamsız sunar. Fidan dikersin, çıkarsan kurur; arkadaşınla ortak seans başlatabilirsin. İstersen "bozarsam bağış yapacağım" diye para koyabildiğin bir mod da var. Forest'tan tek istediğin şey ağaç ve kilitse, arama burada biter.
+Forest'ın mekaniğini ücretsiz ve reklamsız sunar. Fidan dikersin, çıkarsan kurur; arkadaşınla ortak seans başlatabilirsin. Yapılacaklar listesi ve alışkanlık takibi de var; isteğe bağlı hizmetlerle uygulamadaki ağaçların karşılığında gerçek ağaç da diktirebilirsin. Forest'tan tek istediğin şey ağaç ve kilitse, arama burada biter.
 
 Eksik
-İstatistikler yüzeysel; görev yönetimi yok; grup seansında biri bozarsa herkes kaybeder.
+Grup seansında biri bozarsa herkes kaybeder.
 
 ### 2. Pomi Birlikte çalışma Reklamsız
 
@@ -1697,10 +1689,10 @@ Arayüz kalabalık; motivasyon katmanı yok.
 
 ### 4. Study Bunny Karakter
 
-Çalıştıkça beslediğin bir tavşan, para birimi ve dükkân. Lise öğrencileri arasında popüler. Sevimli ve ücretsiz ama reklam yoğun ve tasarım eski.
+Tavşan temalı bir çalışma sayacı: çalıştıkça para kazanır, dükkânda harcarsın; yapılacaklar listesi, flashcard ve çalışma takibi de var. Sevimli ve ücretsiz ama reklamlı.
 
 Eksik
-Reklamlar; sosyal özellik yok.
+Reklamlar; son App Store güncellemesi Aralık 2024.
 
 ### 5. Focus Plant Ağaç mekaniği
 
@@ -1711,10 +1703,10 @@ Reklam; birlikte çalışma sınırlı.
 
 ### 6. Pomofocus Web
 
-Kurulum yok, hesap yok, tarayıcıda açılan sade sayaç. Bilgisayar başında çalışıyorsan ve Forest'ın tarayıcı eklentisi yerine bir şey arıyorsan yeterli.
+Kurulum yok, tarayıcıda açılan sade sayaç. Bilgisayar başında çalışıyorsan ve Forest'ın tarayıcı eklentisi yerine bir şey arıyorsan yeterli.
 
 Eksik
-Mobil uygulama yok; sekme kapanınca sayaç durur; reklam var.
+Yerel mobil uygulama yok (mobil tarayıcıda çalışır); ücretsiz sürümde reklam var.
 
 ## Telefon kilidi gerçekten gerekli mi?
 
@@ -1737,13 +1729,13 @@ Daha geniş bir karşılaştırma için 2026'nın en iyi Pomodoro uygulamaları 
 ## Sık sorulan sorular
 
 **Forest'ın ücretsiz alternatifi var mı?**
-Evet. Flora aynı ağaç dikme ve telefon kilitleme mekaniğini ücretsiz ve reklamsız sunar. Pomi de ücretsiz ve reklamsızdır; ağaç yerine seans başına bahçeye bitki ekler ve arkadaşlarla oda ile şehir yarışı özellikleri vardır.
+Forest da ücretsiz indirilir (Android'de reklamlı, isteğe bağlı Forest Plus aboneliği). Aynı mekaniği reklamsız istiyorsan Flora ağaç dikme ve telefon kilitlemeyi ücretsiz sunar. Pomi de ücretsiz ve reklamsızdır; ağaç yerine seans başına bahçeye bitki ekler ve arkadaşlarla oda ile şehir yarışı özellikleri vardır.
 
-**Forest iOS'ta neden ücretli?**
-Geliştirici iOS'ta tek seferlik satın alma modelini tercih etti; Android'de reklam destekli ücretsiz sürüm vardır. Ön ödeme istemiyorsan Flora veya Pomi ücretsiz başlangıç sunar.
+**Forest ücretsiz mi?**
+Forest iOS ve Android'de ücretsiz indirilir. Android sürümü reklam içerir; Forest Plus ise ek ağaç türleri ve daha fazla ödül sunan isteğe bağlı bir aboneliktir. Reklamsız bir başlangıç istiyorsan Flora veya Pomi ücretsizdir.
 
 **Flora ile Forest arasındaki fark nedir?**
-Mekanik neredeyse aynı: fidan dik, çıkarsan kurur, arkadaşla ortak seans. Flora ücretsiz ve reklamsızdır; Forest'ın tarayıcı eklentisi ve gerçek ağaç dikme programı gibi ekstraları Flora'da yoktur.
+Mekanik neredeyse aynı: fidan dik, çıkarsan kurur, arkadaşla ortak seans. Flora ücretsizdir ve Android'de reklam içermez. İkisi de isteğe bağlı gerçek ağaç dikme sunar; Forest'ın ayrıca tarayıcı eklentisi vardır, Flora ise yapılacaklar listesi ve alışkanlık takibi içerir.
 
 **Telefonu kilitlemeyen bir odak uygulaması işe yarar mı?**
 Evet, çünkü araştırmalar telefonun kilitli bile olsa görüş alanında durmasının dikkati düşürdüğünü gösteriyor. Sayacı başlatıp telefonu başka odaya koymak, kilitten daha etkilidir. Pomi bu yaklaşımla tasarlandı.
@@ -2841,42 +2833,42 @@ Section: Comparison
 
 Free alternatives to the Forest app: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant and Pomofocus compared on tree-planting mechanics, phone locking, studying together and ads.
 
-**Short answer:** Short answer: Forest's closest free equivalent is Flora: the same tree mechanic, shared sessions with a friend. If you want a growing garden instead of trees, rooms with friends and a city competition, Pomi. If a task list matters most, Focus To-Do. On a computer, Pomofocus. None of them charge up front on iOS.
+**Short answer:** Short answer: Forest's closest ad-free equivalent is Flora: the same tree mechanic, shared sessions with a friend. If you want a growing garden instead of trees, rooms with friends and a city competition, Pomi. If a task list matters most, Focus To-Do. On a computer, Pomofocus. None of them charge up front on iOS.
 
 ## Giving Forest its due first
 
 Forest is the app that grew the focus-app category. The mechanic is clever: start a session and you plant a sapling; leave the app during the session and it withers. Trees accumulate into a forest, and virtual coins can fund real tree planting. A browser extension covers the computer.
 
-People look for alternatives for three reasons: it is paid on iOS (one-time), the free Android version has ads, and the mechanic is one-dimensional; the fear of killing a tree works for the first months, then you get used to it. Group planting, where one person leaving kills everyone's tree, also creates friction in some friend groups.
+People look for alternatives for three reasons: its extras sit behind a Forest Plus subscription, the Android version shows ads, and the mechanic is one-dimensional; the fear of killing a tree works for the first months, then you get used to it. Group planting, where one person leaving kills everyone's tree, also creates friction in some friend groups.
 
 ## Comparison
 
 | App | Mechanic | Free tier | Ads | Phone lock | Study together | Platforms
 
-| Forest (reference) | Plant a tree; leave and it dies | Android yes, iOS no | In Android free tier | Yes (app permission) | Group tree; one break kills it for all | iOS, Android, browser
+| Forest (reference) | Plant a tree; leave and it dies | Yes; optional Forest Plus subscription | On Android | Yes (app permission) | Group tree; one break kills it for all | iOS, Android, browser
 
 | Pomi | A plant per session in a garden; conquest map and league | Yes, full timer | None | No (encourages distance) | Rooms, everyone on their own timer | iOS, Android
 
 | Flora | Plant a tree; leave and it dies | Yes | None | Yes | Shared tree; one break kills it for all | iOS, Android
 
-| Focus To-Do | Timer + task manager | Yes | None | Partial | No | iOS, Android, desktop, web
+| Focus To-Do | Timer + task manager | Yes | None | Not listed | No | iOS, Android, desktop, Chrome extension
 
-| Study Bunny | Feed a bunny, earn coins | Yes | Yes | No | No | iOS, Android
+| Study Bunny | Earn coins by studying, spend them in a shop | Yes | Yes | Not listed | Not listed | iOS, Android
 
 | Focus Plant | Collect raindrops, grow plants | Yes | Yes | Yes | Limited | iOS, Android
 
 | Pomofocus | Plain web timer | Yes | Yes | No | No | Web
 
-Based on store listings as of September 2026. Prices and features change; check the store before downloading.
+Based on store listings as of November 2026. Prices and features change; check the store before downloading.
 
 ## The apps, one by one
 
 ### 1. Flora Closest substitute
 
-Forest's mechanic, free and without ads. Plant a sapling, leave and it dies; start a shared session with a friend. There is also an optional mode where you pledge money to charity if you break the session. If all you want from Forest is the tree and the lock, the search ends here.
+Forest's mechanic, free and without ads. Plant a sapling, leave and it dies; start a shared session with a friend. It also includes a to-do list and habit tracker, plus opt-in services that plant real trees through partner organisations. If all you want from Forest is the tree and the lock, the search ends here.
 
 Missing
-Shallow statistics; no task management; in group sessions one person's break kills the tree for everyone.
+In group sessions one person's break kills the tree for everyone.
 
 ### 2. Pomi Study together No ads
 
@@ -2900,10 +2892,10 @@ Busy interface; no motivation layer.
 
 ### 4. Study Bunny Character
 
-A bunny you feed by studying, coins and a shop. Popular with high-school students. Cute and free, but ad-heavy and dated.
+A bunny-themed study timer: earn coins by studying and spend them in a shop; it also includes a to-do list, flashcards and a study tracker. Cute and free, but ad-supported.
 
 Missing
-Ads; no social features.
+Ads; the last App Store update was in December 2024.
 
 ### 5. Focus Plant Tree mechanic
 
@@ -2914,10 +2906,10 @@ Ads; limited co-working.
 
 ### 6. Pomofocus Web
 
-No install, no account, a plain timer in the browser. If you work at a computer and want a replacement for Forest's browser extension, it does the job.
+No install, a plain timer in the browser. If you work at a computer and want a replacement for Forest's browser extension, it does the job.
 
 Missing
-No mobile app; the timer stops when the tab closes; ads.
+No native mobile app (it works in a mobile browser); the free tier shows ads.
 
 ## Do you actually need a phone lock?
 
@@ -2940,13 +2932,13 @@ For a broader comparison see the best Pomodoro apps in 2026. Whether gamificatio
 ## Frequently asked questions
 
 **Is there a free alternative to Forest?**
-Yes. Flora offers the same tree-planting and phone-locking mechanic free and without ads. Pomi is also free and ad-free; instead of trees it adds a plant to your garden per session and adds rooms with friends and a city competition.
+Forest itself is free to download (with ads on Android and an optional Forest Plus subscription). For the same mechanic without ads, Flora offers tree planting and phone locking for free. Pomi is also free and ad-free; instead of trees it adds a plant to your garden per session and adds rooms with friends and a city competition.
 
-**Why is Forest paid on iOS?**
-The developer chose a one-time purchase model on iOS, with an ad-supported free version on Android. If you do not want to pay up front, Flora and Pomi offer free starts.
+**Is Forest free?**
+Forest is free to download on iOS and Android. The Android version shows ads, and Forest Plus is an optional subscription with extra tree species and bigger rewards. If you want an ad-free start, Flora and Pomi are free.
 
 **What is the difference between Flora and Forest?**
-The mechanic is nearly identical: plant a sapling, leave and it dies, shared sessions with a friend. Flora is free and ad-free; Forest's browser extension and real-tree programme are not in Flora.
+The mechanic is nearly identical: plant a sapling, leave and it dies, shared sessions with a friend. Flora is free and has no ads on Android. Both offer opt-in real-tree planting; Forest also has a browser extension, while Flora adds a to-do list and habit tracker.
 
 **Does a focus app that doesn't lock the phone work?**
 Yes, because research shows a phone in view lowers attention even when locked. Starting the timer and putting the phone in another room is more effective than a lock. Pomi is designed around that approach.
@@ -3158,3 +3150,1388 @@ People who already enjoy the work and do it regularly; for them it is unnecessar
 - Deci, E. L. & Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. Psychological Inquiry, 11(4).
 - Deci, E. L., Koestner, R. & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychological Bulletin, 125(6).
 - Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6).
+
+---
+
+# O que é a Técnica Pomodoro e como usar? (Guia passo a passo)
+
+URL: https://pomifocus.com/blog/o-que-e-a-tecnica-pomodoro.html
+Language: pt
+Published: 2026-11-03
+Section: Básico
+
+O que é a Técnica Pomodoro e como ela funciona? O ciclo 25/5, a pausa longa, o método original de Francesco Cirillo, os erros mais comuns e como estudantes, vestibulandos e quem trabalha em home office podem adaptar os tempos.
+
+**Resposta rápida:** Resposta rápida: a Técnica Pomodoro divide o trabalho em blocos de 25 minutos de foco sem interrupção, seguidos de pausas de 5 minutos. Depois de quatro blocos, você faz uma pausa mais longa, de 15 a 30 minutos. Francesco Cirillo criou o método no fim dos anos 1980 e o batizou com o nome do cronômetro de cozinha em forma de tomate que usava; pomodoro é "tomate" em italiano. Para testar agora mesmo, use nosso timer Pomodoro online grátis no navegador.
+
+## O que é a Técnica Pomodoro?
+
+No fim dos anos 1980, o universitário Francesco Cirillo não conseguia se obrigar a estudar. Pegou um cronômetro de cozinha em forma de tomate e se perguntou se conseguiria focar por apenas dez minutos. Com o tempo, o método se firmou em blocos de 25 minutos e virou uma das técnicas de gestão de tempo mais usadas do mundo, inclusive entre quem estuda para o Enem, para vestibulares e para concursos públicos no Brasil.
+
+A ideia central cabe em uma frase: gerencie a atenção, não o relógio. Vinte e cinco minutos são curtos o bastante para começar sem resistência e têm um fim claro, então você para antes de esgotar.
+
+## Como usar a Técnica Pomodoro em 6 passos
+
+- Escolha uma única tarefa. Deixe-a concreta: não "estudar matemática", mas "lista de exercícios de derivadas, páginas 40 a 48".
+
+- Programe um timer de 25 minutos. Pode ser um cronômetro de cozinha, o celular ou um app Pomodoro como o Pomi.
+
+- Trabalhe só nessa tarefa até o timer tocar. Se surgir outra ideia, anote e volte a ela depois.
+
+- Pare quando o timer tocar. Mesmo no meio da frase. Essa é a regra mais difícil e a mais importante.
+
+- Faça uma pausa de 5 minutos. Longe das telas: beba água, ande um pouco, olhe pela janela.
+
+- A cada quatro pomodoros, faça uma pausa de 15 a 30 minutos. Depois recomece o ciclo.
+
+## Por que funciona?
+
+- Diminui o custo de começar. "Estudar três horas" assusta; "25 minutos" não. Com o timer rodando, a parte mais difícil já passou.
+
+- Torna o tempo visível. Quando você descobre que uma lista de exercícios leva dois pomodoros, o planejamento fica realista.
+
+- Força as pausas. A atenção vem em ondas, não em linha reta. Pausas curtas e regulares reduzem aquela queda do meio da tarde.
+
+- Mede as interrupções. Conte quantas vezes um pomodoro foi quebrado e você enxerga o tamanho real das suas distrações.
+
+## Os 5 erros mais comuns
+
+- Pegar o celular na pausa. Cinco minutos viram vinte e a atenção zera. Mantenha as pausas sem tela, o que inclui o WhatsApp.
+
+- Trabalhar durante o alarme. "Estou em estado de fluxo" vira exaustão duas horas depois. Comece outro pomodoro, se quiser, mas não pule a pausa.
+
+- Escolher uma tarefa grande demais. "Escrever o TCC" não cabe em um pomodoro. Quebre em partes que terminam em uma sentada.
+
+- Mudar os tempos o tempo todo. Use o clássico 25/5 por duas semanas antes de adaptar.
+
+- Confiar só no timer. Com as notificações ligadas, quem ganha é o celular, não o timer. Ative o modo foco.
+
+## Adaptando os tempos
+
+25/5 é um ponto de partida, não uma regra sagrada. Variações comuns:
+
+| Ciclo | Para quem serve
+
+| 15 / 3 | Quem tem dificuldade para começar, pessoas com TDAH, a primeira semana
+
+| 25 / 5 | O clássico. Estudo, listas de exercícios, e-mails
+
+| 50 / 10 | Trabalho que pede aquecimento: programação, redação, leitura profunda
+
+| 90 / 20 | Perto do ritmo ultradiano. Para quem já tem prática e quer mergulhar numa tarefa só
+
+No Pomi você muda a duração do foco e da pausa nas configurações; seja qual for o tempo, a planta do seu jardim cresce quando a sessão termina. Comparamos esses ciclos com o Flowtime e o 52/17 em um artigo à parte.
+
+## Um recado para quem estuda para prova
+
+Não use o Pomodoro em simulados do Enem, de vestibulares ou de concursos: esses você precisa fazer com o tempo real de prova, justamente para treinar o ritmo. Use o método para aprender conteúdo novo, revisar, fazer resumos e resolver listas de exercícios e questões. Se os seus amigos estudam no mesmo horário, abrir uma sala no Pomi em que cada um roda o seu próprio timer aumenta bastante a motivação; explicamos o motivo no artigo sobre estudar junto.
+
+## Perguntas frequentes
+
+**Quanto tempo dura um pomodoro?**
+O ciclo clássico tem 25 minutos de trabalho e 5 de pausa. Depois de quatro ciclos, faz-se uma pausa longa de 15 a 30 minutos. Os tempos podem ser adaptados, por exemplo para 15/3 ou 50/10.
+
+**Quem inventou a Técnica Pomodoro?**
+Francesco Cirillo, no fim dos anos 1980, quando ainda era universitário. O nome vem do cronômetro de cozinha em forma de tomate que ele usava; pomodoro é "tomate" em italiano.
+
+**O que fazer na pausa do Pomodoro?**
+Fique longe das telas: beba água, levante, caminhe um pouco, olhe pela janela. Uma pausa nas redes sociais transforma 5 minutos em 20 e zera o seu foco.
+
+**A Técnica Pomodoro serve para todo mundo?**
+Serve para a maioria das atividades, mas tarefas criativas longas, que pedem fluxo, podem render mais com blocos de 50/10 ou 90/20. Ela não deve ser usada em simulados, que exigem o tempo real da prova.
+
+**Preciso de um app para usar o Pomodoro?**
+Não, um cronômetro de cozinha basta. O app faz diferença se você quer registrar as sessões, ver estatísticas e estudar junto com amigos. O Pomi oferece isso de graça e sem anúncios.
+
+
+## Fontes
+
+- Cirillo, F. (2018). The Pomodoro Technique. Currency.
+- Ariga, A. & Lleras, A. (2011). Brief and rare mental "breaks" keep you focused. Cognition, 118(3).
+
+---
+
+# Estudar junto online (study with me): por que funciona e como fazer à distância
+
+URL: https://pomifocus.com/blog/estudar-junto-online-study-with-me.html
+Language: pt
+Published: 2026-11-03
+Section: Guia
+
+O que é study with me ("estude comigo") e por que funciona? Body doubling e facilitação social explicados, YouTube x Discord x apps comparados e como estudar junto à distância com as salas do Pomi, em que cada um roda o seu próprio timer.
+
+**Resposta rápida:** Resposta rápida: ver outras pessoas trabalhando reforça no cérebro o sinal de "hora de trabalhar"; psicólogos chamam isso de body doubling e facilitação social. O jeito mais fácil de ter isso em casa é entrar em uma sala de foco com amigos, todos ao mesmo tempo, cada um com o seu timer. Não precisa de câmera nem de microfone. O passo a passo para montar uma biblioteca virtual com amigos no Pomi está em uma página à parte.
+
+## O que é "study with me"?
+
+O "study with me", ou "estude comigo", nasceu no YouTube como um gênero de vídeo: alguém se filma estudando e quem assiste estuda junto. Os vídeos duram horas, sem conversa, geralmente com um timer Pomodoro e som de chuva, e acumulam milhões de visualizações. Durante a pandemia o formato foi para os canais de voz "biblioteca silenciosa" do Discord, 24 horas por dia, e de lá para apps criados especificamente para isso. Quem se prepara para o Enem, para vestibulares ou para concursos conhece bem o clima: ninguém fala, todo mundo estuda.
+
+## Por que funciona?
+
+- Body doubling. Começar e continuar uma tarefa fica mais fácil quando outra pessoa trabalha por perto. O efeito é bem documentado em pessoas com TDAH, mas funciona para quase todo mundo.
+
+- Facilitação social. Robert Zajonc mostrou em 1965 que a presença de outras pessoas melhora o desempenho em tarefas simples e bem treinadas. Revisar matéria e resolver listas de exercícios se encaixam direitinho nessa categoria.
+
+- Efeito compromisso. "A gente se encontra na sala às 9" prende muito mais do que "vou estudar em algum momento".
+
+- Normalização. Quando todo mundo ao redor está trabalhando, trabalhar vira o padrão e as desculpas para procrastinar encolhem.
+
+## Três caminhos: YouTube, Discord e app
+
+| Método | Vantagens | Desvantagens
+
+| Vídeo no YouTube | Zero configuração; você escolhe a duração e o clima | Mão única, ninguém vê você; as recomendações distraem
+
+| Servidor no Discord | Gente de verdade, ao vivo, comunidades grandes | O chat distrai; pressão da câmera; trabalho de montar e moderar
+
+| App de foco (Pomi) | Sala privada com amigos, cada um no seu timer, progresso registrado, no celular | Precisa instalar um app; comunidade menor que a do Discord
+
+## Como funcionam as salas do Pomi
+
+Você cria uma sala no Pomi e o app gera um código de convite de 6 caracteres. Mande para os amigos e eles entram. Na sala, você vê o nome e o status do timer de cada um, mas cada pessoa inicia o seu próprio timer. Não existe contagem regressiva compartilhada: quando alguém termina os 25 minutos e faz uma pausa, a sessão dos outros continua normalmente. Isso elimina a tensão dos modelos em que "se um sair, a árvore de todo mundo morre".
+
+Cada sessão concluída planta uma planta no seu jardim e soma pontos para o seu estado no mapa de conquista. Amigos do mesmo estado estudando na mesma sala estão, literalmente, trabalhando juntos para conquistar regiões para o estado deles.
+
+Sem câmera, sem microfone, sem chat. A sala existe para dar a sensação de "estamos trabalhando juntos em silêncio", não para conversar.
+
+## 5 regras para uma boa sessão de estudo em grupo
+
+- Marque um horário e avise. "Hoje às 20h, código da sala ABC123." O efeito compromisso começa aqui.
+
+- Cada um escreve a sua tarefa antes. Decidir o que estudar depois de entrar queima o primeiro pomodoro.
+
+- Converse nas pausas, não nas sessões. Deixe o papo para os 5 minutos de intervalo.
+
+- Mire em pelo menos 4 pomodoros. Uma sessão só não compensa montar uma sala; duas horas já viram um bloco de estudo de verdade.
+
+- Compartilhe os números no fim. "Fiz 6 sessões hoje" é o melhor motivo para voltar amanhã.
+
+Se você ainda não escolheu um timer, veja a comparação de apps Pomodoro; para entender a técnica em si, leia o guia do Pomodoro.
+
+## Perguntas frequentes
+
+**O que significa study with me?**
+Significa que alguém transmite ou grava a si mesmo estudando enquanto quem assiste estuda ao mesmo tempo. O formato migrou para salas do Discord e para apps como o Pomi, em que amigos trabalham na mesma sala, cada um com o seu timer.
+
+**O que é body doubling?**
+É o efeito de ter outra pessoa presente enquanto você trabalha, o que facilita começar e manter o ritmo. É especialmente forte em pessoas com TDAH e funciona também em salas virtuais.
+
+**Existe um timer compartilhado nas salas do Pomi?**
+Não. Cada pessoa da sala inicia e pausa o seu próprio timer. Quando alguém faz uma pausa, a sessão dos outros não é afetada. A sala existe para criar a sensação de trabalhar junto.
+
+**Como entro em uma sala do Pomi?**
+Quem criou a sala compartilha um código de convite de 6 caracteres. Digite-o na aba Salas e pronto. Não precisa de câmera nem de microfone.
+
+
+## Fontes
+
+- Zajonc, R. B. (1965). Social facilitation. Science, 149(3681).
+
+---
+
+# Pomodoro, 52/17 ou Flowtime? Uma comparação honesta de técnicas de foco
+
+URL: https://pomifocus.com/blog/pomodoro-flowtime-ou-52-17-qual-tecnica-escolher.html
+Language: pt
+Published: 2026-11-03
+Section: Comparação
+
+Pomodoro x 52/17 x Flowtime x blocos ultradianos de 90 minutos x time blocking. Origem, pontos fortes, fraquezas e o tipo de trabalho ideal de cada técnica de foco, e como combiná-las.
+
+**Resposta rápida:** Resposta rápida: se o seu problema é começar e o trabalho se divide em partes, use o Pomodoro (25/5). Se você passa o dia inteiro no computador, teste o 52/17. Se ser interrompido no meio do fluxo te tira do sério, use o Flowtime. Para programação, escrita e pesquisa que pedem aquecimento, o 90/20. Se a sua agenda é cheia, coloque o time blocking por cima de qualquer uma delas. As técnicas não se excluem; a maioria das pessoas usa duas ao mesmo tempo.
+
+## Por que a técnica importa
+
+Toda técnica de foco ataca os mesmos dois problemas: não conseguir começar e não conseguir continuar. O que muda é o como. O Pomodoro facilita o começo com limites curtos e rígidos; o Flowtime tira os limites para proteger o fluxo; o 52/17 e o 90/20 aproximam o limite do ritmo natural do corpo. A técnica certa depende de qual dos dois problemas dói mais em você.
+
+## Cinco técnicas em uma tabela
+
+| Técnica | Ciclo | Origem | Melhor para | Ponto fraco
+
+| Pomodoro | 25 min de trabalho / 5 min de pausa, pausa longa após 4 | Francesco Cirillo, fim dos anos 1980 | Estudo, listas de exercícios, e-mails, tarefas de que você não gosta | O alarme interrompe o fluxo
+
+| 52/17 | 52 min de trabalho / 17 min de pausa | Dados de uso do DeskTime, 2014 | Trabalho de escritório e no computador | 52 minutos é muito para iniciantes
+
+| Flowtime | Trabalhe até perder o foco, anote, faça uma pausa proporcional | Zoë Read-Bivens, 2016 | Trabalho criativo, programação, escrita | Exige disciplina; sem o registro, desmorona
+
+| 90/20 (ultradiano) | 90 min de trabalho / 20 min de pausa | Pesquisa de Kleitman sobre ciclos do sono | Leitura profunda, TCC, design | Só 3 ou 4 blocos por dia; frágil diante de interrupções
+
+| Time blocking | Um horário na agenda para cada tarefa | Popularizado por Cal Newport | Dias cheios de reuniões e tarefas variadas | Não diz nada sobre o que acontece dentro do bloco
+
+## Pomodoro: 25 / 5
+
+Simples e rígido: 25 minutos em uma tarefa, 5 de pausa e uma pausa de 15 a 30 minutos a cada quatro rodadas. Você para quando o alarme toca, mesmo no meio da frase. O método completo está no nosso guia do Pomodoro.
+
+- Ponto forte: a menor barreira para começar. Mesmo no seu dia menos motivado, 25 minutos é aceitável. Contar as interrupções mostra o tamanho real das suas distrações.
+
+- Ponto fraco: o alarme toca no minuto 20, justo quando você entra no fluxo. Cirillo faz isso de propósito ("a pausa é sagrada"), mas para programadores e escritores a regra pode custar caro.
+
+- Para quem: estudantes, procrastinadores, pessoas com TDAH, qualquer um cujo trabalho se divide em partes pequenas.
+
+## 52/17: o que os dados mostraram
+
+Em 2014, o app de controle de tempo DeskTime divulgou que os 10% mais produtivos entre os seus usuários trabalhavam, em média, 52 minutos e depois paravam por 17. Não é um experimento controlado, apenas uma observação de dados de uso, mas os números formam um meio-termo sensato para quem trabalha em escritório ou em home office. A pausa é longa o bastante para você realmente sair da tela.
+
+- Ponto forte: tempo suficiente para aquecer e pausa suficiente para descansar de verdade.
+
+- Ponto fraco: 52 minutos sem interrupção são difíceis se você não está acostumado. Se os 17 minutos forem para as redes sociais, a técnica perde o sentido.
+
+- Para quem: quem passa o dia inteiro no computador e acha o Pomodoro picado demais.
+
+## Flowtime: sem timer, mas com registro
+
+Proposto por Zoë Read-Bivens em 2016, o Flowtime elimina a regra mais criticada do Pomodoro: a interrupção forçada. Você escolhe uma tarefa, anota o horário de início, trabalha até a atenção se dispersar ou o cansaço chegar e anota o horário de fim. A pausa é proporcional ao trabalho: 5 minutos para 25, 8 para 50, 15 para 90.
+
+- Ponto forte: protege o fluxo. Com o tempo, o registro revela a sua capacidade real de foco; a maioria das pessoas descobre que rende melhor entre 35 e 45 minutos.
+
+- Ponto fraco: sem um limite externo, é fácil cair no "só mais um pouquinho". Parou de registrar, a técnica evapora.
+
+- Para quem: quem já tem prática de foco, programadores, escritores, designers.
+
+## 90/20: o ritmo ultradiano
+
+O pesquisador do sono Nathaniel Kleitman propôs que os ciclos de 90 minutos do sono continuam, durante o dia, como uma onda de descanso e atividade. O 90/20 tenta encaixar o trabalho nessa onda. O estudo de Anders Ericsson com violinistas de elite aponta na mesma direção: os melhores alunos praticavam em blocos de cerca de 90 minutos e raramente mais de 4 horas por dia no total.
+
+- Ponto forte: permite um mergulho de verdade no trabalho profundo.
+
+- Ponto fraco: no máximo 3 ou 4 blocos por dia. Achar 90 minutos sem interrupção em um escritório aberto ou em uma casa movimentada é difícil.
+
+- Para quem: quem escreve TCC, dissertação ou tese, pesquisadores, qualquer um que consiga proteger as manhãs.
+
+## Time blocking: a técnica da agenda
+
+É um método de planejamento, não um ritmo. No começo do dia, ou na noite anterior, você dá a cada tarefa um horário na agenda: 9h às 10h30 relatório, 10h30 às 11h e-mails, 11h às 12h30 código. Ele não diz nada sobre o que acontece dentro do bloco, então combina com o Pomodoro ou o 52/17. Em um dia lotado de reuniões, é a técnica mais realista, porque deixa visíveis os intervalos entre elas.
+
+## Combinando técnicas
+
+Na prática, quase ninguém fica em uma só. Três combinações que funcionam:
+
+- Bloco + Pomodoro: um bloco de 2 horas de "estudo" na agenda com 4 pomodoros dentro. O arranjo mais seguro para estudantes, inclusive para quem organiza a semana de estudos do Enem ou de concursos.
+
+- Aquecer com Pomodoro, continuar com Flowtime: comece o dia com um 25; se entrar no fluxo, desligue o timer e registre o tempo. Para manhãs preguiçosas.
+
+- 90/20 de manhã, 25/5 à tarde: trabalho profundo enquanto a mente está fresca, rodadas curtas quando a energia cai.
+
+O Pomi deixa você definir livremente o tempo de foco e de pausa, então o mesmo app roda 25/5, 52/17 ou 90/20; a planta do seu jardim cresce sempre que uma sessão termina. Quantas rodadas por dia são realistas é tema de um artigo à parte.
+
+## Como escolher: três perguntas
+
+- O meu problema real é começar? Se sim, Pomodoro. Limites curtos quebram a resistência de começar.
+
+- Ser interrompido no fluxo me irrita? Se sim, Flowtime ou 90/20.
+
+- Meu dia é cheio de reuniões e interrupções? Se sim, time blocking primeiro e Pomodoro nos intervalos.
+
+Seja qual for a escolha, use-a sem mudanças por duas semanas. Trocar de técnica o tempo todo pode ser a forma mais sofisticada de não trabalhar.
+
+## Perguntas frequentes
+
+**O que é a regra 52/17?**
+Um esquema de 52 minutos de trabalho ininterrupto seguidos de 17 minutos de pausa. Surgiu em 2014 a partir do comportamento médio dos usuários mais produtivos do app de controle de tempo DeskTime; é uma observação de dados de uso, não um experimento controlado.
+
+**O que é a técnica Flowtime?**
+Um método sem timer obrigatório: você trabalha até a atenção se dispersar, anota os horários de início e fim e faz uma pausa proporcional ao tempo trabalhado. Zoë Read-Bivens o propôs em 2016 para resolver o problema do Pomodoro de interromper o fluxo.
+
+**Pomodoro ou Flowtime: qual é melhor?**
+O Pomodoro é melhor se você tem dificuldade para começar e o seu trabalho se divide em partes; o Flowtime é melhor para trabalho criativo em que as interrupções custam caro. Muita gente começa no Pomodoro e migra para o Flowtime conforme ganha prática, ou usa os dois.
+
+**O que é a regra dos 90 minutos?**
+Um esquema de 90 minutos de trabalho e 20 de descanso, derivado da pesquisa de Kleitman sobre ritmos ultradianos. Serve para trabalho profundo e longo, mas só dá para fazer três ou quatro blocos por dia.
+
+**Dá para usar 52/17 ou 90/20 no Pomi?**
+Dá. Os tempos de foco e de pausa são ajustáveis nas configurações do Pomi. Seja qual for a duração, uma sessão concluída planta uma planta no seu jardim e soma pontos para o seu estado.
+
+
+## Fontes
+
+- Cirillo, F. (2018). The Pomodoro Technique. Currency.
+- DeskTime (2014). "The secret of the 10% most productive people? Breaking!" DeskTime blog.
+- Read-Bivens, Z. (2016). "The Flowtime Technique." Medium.
+- Kleitman, N. (1963). Sleep and Wakefulness. University of Chicago Press.
+- Ericsson, K. A., Krampe, R. T. & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. Psychological Review, 100(3).
+- Newport, C. (2016). Deep Work. Grand Central Publishing.
+
+---
+
+# Quantos pomodoros por dia? Metas realistas e o erro que todo mundo comete
+
+URL: https://pomifocus.com/blog/quantos-pomodoros-por-dia.html
+Language: pt
+Published: 2026-11-03
+Section: Guia
+
+Quantos pomodoros fazer por dia? Metas realistas para estudantes, vestibulandos, concurseiros e profissionais, o teto de 4 horas de foco profundo, um plano para aumentar a contagem aos poucos e sinais de esgotamento.
+
+**Resposta rápida:** Resposta rápida: para quem está começando, 4 pomodoros por dia (100 minutos de foco líquido) é uma boa meta. Quando virar hábito, o teto sustentável para a maioria dos estudantes e profissionais é de 8 a 12, ou seja, de 3h30 a 5h de foco real, mais do que cabe em muitos dias de trabalho. Dezesseis ou mais é receita de esgotamento, fora de períodos curtos como a semana de provas.
+
+## Por que "quanto mais, melhor" está errado
+
+A contagem de pomodoros mede entrada, não resultado. Dá para atravessar oito sessões sem resolver nada, ou fechar um assunto em três. Mesmo assim o número é útil, porque é a única coisa que você consegue medir e comparar consigo mesmo ao longo do tempo.
+
+O segundo problema: um pomodoro não dura 25 minutos, dura 30, se você contar a pausa. Com as pausas longas, 8 pomodoros levam cerca de 4h30. Dezesseis são 9 horas, sem espaço para refeições, deslocamento, aulas ou reuniões.
+
+## Quantos para cada situação?
+
+| Situação | Meta diária | Foco líquido | Observação
+
+| Iniciante | 3-4 | 75-100 min | Nas duas primeiras semanas, busque constância, não quantidade
+
+| Estudante com aulas | 4-6 | 100-150 min | Fora do horário de aula; até 8 nos fins de semana
+
+| Preparação em tempo integral (Enem, concurso, residência) | 10-14 | 4-6 horas | Para fases de dois a três meses; não sustente 6 semanas sem um dia de descanso
+
+| Funcionário em tempo integral | 6-8 | 2h30-3h30 | O resto do dia vai para reuniões, e-mails e trabalho superficial
+
+| Home office / freelancer | 8-10 | 3h30-4h | Menos interrupções, então o teto é um pouco maior
+
+| TCC, livro, pesquisa | 6-8 (blocos longos) | 3-4 horas | Com 50/10 a contagem cai pela metade, o tempo continua o mesmo
+
+## O teto de 4 horas
+
+Os limites superiores dessa tabela não são arbitrários. No estudo de 1993 que deu origem ao debate das "10 mil horas", Anders Ericsson descobriu que os melhores violinistas praticavam de forma deliberada por, no máximo, cerca de 4 horas por dia; sessões mais longas derrubavam a qualidade. Observações de escritores e matemáticos apontam o mesmo: em trabalho profundo e exigente de atenção, de 4 a 5 horas por dia é o teto para a maioria das pessoas. Além disso, o trabalho escorrega para tarefas superficiais ou vira uma dívida cobrada no dia seguinte.
+
+Esse é um teto para foco intenso, não para o trabalho total. Leitura, revisão e edição podem vir por cima.
+
+## Como aumentar a sua contagem
+
+- Constância primeiro. Três pomodoros todo dia, por duas semanas. Não faltar importa mais do que bater oito.
+
+- Acrescente uma sessão por semana. De 3 para 4, de 4 para 5. Sem saltos; um salto hoje vira zero amanhã.
+
+- Proteja o bloco da manhã. Coloque os quatro primeiros pomodoros nas primeiras horas livres. O que vier à tarde é bônus.
+
+- Conte as interrupções. O método original de Cirillo marca cada interrupção. A contagem de sessões não sobe enquanto a de interrupções não cair.
+
+- Deixe a contagem visível. Um risquinho no papel, um X no calendário ou o jardim do Pomi. Progresso visível é o jeito mais barato de aumentar o número.
+
+## Quando parar
+
+Três sinais de que você está pegando emprestado do amanhã: ler o mesmo parágrafo três vezes, pegar o celular com mais frequência nas pausas e não se lembrar do que fez no fim de uma sessão. Num dia assim, uma caminhada no lugar do sexto pomodoro salva os oito de amanhã.
+
+## Pense na semana, não no dia
+
+Uma meta diária faz um dia ruim parecer fracasso. Uma meta semanal perdoa mais: 30 pomodoros por semana podem ser 4 num dia e 8 no outro. As estatísticas semanais e a liga semanal do Pomi funcionam exatamente nessa lógica; elas julgam a sua semana, não o seu dia.
+
+## Perguntas frequentes
+
+**Quantos pomodoros devo fazer por dia?**
+Três a quatro para iniciantes, oito a doze para quem já tem prática. Doze pomodoros são cerca de 5 horas de foco líquido, perto do teto diário para trabalho profundo.
+
+**Quantas horas são 8 pomodoros?**
+Cerca de 4h30 contando as pausas. O foco líquido é de 8 × 25 = 200 minutos, ou 3 horas e 20 minutos.
+
+**É possível fazer 16 pomodoros por dia?**
+É possível por períodos curtos, mas não é sustentável. Dezesseis pomodoros com as pausas são 9 horas. Fora exceções como a semana de provas, passar de 12 costuma derrubar a produtividade no dia seguinte.
+
+**Quantas horas devo estudar por dia?**
+Para quem tem aulas, de 2 a 2h30 de foco líquido fora do horário de aula (4 a 6 pomodoros) bastam. Para a preparação em tempo integral, de 4 a 6 horas de foco líquido é o limite superior, e o resto do tempo vai para revisão e tarefas mais leves.
+
+**Como acompanho minha contagem de pomodoros?**
+Um risquinho no papel é o mais simples. Se você usa um app, o Pomi planta uma planta no seu jardim a cada sessão concluída e mostra o total nas estatísticas semanais, então você enxerga o progresso sem precisar contar.
+
+
+## Fontes
+
+- Ericsson, K. A., Krampe, R. T. & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. Psychological Review, 100(3).
+- Cirillo, F. (2018). The Pomodoro Technique. Currency.
+- Newport, C. (2016). Deep Work. Grand Central Publishing.
+
+---
+
+# Como parar de procrastinar: por que a gente enrola e o que realmente funciona
+
+URL: https://pomifocus.com/blog/como-parar-de-procrastinar.html
+Language: pt
+Published: 2026-11-03
+Section: Básico
+
+Por que procrastinamos e como parar? A raiz emocional da procrastinação segundo a pesquisa, a regra dos 2 minutos, intenções de implementação, Pomodoro e estudar junto: 7 métodos para usar hoje, com atenção especial a quem estuda para o Enem, vestibulares e concursos.
+
+**Resposta rápida:** Resposta rápida: procrastinar não é preguiça; é uma fuga de curto prazo de um sentimento desagradável, como tédio, ansiedade ou dúvida sobre si mesmo. Por isso a solução é encolher o sentimento: deixe a tarefa tão pequena que dê para começar em 2 minutos, escreva quando e onde vai fazê-la, programe um timer de 25 minutos e, se possível, trabalhe perto de outras pessoas. Passados os primeiros 5 minutos, metade do sentimento já foi embora.
+
+## O que a procrastinação é, e o que não é
+
+Procrastinar é adiar voluntariamente uma tarefa mesmo sabendo que isso vai te prejudicar. A expressão-chave é "mesmo sabendo": não falta informação e, em geral, nem plano. A metanálise de Piers Steel, de 2007, que reuniu 691 estudos, concluiu que de 80% a 95% dos universitários procrastinam com frequência e cerca de metade considera isso um problema. Procrastinar é a regra, não a exceção. Quem já deixou a redação do Enem, o resumo da prova ou a lista do concurso "para amanhã" sabe do que se trata.
+
+Steel apontou como preditores mais fortes o quanto a tarefa é desagradável, o quanto a recompensa está distante, a impulsividade da pessoa e a baixa confiança em conseguir fazê-la. A habilidade de gerir o tempo fica perto do fim da lista.
+
+## O mecanismo real: consertar o humor de curto prazo
+
+O modelo proposto por Fuschia Sirois e Timothy Pychyl em 2013 é hoje o principal da área: procrastinar é sacrificar o seu eu do futuro para consertar como você se sente agora. Abrir o livro desperta tédio, ansiedade ou o pensamento "não vou conseguir"; pegar o celular alivia isso na hora. O cérebro aprende o ciclo. Vem a culpa, e a culpa alimenta mais evitação.
+
+A consequência prática: "ficar bravo consigo mesmo e ter disciplina" aumenta a procrastinação, porque infla o sentimento ruim. Em um estudo do mesmo grupo, estudantes que se perdoaram por ter procrastinado antes da primeira prova procrastinaram menos antes da segunda.
+
+## 7 métodos para usar hoje
+
+### 1. Encolha a tarefa para 2 minutos
+
+A regra de David Allen, adaptada: em vez de "estudar o capítulo", "abrir o livro e ler o primeiro título". Uma tarefa de dois minutos gera um sentimento pequeno, então a evitação também é pequena. Continuar é muito mais fácil do que começar.
+
+### 2. Escreva uma intenção de implementação: quando, onde, o quê
+
+A pesquisa de Peter Gollwitzer mostrou que quem escrevia planos na forma "na situação Y, eu farei Z" alcançava os objetivos duas a três vezes mais do que quem só definia uma meta. A frase fica assim: "Amanhã, às 9h, na mesa da cozinha, vou abrir a lista de exercícios de matemática na página 40." Você tira a decisão das 9h de amanhã e a resolve hoje à noite.
+
+### 3. Programe um timer de 25 minutos
+
+O Pomodoro funciona bem contra a procrastinação porque o fim é conhecido de antemão. "Vou estudar três horas" é vago e assustador; "25 minutos e depois eu levanto" é suportável. Com o timer rodando, a parte mais difícil, começar, já passou. Veja o guia do Pomodoro.
+
+### 4. Prepare o ambiente com antecedência
+
+Reduza a zero o custo de começar a tarefa que você evita: livro aberto, caderno ao lado, celular em outro cômodo, água na mesa. Uma mesa arrumada na noite anterior elimina cinco pequenas decisões pela manhã.
+
+### 5. Trabalhe perto de outras pessoas
+
+Uma biblioteca, um café ou uma sala de foco online. Ver outra pessoa trabalhando baixa o limiar para começar; isso se chama body doubling. Abrir uma sala no Pomi com amigos, cada um no seu timer, dá esse efeito em casa. O mecanismo está explicado no artigo sobre estudar junto.
+
+### 6. Deixe o progresso visível
+
+Uma das causas da procrastinação é a recompensa estar longe. Preencha esse vão com recompensas pequenas e visíveis: um X no calendário, um risquinho, uma planta que entra no jardim a cada sessão concluída. O sistema não importa; importa que o trabalho de hoje deixe uma marca hoje.
+
+### 7. Perdoe-se e volte aos 2 minutos
+
+Isso é um achado de pesquisa, não um convite a pegar leve. Cada minuto gasto com raiva de si mesmo por ter procrastinado alimenta o sentimento que faz a procrastinação funcionar. "Ontem já foi; vou abrir o livro agora" quebra o ciclo.
+
+## Quando você precisa de mais do que isso
+
+Se a procrastinação atinge todas as áreas da vida, dura meses e inclui sono, relacionamentos ou saúde, ela pode estar por cima de um TDAH, de uma depressão ou de um transtorno de ansiedade. Os métodos acima ainda ajudam, mas não vão bastar sozinhos; conversar com um profissional é o caminho mais curto. No Brasil, o atendimento psicológico gratuito está disponível pelo SUS, nos CAPS e nas unidades básicas de saúde, e o CVV (telefone 188, 24 horas) acolhe quem está em sofrimento emocional.
+
+## Resumo em uma frase
+
+Como a procrastinação é uma questão de sentimentos, a solução também é: deixe a tarefa pequena, decida com antecedência, limite o tempo, não fique sozinho e perdoe-se. Tudo isso cabe em uma única sessão de 25 minutos.
+
+## Perguntas frequentes
+
+**Por que eu procrastino tanto?**
+A pesquisa mostra que a procrastinação é uma fuga de curto prazo do sentimento desagradável que uma tarefa provoca, como tédio, ansiedade ou dúvida sobre si mesmo. É um problema de regulação emocional, não de preguiça ou de má gestão do tempo, e por isso se criticar só piora.
+
+**Qual é a forma mais rápida de parar de procrastinar?**
+Encolha a tarefa até que dê para começar em 2 minutos e programe um timer de 25 minutos. Começar é a parte mais difícil; continuar, com o timer rodando, é comparativamente fácil.
+
+**O que é a regra dos 2 minutos?**
+Reduzir o início de uma tarefa ao menor passo possível, que leve dois minutos, como "abrir o livro e ler o primeiro parágrafo". Um passo pequeno gera um sentimento pequeno, então há menos o que evitar.
+
+**A Técnica Pomodoro ajuda a procrastinar menos?**
+Ajuda, principalmente no problema de começar. A duração curta e fixa baixa a resistência inicial, e as pausas obrigatórias evitam o esgotamento. No longo prazo, funciona melhor combinada com estudar perto de outras pessoas e com progresso visível.
+
+**Procrastinação é um transtorno?**
+Sozinha, não; a grande maioria dos estudantes procrastina com frequência. Se ela atinge todas as áreas da vida, dura meses e atrapalha o dia a dia, pode estar ligada a TDAH, depressão ou ansiedade, e vale procurar um profissional de saúde.
+
+
+## Fontes
+
+- Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. Psychological Bulletin, 133(1).
+- Sirois, F. & Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. Social and Personality Psychology Compass, 7(2).
+- Wohl, M. J. A., Pychyl, T. A. & Bennett, S. H. (2010). I forgive myself, now I can study. Personality and Individual Differences, 48(7).
+- Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7).
+- Allen, D. (2001). Getting Things Done. Viking.
+
+---
+
+# Os melhores sons para estudar e focar: chuva, cafeteria, ruído branco e música comparados
+
+URL: https://pomifocus.com/blog/melhores-sons-para-estudar-e-focar.html
+Language: pt
+Published: 2026-11-03
+Section: Guia
+
+Os melhores sons para estudar e trabalhar: chuva, ambiente de cafeteria, ruído branco, rosa e marrom, música instrumental e lo-fi comparados. O que a pesquisa diz sobre qual som combina com qual tarefa.
+
+**Resposta rápida:** Resposta rápida: para ler e escrever, música com letra atrapalha; sons contínuos e sem palavras (chuva, ruído marrom, um murmúrio baixo de cafeteria) são neutros ou ajudam. Para trabalho mecânico, como revisão e listas de exercícios, uma música de que você gosta pode aumentar a motivação. A regra geral: se o som não muda, ele fica no fundo; se muda, puxa a atenção.
+
+## Por que o som funciona (ou não)
+
+A atenção reage a mudanças. Em um cômodo silencioso, uma porta rangendo, a voz de um vizinho ou uma buzina distante tiram você do foco toda vez. Quem estuda em casa, perto de uma rua movimentada, de uma obra ou da TV da sala, conhece bem isso. Um som de fundo contínuo cobre essas mudanças; é o que se chama de mascaramento. A chuva funciona não por causa de uma frequência mágica, mas porque é previsível.
+
+Por outro lado, se o som carrega informação, como letra de música ou fala inteligível, as áreas de linguagem do cérebro o processam querendo você ou não. É por isso que o mesmo som pode ajudar em uma tarefa e atrapalhar em outra.
+
+## Tipos de som e o trabalho que combina com cada um
+
+| Som | Leitura / escrita | Listas de exercícios / revisão | Trabalho criativo | Observação
+
+| Silêncio total | Bom (se o ambiente for silencioso) | Bom | Razoável | Pode ser a pior opção em uma casa barulhenta
+
+| Chuva / natureza | Muito bom | Bom | Bom | Contínuo e sem informação; a escolha mais segura
+
+| Murmúrio de cafeteria | Bom (se a fala for ininteligível) | Bom | Muito bom | Ruído moderado pode estimular a criatividade
+
+| Ruído branco | Bom | Bom | Razoável | Chiado; algumas pessoas acham irritante
+
+| Ruído rosa / marrom | Muito bom | Bom | Razoável | Mais grave, mais fácil de ouvir em sessões longas
+
+| Instrumental / lo-fi | Razoável | Bom | Bom | Escolha faixas com pouca variação de ritmo e dinâmica
+
+| Música com letra | Ruim | Razoável | Razoável | Reduz de forma mensurável a compreensão de leitura
+
+| Podcast / vídeo | Muito ruim | Ruim | Ruim | Os dois disputam o processamento de linguagem; um perde
+
+## O que a pesquisa diz
+
+- Letra e leitura: no estudo de Perham e Currie, de 2014, quem ouvia música com letra de que gostava teve compreensão de leitura claramente menor do que quem estava em silêncio ou com música instrumental. Gostar da música não ajudou. Vale para funk, sertanejo, pop ou qualquer outro estilo, desde que tenha letra em uma língua que você entende.
+
+- Ruído moderado e criatividade: Mehta, Zhu e Cheema (2012) descobriram que um ruído ambiente de cerca de 70 decibéis, mais ou menos o de uma cafeteria movimentada, melhorou a solução criativa de problemas em comparação com o silêncio, enquanto 85 decibéis piorou. É a base do mito da cafeteria, e ele é em parte verdadeiro.
+
+- Ruído branco e atenção: Söderlund e colegas (2007) observaram que o ruído branco melhorou o desempenho de memória em crianças com dificuldades de atenção, mas o reduziu um pouco nas crianças sem dificuldades. O benefício depende da pessoa.
+
+- Mascaramento: pesquisas em escritórios abertos mostram de forma consistente que a fala inteligível é o som mais prejudicial. Quando um som de fundo contínuo a cobre, o desempenho se recupera.
+
+## Branco, rosa, marrom: qual é a diferença?
+
+Os três são ruídos aleatórios; a diferença está em como a energia se distribui pelas frequências. O ruído branco tem a mesma potência em todas as frequências e soa como chiado, como a estática do rádio. O ruído rosa atenua os agudos e soa como uma chuva forte. O ruído marrom vai ainda mais fundo, como uma cachoeira distante ou o interior de um avião. Em sessões longas, a maioria das pessoas acha o rosa ou o marrom menos cansativo; teste cada um e decida.
+
+## 5 regras para usar bem o som
+
+- Ligue o som com a sessão e desligue na pausa. Com o tempo, o som vira um sinal de "hora de trabalhar"; o Pavlov trabalha a seu favor.
+
+- Mantenha o volume baixo. A meta é cobrir o ambiente, não abafá-lo. Fique abaixo do nível de uma conversa.
+
+- Não fique mexendo em playlist. Cada escolha de faixa é uma decisão, e cada decisão custa atenção. Escolha um som longo ou um ambiente misturado.
+
+- Troque o som conforme a tarefa. Chuva para ler, lo-fi para listas de exercícios, cafeteria para brainstorming.
+
+- Fone de ouvido nem sempre é necessário. Uma chuva baixa na caixa de som dá o mesmo mascaramento sem cansar o ouvido. Se o barulho de casa for muito alto, um fone com cancelamento de ruído resolve.
+
+## Sons de foco no Pomi
+
+O Pomi traz chuva, cafeteria, floresta e outros sons, e você ajusta o volume de cada um separadamente e os mistura: uma chuva leve sobre um murmúrio distante de cafeteria, por exemplo. Os sons rodam com o timer e param quando a sessão termina, então você nunca precisa abrir outro app para caçar uma playlist. Para outras ferramentas, veja o guia de apps de foco.
+
+## Perguntas frequentes
+
+**Ouvir música enquanto estuda atrapalha?**
+Música com letra reduz de forma mensurável a compreensão em tarefas que exigem muita linguagem, como ler e escrever. Música instrumental e contínua ou sons da natureza são neutros ou ajudam a maioria das pessoas. Em tarefas mecânicas, como listas de exercícios, uma música de que você gosta pode melhorar a motivação.
+
+**Qual é o melhor som para se concentrar?**
+Não há uma resposta única, mas as opções mais seguras são sons contínuos que não carregam informação: chuva, ruído marrom, um murmúrio ininteligível de cafeteria. Eles mascaram mudanças bruscas do ambiente e reduzem as quebras de atenção.
+
+**Qual é a diferença entre ruído branco e ruído marrom?**
+Os dois são ruídos aleatórios. O branco tem a mesma potência em todas as frequências e soa como chiado; o marrom concentra a energia nas frequências graves e soa como uma cachoeira ou o interior de um avião. A maioria das pessoas acha o marrom ou o rosa mais confortável para ouvir por muito tempo.
+
+**Por que o barulho de cafeteria ajuda algumas pessoas a focar?**
+Um murmúrio moderado e contínuo, de uns 70 decibéis, mascara sons repentinos e, segundo a pesquisa, melhora um pouco o pensamento criativo. Se as conversas passam a ser inteligíveis, o efeito se inverte.
+
+**Música lo-fi é boa para estudar?**
+Geralmente sim: não tem palavras, é repetitiva e quase não varia de intensidade, então fica no fundo. Para trabalho de muita leitura, sons totalmente sem informação, como chuva ou ruído, ainda são mais seguros.
+
+
+## Fontes
+
+- Perham, N. & Currie, H. (2014). Does listening to preferred music improve reading comprehension performance? Applied Cognitive Psychology, 28(2).
+- Mehta, R., Zhu, R. & Cheema, A. (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. Journal of Consumer Research, 39(4).
+- Söderlund, G., Sikström, S. & Smart, A. (2007). Listen to the noise: Noise is beneficial for cognitive performance in ADHD. Journal of Child Psychology and Psychiatry, 48(8).
+- Haapakangas, A., Hongisto, V. et al. (2014). Effects of five speech masking sounds on performance and acoustic satisfaction. Acta Acustica united with Acustica, 100(2).
+
+---
+
+# Como parar de olhar o celular enquanto estuda: 9 jeitos que não dependem de força de vontade
+
+URL: https://pomifocus.com/blog/como-parar-de-olhar-o-celular-enquanto-estuda.html
+Language: pt
+Published: 2026-11-03
+Section: Estudantes
+
+Como parar de olhar o celular enquanto estuda: a pesquisa sobre a simples presença do aparelho, deixar o celular em outro cômodo, tela em tons de cinza, modo Foco, notificações, a regra da pausa e o Pomodoro. Nove métodos práticos, do WhatsApp ao TikTok.
+
+**Resposta rápida:** Resposta rápida: confie na distância, não na força de vontade. Deixe o celular em outro cômodo; se não der, dentro da mochila, virado para baixo. Silencie as notificações durante toda a sessão, ponha a tela em tons de cinza e tire as redes sociais da tela inicial. Em vez de proibir o celular, leve-o para a pausa e limite-o com um timer. Configure isso uma vez e você deixa de ter que decidir todo dia.
+
+## O problema não é olhar; é o celular estar ali
+
+Em um experimento de 2017 com cerca de 800 participantes, Adrian Ward e colegas, da Universidade do Texas, pediram que as pessoas deixassem o celular em um de três lugares: sobre a mesa, no bolso ou na bolsa, ou em outro cômodo. Todos os aparelhos estavam no silencioso e ninguém mexeu neles. Mesmo assim, quem estava com o celular sobre a mesa foi pior, de forma mensurável, em testes de memória de trabalho e de inteligência fluida do que quem o deixou em outro cômodo. Os pesquisadores chamaram o efeito de "brain drain": ignorar o celular custa atenção o tempo todo.
+
+Então decidir "não vou olhar" não basta. Se o celular está à vista, o custo já está sendo pago. A solução é a distância, não a força de vontade.
+
+## 9 métodos, do mais fácil ao mais difícil
+
+### 1. Deixe-o em outro cômodo
+
+O método mais eficaz de todos. Ter que levantar e andar mata a maior parte da vontade. Se tiver mais alguém em casa, entregue o aparelho a essa pessoa; entregar prende mais do que trancar.
+
+### 2. Tire-o do campo de visão
+
+Se outro cômodo não for possível: dentro da mochila, em uma gaveta ou, no mínimo, virado para baixo atrás de você. No experimento de Ward, até o celular no bolso se saiu melhor do que o que estava sobre a mesa.
+
+### 3. Sem notificações durante toda a sessão
+
+O modo Foco no iPhone, o Não perturbe no Android. Configure uma vez para ele ligar sozinho nas suas sessões de 25 minutos. Você pode liberar ligações de uma ou duas pessoas para emergências; não libere apps de mensagem, a começar pelo WhatsApp.
+
+### 4. Mude a tela para tons de cinza
+
+A cor é a atração mais forte que os apps têm. Ativar os tons de cinza nos ajustes de acessibilidade transforma o celular em um aparelho chato. Programe para ligar no horário de estudo.
+
+### 5. Tire as redes sociais da tela inicial
+
+Não precisa apagar. Leve Instagram, TikTok e companhia para a segunda ou terceira página, dentro de uma pasta. Ter que procurar quebra o reflexo do "só uma olhadinha"; a maioria das aberturas é reflexo, não decisão.
+
+### 6. Não proíba o celular; leve-o para a pausa
+
+Proibição aumenta a vontade. Faça a regra assim: nada durante a sessão, liberado na pausa, com timer. Três dos cinco minutos de pausa podem ir para o celular; quando o timer tocar, ele desce. Isso torna os 25 minutos mais suportáveis.
+
+### 7. Deixe o timer em outro lugar que não a tela do celular
+
+Se o timer mora no celular, você tem a desculpa perfeita para deixar o aparelho em cima da mesa. Use um cronômetro de cozinha ou inicie o app e vire o celular para baixo, a certa distância. O timer do Pomi continua contando com a tela apagada e o app em segundo plano: inicie, vire, afaste.
+
+### 8. Um caderninho de interrupções
+
+Quando bater a vontade de "pesquisar isso rapidinho" ou de "responder aquela pessoa" no meio da sessão, anote no papel. Escrever costuma dissolver a vontade; se não dissolver, resolva na pausa. É a regra menos conhecida e mais útil do método original de Cirillo.
+
+### 9. Escreva o seu motivo e cole atrás do celular
+
+Parece simples, mas funciona: "Passar em Medicina." A única frase que você vê quando pega o aparelho. Às vezes isso é suficiente.
+
+## Quanto os apps de bloqueio ajudam?
+
+Forest, Flora, Opal e apps parecidos transformam deixar o celular de lado em um jogo: saiu do app, a árvore morre, ou os aplicativos são bloqueados. Funcionam bem em duas situações: quando o celular não pode ir para outro cômodo (república estudantil, ônibus lotado, kitnet) e quando a gamificação te motiva. Para a maioria das pessoas, outro cômodo é ao mesmo tempo gratuito e mais eficaz. Comparamos as opções no artigo sobre alternativas ao Forest.
+
+## A abordagem do Pomi
+
+O Pomi não bloqueia o seu celular; ele foi pensado para você iniciar o timer e afastar o aparelho. A planta que entra no seu jardim e os pontos que o seu estado ganha quando a sessão termina são a recompensa visível por "25 minutos sem olhar". Se você está em uma sala com amigos, pegar o celular enquanto todos os timers estão rodando fica um pouco mais difícil; a pressão social joga a seu favor.
+
+## Uma configuração de dois minutos
+
+- Crie um modo de foco que ligue sozinho no horário de estudo.
+
+- Configure um atalho para tons de cinza.
+
+- Coloque as redes sociais dentro de uma pasta.
+
+- Deixe papel e caneta na mesa (caderninho de interrupções).
+
+- Na próxima sessão, deixe o celular em outro cômodo. Estranho no primeiro dia, normal no terceiro.
+
+## Perguntas frequentes
+
+**Por que é difícil estudar com o celular em cima da mesa?**
+A pesquisa mostra que um celular à vista reduz o desempenho da memória de trabalho, mesmo silencioso e virado para baixo. Ignorá-lo custa atenção o tempo todo. Por isso a solução mais eficaz é deixar o celular em outro cômodo.
+
+**Devo desligar o celular completamente enquanto estudo?**
+Deixá-lo em outro cômodo costuma bastar e é mais fácil de sustentar do que desligar. No modo Foco, dá para liberar ligações de uma ou duas pessoas para emergências; apps de mensagem não devem ser exceção.
+
+**Apps que bloqueiam o celular funcionam?**
+Funcionam quando você não consegue deixar o aparelho em outro cômodo, ou quando a gamificação te motiva. Para a maioria das pessoas, a distância física é gratuita e mais eficaz. Forest, Flora e Opal são os exemplos mais conhecidos dessa categoria.
+
+**E se o meu timer Pomodoro estiver no celular?**
+Inicie o timer e depois vire o celular para baixo e afaste-o. Apps como o Pomi continuam contando com a tela apagada e em segundo plano. Um cronômetro de cozinha ou um relógio também servem.
+
+**Posso olhar o celular na pausa?**
+Pode, com timer. No máximo três dos cinco minutos de pausa devem ir para o celular, e ele desce quando o timer tocar. Proibição durante as sessões e permissão limitada nas pausas deixa a regra sustentável.
+
+
+## Fontes
+
+- Ward, A. F., Duke, K., Gneezy, A. & Bos, M. W. (2017). Brain Drain: The mere presence of one's own smartphone reduces available cognitive capacity. Journal of the Association for Consumer Research, 2(2).
+- Thornton, B., Faires, A., Robbins, M. & Rollins, E. (2014). The mere presence of a cell phone may be distracting. Social Psychology, 45(6).
+- Cirillo, F. (2018). The Pomodoro Technique. Currency.
+
+---
+
+# Técnicas de estudo comprovadas pela ciência: 7 métodos que a pesquisa mostra que funcionam
+
+URL: https://pomifocus.com/blog/tecnicas-de-estudo-comprovadas-pela-ciencia.html
+Language: pt
+Published: 2026-11-03
+Section: Estudantes
+
+Técnicas de estudo comprovadas pela ciência: recuperação ativa, repetição espaçada, intercalação, autoteste, técnica Feynman, Pomodoro e sono. A pesquisa por trás de cada uma e como aplicar em 25 minutos, para quem estuda para o Enem, vestibulares e concursos.
+
+**Resposta rápida:** Resposta rápida: as duas técnicas com mais evidência são o autoteste (recuperação ativa) e a repetição espaçada. Some a intercalação (misturar assuntos) e explicar com as próprias palavras, e a retenção sobe de forma perceptível. Reler, grifar e resumir são fracos sozinhos. O Pomodoro é o recipiente: use os últimos 3 minutos de cada 25 para relembrar com o livro fechado.
+
+## De onde vem esta lista
+
+Em 2013, John Dunlosky e colegas avaliaram as dez técnicas de estudo mais comuns em centenas de pesquisas e deram a cada uma uma nota de utilidade alta, moderada ou baixa. O resultado é incômodo: os métodos mais usados (reler, grifar) tiraram nota baixa; os menos usados (autoteste, espaçamento) tiraram nota alta. A lista abaixo se baseia nessa revisão e nas pesquisas que vieram depois.
+
+| Técnica | Força da evidência | Com que frequência estudantes usam
+
+| Autoteste (recuperação ativa) | Alta | Raramente
+
+| Repetição espaçada | Alta | Raramente
+
+| Intercalação | Moderada | Muito raramente
+
+| Autoexplicação / Feynman | Moderada | Raramente
+
+| Resumir | Baixa a moderada | Comum
+
+| Grifar | Baixa | Muito comum
+
+| Reler | Baixa | A mais comum
+
+No Brasil, a combinação de marca-texto, resumo colorido e releitura é quase uma tradição de cursinho. Ela dá a sensação de estar estudando, e é justamente aí que mora o problema.
+
+## 1. Recuperação ativa: feche o livro e lembre
+
+O que é: puxar a informação da memória em vez de lê-la de novo. Resolver questões, explicar com o livro fechado, escrever em uma folha em branco, criar as suas próprias perguntas.
+
+Evidência: no experimento de Roediger e Karpicke, de 2006, estudantes que leram um texto quatro vezes lembraram claramente menos uma semana depois do que estudantes que o leram uma vez e tentaram recordá-lo três vezes; e os que releram achavam que tinham aprendido mais. A familiaridade que a releitura cria é confundida com saber.
+
+Em 25 minutos: estude por 20, feche o livro e escreva o que lembra por 3, confira as lacunas por 2. Só essa mudança aumenta a eficiência do estudo mais do que qualquer outra. Para quem se prepara para o Enem, vestibulares ou concursos, o equivalente natural é resolver questões de provas anteriores e conferir o gabarito: cada questão é um autoteste, e o erro mostra exatamente o que revisar.
+
+## 2. Repetição espaçada: não tudo de uma vez
+
+O que é: distribuir três horas de um assunto ao longo de três dias em vez de uma única sentada, e depois fazer revisões curtas após 3 dias, 1 semana, 3 semanas.
+
+Evidência: a metanálise de Cepeda e colegas, de 2006, com 254 estudos, mostrou uma vantagem consistente da prática espaçada sobre a concentrada. O melhor intervalo depende de quão longe está a prova: para uma prova daqui a um mês, cerca de uma semana entre as revisões funciona bem.
+
+Como aplicar: coloque um bloco "sexta: revisar a semana" no seu planejamento semanal. Se usa flashcards, use uma ferramenta como o Anki, que define os intervalos automaticamente.
+
+## 3. Intercalação: misture os assuntos
+
+O que é: misturar exercícios de assuntos diferentes em vez de resolver 30 do mesmo tipo em sequência (prática em blocos).
+
+Evidência: no estudo de Rohrer e Taylor, de 2007, estudantes que resolveram problemas de matemática em ordem misturada erraram mais durante o treino, mas tiraram aproximadamente o dobro em um teste uma semana depois, em comparação com quem praticou em blocos. Misturar também treina a pergunta "qual método uso aqui?", que é exatamente o que as provas cobram.
+
+Como aplicar: em um bloco de exercícios, 30 questões misturadas de três assuntos em vez de 10 por assunto. Dá desconforto; a dificuldade é o que faz funcionar. Os simulados do Enem já funcionam assim, com assuntos embaralhados, e treinar nesse formato prepara melhor do que estudar uma matéria por vez.
+
+## 4. A técnica Feynman: explique para uma criança de 12 anos
+
+O que é: escrever ou dizer o assunto em linguagem simples, com as suas palavras, como se fosse para alguém que não sabe nada. Onde você trava é o que você não sabe.
+
+Evidência: a "autoexplicação" recebe utilidade moderada na revisão de Dunlosky; o seu verdadeiro poder é combinar recuperação ativa com a detecção de lacunas. O que você não consegue explicar, você não aprendeu.
+
+Em 25 minutos: estude um assunto por 15 e depois escreva "estou explicando isso para um amigo" em uma folha em branco por 10. Marque as frases em que você travou; elas são o tema da sua próxima sessão.
+
+## 5. Pomodoro: o recipiente
+
+O que é: 25 minutos em uma tarefa, 5 de pausa. O guia completo está aqui.
+
+Por que está na lista: o Pomodoro não é uma técnica de aprendizagem; é uma técnica de atenção. Mas os quatro métodos acima exigem atenção, e o Pomodoro fatia a atenção em pedaços. Ponha a recuperação ativa nos últimos 3 minutos de cada sessão e a própria sessão vira uma ferramenta de aprendizagem. No Pomi, vincular cada sessão a uma tarefa permite ver quantas sessões cada assunto recebeu, o que facilita planejar o espaçamento.
+
+## 6. Sono: consolidação de graça
+
+O que é: de 7 a 9 horas por noite, inclusive na véspera da prova.
+
+Evidência: a maior parte da transferência do que foi aprendido no dia para a memória de longo prazo acontece durante o sono, em especial no sono profundo e no REM. Os estudos reunidos por Walker mostram que uma noite em claro também reduz a capacidade de aprender conteúdo novo no dia seguinte. Estudar até as 3h da manhã perde duas vezes: o que você estudou não se consolida e você não consegue aprender amanhã. Vale lembrar disso na véspera do Enem: dormir bem rende mais do que mais uma madrugada de revisão.
+
+Como aplicar: termine a sua última sessão uma hora antes de dormir e faça dela uma sessão de revisão; o que vem logo antes do sono se consolida melhor.
+
+## 7. Estudar junto, se for feito do jeito certo
+
+O que é: mesmo horário, mesma sala, cada um no seu trabalho. Sem conversa.
+
+Evidência: a pesquisa sobre facilitação social mostra desde a década de 1960 que a presença de outras pessoas melhora o desempenho em tarefas bem treinadas. Revisão e listas de exercícios são exatamente isso. Detalhes no artigo sobre estudar junto.
+
+Como aplicar: três noites por semana, horário fixo, 4 pomodoros. Se não dá para se encontrar pessoalmente, uma sala no Pomi: cada um entra com o seu timer e a conversa espera a pausa.
+
+## Encaixando tudo em uma semana
+
+- Toda sessão: últimos 3 minutos relembrando com o livro fechado (recuperação ativa).
+
+- Todo bloco de exercícios: assuntos misturados (intercalação).
+
+- Todo dia: uma sessão de revisão antes de dormir (espaçamento + sono).
+
+- Toda semana: revisão da semana na manhã de sexta e um assunto explicado em uma folha em branco (Feynman).
+
+- Três noites por semana: uma sala com amigos (estudar junto).
+
+Quantas sessões por dia são realistas para tudo isso está em quantos pomodoros por dia.
+
+## Perguntas frequentes
+
+**Qual é a técnica de estudo mais eficaz?**
+A técnica com mais respaldo em pesquisa é o autoteste, também chamado de recuperação ativa: puxar a informação da memória com o livro fechado em vez de reler. A repetição espaçada vem em segundo. Usadas juntas, produzem a maior retenção.
+
+**Por que reler e grifar não funcionam?**
+Os dois são passivos e criam uma sensação de familiaridade; quanto mais familiar o texto parece, mais você acha que sabe, mas não consegue recuperar a informação na prova. Em experimentos, quem leu quatro vezes lembrou menos do que quem leu uma vez e relembrou três.
+
+**Como fazer repetição espaçada?**
+Distribua um assunto em vários dias em vez de uma única sentada longa e depois revise rapidamente após 3 dias, 1 semana e 3 semanas. Para uma prova daqui a um mês, cerca de uma semana entre as revisões funciona bem. Apps de flashcards definem os intervalos automaticamente.
+
+**O que é a técnica Feynman?**
+Escrever ou dizer um assunto em palavras simples, como se explicasse para alguém que não sabe nada. Onde você trava é o que ainda não aprendeu, e a próxima sessão foca ali. Ela combina recuperação ativa com a descoberta de lacunas.
+
+**A Técnica Pomodoro melhora o aprendizado?**
+Sozinha, ela é uma técnica de atenção, não de aprendizagem. Mas se você usar os últimos 3 minutos de cada sessão de 25 para relembrar com o livro fechado, a sessão vira uma ferramenta de recuperação ativa. No Pomi, vincular as sessões a tarefas mostra quanto tempo cada assunto recebeu.
+
+
+## Fontes
+
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1).
+- Roediger, H. L. & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3).
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3).
+- Rohrer, D. & Taylor, K. (2007). The shuffling of mathematics problems improves learning. Instructional Science, 35(6).
+- Walker, M. (2017). Why We Sleep. Scribner.
+- Zajonc, R. B. (1965). Social facilitation. Science, 149(3681).
+
+---
+
+# 6 alternativas gratuitas ao app Forest para focar (2026)
+
+URL: https://pomifocus.com/blog/alternativas-gratuitas-ao-forest.html
+Language: pt
+Published: 2026-11-03
+Section: Comparação
+
+Alternativas gratuitas ao app Forest: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant e Pomofocus comparados em mecânica de plantar árvores, bloqueio do celular, estudar junto e anúncios.
+
+**Resposta rápida:** Resposta rápida: o equivalente mais próximo do Forest, sem anúncios, é o Flora: a mesma mecânica de árvores, com sessões compartilhadas com um amigo. Se você quer um jardim que cresce no lugar de árvores, salas com amigos e uma disputa entre estados, o Pomi. Se a lista de tarefas é o que mais importa, o Focus To-Do. No computador, o Pomofocus. Nenhum deles cobra para baixar no iOS.
+
+## Primeiro, o mérito do Forest
+
+O Forest é o app que fez a categoria de apps de foco crescer. A mecânica é esperta: você inicia uma sessão e planta uma muda; se sair do app durante a sessão, ela murcha. As árvores se acumulam em uma floresta, e moedas virtuais podem financiar o plantio de árvores de verdade. Uma extensão para navegador cobre o computador.
+
+As pessoas procuram alternativas por três motivos: os recursos extras ficam na assinatura Forest Plus, a versão do Android mostra anúncios e a mecânica é unidimensional; o medo de matar uma árvore funciona nos primeiros meses e depois você se acostuma. O plantio em grupo, em que a saída de uma pessoa mata a árvore de todo mundo, também gera atrito em alguns grupos de amigos.
+
+## Comparação
+
+| App | Mecânica | Versão gratuita | Anúncios | Bloqueio do celular | Estudar junto | Plataformas
+
+| Forest (referência) | Planta uma árvore; se sair, ela morre | Sim; assinatura opcional Forest Plus | No Android | Sim (permissão do app) | Árvore em grupo; uma saída mata para todos | iOS, Android, navegador
+
+| Pomi | Uma planta por sessão em um jardim; mapa de conquista e liga | Sim, timer completo | Nenhum | Não (incentiva a distância) | Salas, cada um no seu timer | iOS, Android
+
+| Flora | Planta uma árvore; se sair, ela morre | Sim | Nenhum | Sim | Árvore compartilhada; uma saída mata para todos | iOS, Android
+
+| Focus To-Do | Timer + gerenciador de tarefas | Sim | Nenhum | Não consta | Não | iOS, Android, desktop, extensão do Chrome
+
+| Study Bunny | Ganhe moedas estudando e gaste na lojinha | Sim | Sim | Não consta | Não consta | iOS, Android
+
+| Focus Plant | Colete gotas de chuva, faça plantas crescerem | Sim | Sim | Sim | Limitado | iOS, Android
+
+| Pomofocus | Timer simples na web | Sim | Sim | Não | Não | Web
+
+Com base nas páginas das lojas em novembro de 2026. Preços e recursos mudam; confira a loja antes de baixar.
+
+## Os apps, um por um
+
+### 1. Flora Substituto mais próximo
+
+A mecânica do Forest, de graça e sem anúncios. Você planta uma muda, se sair ela morre; dá para iniciar uma sessão compartilhada com um amigo. Inclui também lista de tarefas e acompanhamento de hábitos, além de serviços opcionais que plantam árvores de verdade por meio de organizações parceiras. Se tudo o que você quer do Forest é a árvore e o bloqueio, a busca termina aqui.
+
+Falta
+Nas sessões em grupo, a saída de uma pessoa mata a árvore de todos.
+
+### 2. Pomi Estudar junto Sem anúncios
+
+Um jardim no lugar de árvores: cada sessão concluída planta uma nova planta no seu jardim de pixels e a coleção cresce com o tempo. Duas diferenças centrais em relação ao Forest. Primeiro, nas salas cada um roda o seu próprio timer; quando o seu amigo faz uma pausa, a sua sessão não é afetada, então não há atrito. Segundo, o mapa de conquista: os seus minutos de foco somam pontos para o seu estado, e os 27 estados do Brasil disputam regiões em temporadas de 7 dias. Tarefas, sons de foco misturáveis e uma liga semanal completam o pacote.
+
+Ideal para
+Estudantes que estudam com amigos; quem se motiva mais com "deixa o meu jardim crescer" do que com "não deixa a minha árvore morrer"
+
+Falta
+Não bloqueia o celular (de propósito); não há versão web nem desktop.
+
+Baixar
+App Store · Google Play
+
+### 3. Focus To-Do Foco em tarefas
+
+Sem gamificação; em vez disso, um gerenciador de tarefas completo e sincronização entre todos os dispositivos. Se você usava o Forest "para me acompanhar" e nunca ligou para as árvores, esta é uma ferramenta melhor. A versão gratuita não tem anúncios e é generosa.
+
+Falta
+Interface cheia; nenhuma camada de motivação.
+
+### 4. Study Bunny Personagem
+
+Um timer de estudo com tema de coelho: você ganha moedas estudando e gasta na lojinha; também tem lista de tarefas, flashcards e acompanhamento de estudo. Fofo e gratuito, mas com anúncios.
+
+Falta
+Anúncios; a última atualização na App Store foi em dezembro de 2024.
+
+### 5. Focus Plant Mecânica de árvores
+
+Visualmente a alternativa mais parecida com o Forest: focar coleta gotas de chuva, e as gotas fazem as plantas crescerem. Tem bloqueio do celular. A versão gratuita mostra anúncios.
+
+Falta
+Anúncios; trabalho em conjunto limitado.
+
+### 6. Pomofocus Web
+
+Sem instalação, um timer simples no navegador. Se você trabalha no computador e quer um substituto para a extensão de navegador do Forest, ele resolve.
+
+Falta
+Sem app nativo para celular (funciona no navegador do celular); a versão gratuita mostra anúncios.
+
+## Você realmente precisa de um bloqueio de celular?
+
+O atrativo do Forest é punir você por sair do app. Isso ajuda onde você não consegue deixar o celular em outro cômodo (república estudantil, ônibus lotado, kitnet). Mas a pesquisa mostra que um celular sobre a mesa reduz a atenção mesmo bloqueado; o bloqueio não substitui a distância. Por isso o Pomi escolheu "inicie o timer e afaste o celular" em vez do bloqueio. Detalhes no artigo sobre o celular.
+
+## Qual escolher?
+
+- Quero o Forest de graça: Flora.
+
+- Estudo com amigos e não quero atrito: Pomi.
+
+- A minha lista de tarefas é prioridade: Focus To-Do.
+
+- Estou no computador: Pomofocus.
+
+- Quero um personagem fofo: Study Bunny, ou a coleção de plantas do Pomi.
+
+Para uma comparação mais ampla, veja os melhores aplicativos Pomodoro de 2026. Se a gamificação funciona mesmo é assunto de um artigo à parte.
+
+## Perguntas frequentes
+
+**Existe alternativa gratuita ao Forest?**
+O próprio Forest é gratuito para baixar (com anúncios no Android e uma assinatura opcional, o Forest Plus). Para a mesma mecânica sem anúncios, o Flora oferece plantio de árvores e bloqueio do celular de graça. O Pomi também é gratuito e sem anúncios; em vez de árvores, planta uma planta no seu jardim a cada sessão e ainda traz salas com amigos e uma disputa entre estados.
+
+**O Forest é gratuito?**
+O Forest é gratuito para baixar no iOS e no Android. A versão do Android mostra anúncios, e o Forest Plus é uma assinatura opcional com espécies extras de árvores e recompensas maiores. Se você quer um começo sem anúncios, o Flora e o Pomi são gratuitos.
+
+**Qual é a diferença entre Flora e Forest?**
+A mecânica é quase idêntica: planta-se uma muda, se sair ela morre, e há sessões compartilhadas com um amigo. O Flora é gratuito e não tem anúncios no Android. Os dois oferecem plantio opcional de árvores reais; o Forest tem ainda uma extensão de navegador, enquanto o Flora acrescenta lista de tarefas e acompanhamento de hábitos.
+
+**Um app de foco que não bloqueia o celular funciona?**
+Funciona, porque a pesquisa mostra que um celular à vista reduz a atenção mesmo bloqueado. Iniciar o timer e deixar o celular em outro cômodo é mais eficaz do que um bloqueio. O Pomi foi pensado em torno dessa abordagem.
+
+**O que o Forest tem que o Pomi não tem?**
+Bloqueio do celular, extensão de navegador e um programa de plantio de árvores reais. O que o Pomi tem e o Forest não: salas em que cada um roda o seu timer, um mapa de conquista em que os estados disputam regiões, uma liga semanal e sons de foco misturáveis.
+
+
+---
+
+# Como usar o Pomi: guia para iniciantes sobre o jardim, as salas, o mapa de conquista e a liga
+
+URL: https://pomifocus.com/blog/como-usar-o-pomi.html
+Language: pt
+Published: 2026-11-03
+Section: Pomi
+
+Guia do usuário do Pomi: iniciar a primeira sessão Pomodoro, adicionar tarefas, o jardim de pixels e a coleção de plantas, criar uma sala com código de convite, o mapa de conquista dos 27 estados, a liga semanal, os sons de foco, as configurações do timer e o Pomi Pro.
+
+**Resposta rápida:** Resposta rápida: o fluxo do Pomi tem três passos: escolher uma tarefa, iniciar o timer e focar por 25 minutos. Quando a sessão termina, uma planta entra no seu jardim e os seus minutos de foco somam pontos para o seu estado no mapa de conquista. Para trabalhar com amigos, abra uma sala e compartilhe o código de 6 caracteres; cada pessoa da sala roda o seu próprio timer. O timer é gratuito, sem anúncios e funciona offline.
+
+## Sua primeira sessão: três passos
+
+- Adicione uma tarefa. Na aba Tarefas, escreva algo concreto: "lista de funções, questões 1 a 20". Cada sessão fica ligada a uma tarefa, então no fim do dia você vê quantas sessões cada trabalho recebeu.
+
+- Inicie o timer. O ciclo padrão tem 25 minutos de foco e 5 de pausa. Enquanto o timer retrô de pixels roda, faça uma coisa só. Você pode virar o celular para baixo e afastá-lo; o timer continua contando com a tela apagada e o app em segundo plano.
+
+- Conclua a sessão. Quando o tempo acaba, uma nova planta entra no seu jardim e os seus minutos de foco são somados à pontuação do seu estado. O timer da pausa começa sozinho.
+
+Se você abandonar uma sessão, nenhuma planta é adicionada. Sem punição, sem árvore murcha; a sessão simplesmente não conta. Para a técnica em si, veja o guia do Pomodoro.
+
+## O jardim de pixels e a coleção
+
+O jardim é o registro visual do seu histórico de foco. Cada sessão concluída é uma planta; as plantas têm espécies, estágios de crescimento e raridades. Novas espécies são desbloqueadas conforme você foca, e a tela da coleção mostra quais você já encontrou e quais faltam. Ler o trabalho do mês passado de relance no jardim costuma motivar mais do que o número puro.
+
+## Salas: com amigos, cada um no seu timer
+
+Quando você cria uma sala na aba Salas, o app gera um código de convite de 6 caracteres. Mande para os seus amigos; eles o digitam na aba Salas para entrar. Na sala, você vê o nome e o status do timer de cada um.
+
+Uma decisão de design importante: não existe timer compartilhado. Cada pessoa inicia e encerra a sua própria sessão quando quiser. Você pode estar no meio de uma sessão enquanto um amigo faz uma pausa; a sua sessão não é afetada. Também não há câmera, microfone nem chat; a sala existe para criar a sensação de "estamos trabalhando juntos em silêncio". Por que isso funciona está explicado no artigo sobre estudar junto.
+
+Para uma boa rotina de sala: combine um horário ("todo dia às 20h"), peça que cada um escreva a sua tarefa antes e deixe a conversa para a pausa.
+
+## O mapa de conquista
+
+O recurso que diferencia o Pomi dos outros timers. Você escolhe o seu estado no perfil; os minutos de cada sessão concluída são somados à pontuação do seu estado. Conforme a pontuação cresce, regiões do mapa ganham a cor do seu estado. As regiões trocam de dono ao longo do dia: você conquista uma hoje, um estado rival a retoma amanhã. As temporadas duram 7 dias; no fim de cada uma, vence o estado que dominar mais regiões. No Brasil, o mapa cobre os 27 estados e tem a sua própria liga, separada da turca. É o mecanismo que faz você se sentir parte de um time mesmo estudando sozinho.
+
+## A liga semanal
+
+A liga é um ranking individual: você disputa com outros usuários da mesma liga em tempo de foco semanal e, no fim da semana, sobe ou desce conforme a sua posição. Você também vê em que lugar o seu estado está no geral. O propósito da liga é julgar a sua semana, não o seu dia; um dia ruim não estraga a semana.
+
+## Sons de foco
+
+Você pode ligar sons de chuva, cafeteria, floresta e outros durante a sessão, ajustar o volume de cada um separadamente e misturá-los: uma chuva leve sobre um murmúrio distante de cafeteria, por exemplo. Os sons param junto com o timer. Qual som combina com qual trabalho está no artigo sobre sons para estudar.
+
+## Configurações: durações e tema
+
+| Configuração | O que faz | Sugestão
+
+| Duração do foco | Tamanho da sessão | Comece com 25; de 40 a 50 para listas de exercícios
+
+| Pausa curta | Pausa entre as sessões | 5; de 8 a 10 em sessões longas
+
+| Pausa longa | Pausa após quatro sessões | 15-30
+
+| Modo escuro | Tema escuro para uso à noite | Para sessões noturnas
+
+| Estado | Para onde vão os seus pontos do mapa de conquista | Escolha uma vez; esteja no mesmo estado dos seus amigos
+
+## Estatísticas
+
+Um gráfico semanal de horas de foco, a contagem de sessões concluídas e um detalhamento por tarefa. "Será que eu realmente dediquei tempo à minha matéria mais fraca esta semana?" vira um número em vez de um palpite. Para metas semanais realistas, veja quantos pomodoros por dia.
+
+## Gratuito e Pomi Pro
+
+O timer, o jardim, as tarefas, as salas e o mapa de conquista estão na versão gratuita, e não há anúncios. O Pomi Pro é uma assinatura opcional com recursos extras e personalização. Você gerencia pela conta da sua loja (App Store ou Google Play) e pode cancelar quando quiser. Restaurar compras e excluir a conta estão na página de suporte.
+
+## Offline e segundo plano
+
+O timer e o jardim funcionam sem internet; as salas, o mapa de conquista e a liga precisam de conexão. As sessões concluídas offline são creditadas ao seu estado quando a conexão volta. O timer continua contando com o app fechado; permita as notificações e você será avisado quando uma sessão ou pausa terminar.
+
+## 5 dicas para a primeira semana
+
+- Nos primeiros três dias, só o timer e as tarefas; veja as salas e o mapa depois.
+
+- Mire em 3 a 4 sessões por dia e aumente a contagem uma vez por semana.
+
+- Escolha o seu estado e convide um amigo do mesmo estado; o mapa passa a fazer sentido a partir daí.
+
+- Abra uma sala em um horário fixo toda noite; compartilhe o código uma vez, a sala permanece.
+
+- Confira as estatísticas no domingo à noite e escreva uma meta para a semana seguinte.
+
+## Perguntas frequentes
+
+**O Pomi é gratuito?**
+Sim. O timer, o jardim, as tarefas, as salas e o mapa de conquista são gratuitos, sem anúncios. O Pomi Pro é uma assinatura opcional com recursos extras e pode ser cancelada a qualquer momento.
+
+**Como crio uma sala no Pomi?**
+Crie uma nova sala na aba Salas; o app gera um código de convite de 6 caracteres. Envie para os seus amigos, que entram digitando o código na aba Salas. Cada pessoa da sala roda o seu próprio timer.
+
+**O Pomi funciona offline?**
+O timer e o jardim funcionam sem internet. As salas, o mapa de conquista e a liga precisam de conexão; as sessões concluídas offline são creditadas ao seu estado quando você se reconecta.
+
+**O que acontece se eu abandonar uma sessão?**
+Nenhuma planta é adicionada e a sessão não conta. Não há punição nem árvore murcha; você começa a próxima sessão do zero.
+
+**Posso mudar a duração do foco no Pomi?**
+Pode. As durações de foco, pausa curta e pausa longa são ajustáveis nas configurações; ciclos como 15/3, 25/5 ou 50/10 funcionam. Uma sessão concluída planta uma planta no jardim, seja qual for a duração.
+
+**Em quais dispositivos o Pomi está disponível?**
+iPhone e iPad (iOS 15 ou posterior) e Android. No momento não há versão web nem desktop.
+
+
+---
+
+# Gamificação ajuda mesmo a focar? Um olhar honesto sobre árvores, jardins e ligas
+
+URL: https://pomifocus.com/blog/gamificacao-ajuda-a-focar.html
+Language: pt
+Published: 2026-11-03
+Section: Básico
+
+A gamificação funciona em apps de foco e produtividade? Resultados de pesquisa, mecânicas de punição x recompensa, a armadilha da sequência (streak), teoria da autodeterminação, metas em equipe e as decisões de design por trás do Pomi.
+
+**Resposta rápida:** Resposta rápida: ajuda, com condições. A pesquisa mostra que a gamificação aumenta o engajamento no curto prazo, enquanto os efeitos de longo prazo dependem da mecânica e da pessoa. O que funciona: progresso visível, feedback significativo, metas em equipe. O que falha: medo de punição, sequências que zeram tudo e recompensas sem relação com o trabalho. Se a gamificação não consegue fazer você gostar do trabalho, ela só facilita o começo; e isso ainda vale muito.
+
+## O que a pesquisa diz
+
+A revisão mais citada da área, de Hamari, Koivisto e Sarsa, de 2014, examinou 24 estudos empíricos. A conclusão: a gamificação produz, na maioria das vezes, efeitos positivos, mas o efeito depende muito do contexto e do usuário, e a maioria dos estudos foi curta. Há um problema de "efeito novidade": uma mecânica nova funciona nas primeiras semanas e perde força quando você se acostuma.
+
+A explicação mais profunda vem da teoria da autodeterminação, de Deci e Ryan. As pessoas precisam de três coisas: competência (ver progresso), autonomia (ser uma escolha minha) e pertencimento (conexão com os outros). A gamificação que alimenta essas três necessidades sustenta a motivação intrínseca; a que pressiona de fora (punição, pressão, competição artificial) pode enfraquecê-la com o tempo.
+
+## Mecânica por mecânica: o que funciona e o que não funciona
+
+| Mecânica | Exemplo | Curto prazo | Longo prazo | Risco
+
+| Punição / perda | A árvore morre se você sair do app | Forte | Perde força | Ansiedade; abandono do app
+
+| Coleção que cresce | Uma planta por sessão, o jardim cresce | Moderado | Bom | Saturação (a centésima planta)
+
+| Sequência (streak) | "37 dias seguidos" | Forte | Divide as pessoas | Perder um dia e desistir
+
+| Pontos e níveis | XP, ranks | Moderado | Fraco | Sem relação com o trabalho; perde o sentido
+
+| Meta em equipe | Conquistar regiões para o seu estado | Moderado | Bom | Desengajamento se a minha contribuição for invisível
+
+| Presença social | Trabalhar em uma sala com amigos | Bom | Bom | Pressão de comparação
+
+| Feedback informativo | Gráfico semanal de foco | Fraco | Bom | Quase nenhum
+
+### Por que a punição funciona por meses e depois perde força
+
+A aversão à perda é um impulso poderoso; a árvore que morre usa exatamente isso. Mas a punição reduz o motivo de fazer o trabalho a "não deixar a árvore morrer". A teoria da autodeterminação prevê que isso expulsa a motivação intrínseca e, na prática, é o que acontece: o usuário ou deixa de se importar com a punição ou apaga o app. A punição pode ser um primeiro empurrão que facilita o começo; não pode ser o que te sustenta.
+
+### A armadilha da sequência
+
+As sequências transformam um dia perdido em catástrofe. A pesquisa sobre hábitos mostra que perder um único dia não causa dano mensurável à formação do hábito (Lally e colegas, 2010), mas a mecânica da sequência faz parecer o contrário, e o "já quebrou mesmo" facilita desistir. Se for usar sequência, que seja semanal e perdoe um dia perdido.
+
+### Por que as metas em equipe duram
+
+Elas alimentam a necessidade de pertencimento e ligam o seu esforço a algo maior do que você. "Se eu não estudar hoje, o meu estado perde uma região" dura mais do que uma pontuação individual. A condição: a contribuição precisa ser visível. Quem não enxerga a sua contribuição se afasta do time.
+
+## O que construímos no Pomi, o que não construímos e por quê
+
+Ao criar um app de foco, olhamos para essa pesquisa e tomamos as decisões abaixo. Você pode discordar, mas o raciocínio deve ser transparente:
+
+- Sem punição. Uma sessão abandonada não planta nenhuma planta, mas nada murcha, morre ou zera. Não quisemos uma motivação construída sobre ansiedade.
+
+- Uma coleção que cresce. O jardim tem espécies, estágios e camadas de raridade para adiar a saturação; a centésima planta pode ser uma espécie nova.
+
+- Sem sequência diária; uma liga semanal. A liga julga a semana; um dia ruim não a estraga.
+
+- Uma meta em equipe: o mapa de conquista. Os seus minutos de foco pontuam para o seu estado, e os 27 estados do Brasil disputam em temporadas de 7 dias. A contribuição é visível: você vê a cor do seu estado no mapa e quantas pessoas estão focando agora.
+
+- Presença social, não pressão social. Nas salas, cada um roda o seu próprio timer; ninguém pode quebrar a sessão de outra pessoa e ninguém leva a culpa por matar uma árvore.
+
+- A parte chata, mas eficaz, também. O gráfico de estatísticas semanais não é um jogo, e no longo prazo é o feedback mais útil do app.
+
+## Para quem funciona e para quem não funciona
+
+A gamificação ajuda mais quem tem dificuldade de começar e quem desiste porque não enxerga o progresso. Para quem já gosta do trabalho e o faz com regularidade, ela é desnecessária e pode até distrair; essa pessoa fica mais feliz com um timer simples. Se você não sabe qual é o seu caso, teste duas semanas com um app gamificado e duas semanas com um timer simples e compare os totais semanais. Deixe o número decidir.
+
+## Resumo
+
+A gamificação não é mágica. Bem feita, facilita o começo, torna o progresso visível e dá a quem trabalha sozinho a sensação de time. Mal feita, gera ansiedade e é apagada em poucas semanas. A diferença está no quanto a mecânica está ligada ao próprio trabalho e às necessidades humanas básicas.
+
+## Perguntas frequentes
+
+**A gamificação realmente melhora a produtividade?**
+A pesquisa mostra que ela aumenta o engajamento no curto prazo, enquanto os efeitos de longo prazo dependem da mecânica e da pessoa. Progresso visível, feedback significativo e metas em equipe se sustentam; punição e pontos artificiais perdem força em semanas.
+
+**Por que a árvore que morre no Forest funciona?**
+Ela usa a aversão à perda e é forte nos primeiros meses. Mas a motivação baseada em punição enfraquece com o tempo; o usuário ou deixa de ligar para a penalidade ou abandona o app. É um bom ponto de partida e um fraco sustentador.
+
+**Sequências (streaks) fazem mal?**
+Depende da pessoa. Para alguns são um empurrão forte, mas, por transformarem um dia perdido em catástrofe, também facilitam desistir. A pesquisa mostra que perder um dia não prejudica a formação do hábito; se for usar, que a sequência seja semanal e tolerante.
+
+**Por que o Pomi não usa punição?**
+Porque a pesquisa sugere que a motivação baseada em ansiedade expulsa a motivação intrínseca com o tempo. Uma sessão abandonada não planta nada, mas nada murcha nem zera; o progresso fica visível pelo jardim, pela liga semanal e pelo mapa de conquista.
+
+**Para quem a gamificação não é indicada?**
+Para quem já gosta do trabalho e o faz com regularidade; para essas pessoas ela é desnecessária e pode distrair. Esse perfil rende mais com um timer simples. Na dúvida, compare duas semanas com um app gamificado e duas com um timer simples usando os totais semanais.
+
+
+## Fontes
+
+- Hamari, J., Koivisto, J. & Sarsa, H. (2014). Does gamification work? A literature review of empirical studies on gamification. Proceedings of the 47th Hawaii International Conference on System Sciences.
+- Deci, E. L. & Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. Psychological Inquiry, 11(4).
+- Deci, E. L., Koestner, R. & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychological Bulletin, 125(6).
+- Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6).
+
+---
+
+# Os melhores aplicativos Pomodoro de 2026 (iOS e Android)
+
+URL: https://pomifocus.com/blog/melhores-aplicativos-pomodoro-2026.html
+Language: pt
+Published: 2026-11-03
+Section: Comparação
+
+Os melhores aplicativos Pomodoro para iPhone e Android em 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny e Be Focused comparados em preço, anúncios, uso offline e estudo em grupo.
+
+**Resposta rápida:** Resposta rápida: se você quer estudar junto com amigos e ver o seu progresso crescer, escolha o Pomi. Se o seu problema é largar o celular, o Forest. Se você vive em uma lista de tarefas, o Focus To-Do. Se não quer instalar nada, o Pomofocus. Todos têm uma versão gratuita.
+
+## Como escolhemos
+
+A maioria dos apps Pomodoro faz o mesmo no essencial: conta 25 minutos e depois 5. O que muda é o que eles constroem em volta do timer. Avaliamos cada app com quatro perguntas:
+
+- Preço e anúncios: a versão gratuita é realmente utilizável e mostra anúncios?
+
+- Gamificação: você ganha algo concreto quando uma sessão termina?
+
+- Estudar junto: dá para focar com amigos ao mesmo tempo?
+
+- Plataformas: iOS, Android, web, desktop?
+
+## Tabela comparativa
+
+| App | Plataformas | Versão gratuita | Anúncios | Gamificação | Estudar junto
+
+| Pomi | iOS, Android | Sim, timer completo | Nenhum | Jardim de pixels, mapa de conquista, liga semanal | Salas ao vivo (cada um no seu timer)
+
+| Forest | iOS, Android, extensão de navegador | Grátis nos dois; assinatura opcional Forest Plus | No Android | Plantio de árvores virtuais | Plantio em grupo
+
+| Focus To-Do | iOS, Android, Windows, macOS, extensão do Chrome | Sim | Nenhum | Nenhuma, foco em estatísticas | Não
+
+| Flora | iOS, Android | Sim | Nenhum | Plantio de árvores | Sessão compartilhada com um amigo
+
+| Pomofocus | Web, desktop (Windows, macOS, Linux) | Sim | Sim | Nenhuma | Não
+
+| Tide | iOS, Android | Sim, limitada | Nenhum | Nenhuma, foco em sons | Não
+
+| Study Bunny | iOS, Android | Sim | Sim | Moedas e uma lojinha no app | Não
+
+| Be Focused | iOS, macOS | Sim | Na versão gratuita | Nenhuma | Não
+
+Com base nas páginas públicas das lojas em novembro de 2026. Os apps mudam preços e recursos; confira a página da loja antes de baixar.
+
+## Os apps, um por um
+
+### 1. Pomi Estudar junto Sem anúncios
+
+O Pomi transforma cada sessão de 25 minutos concluída em uma nova planta em um jardim de pixel art. Duas coisas o diferenciam de outros timers gamificados: as salas ao vivo e o mapa de conquista. Em uma sala, você foca na mesma tela que os seus amigos, mas cada um roda o seu próprio timer, então uma pessoa fazendo pausa não quebra a sessão de ninguém. No mapa de conquista, os seus minutos de foco somam pontos para o seu estado, e os 27 estados do Brasil disputam regiões em temporadas de 7 dias.
+
+Ideal para
+Estudantes que se preparam para provas, fãs do co-working "study with me", qualquer pessoa que queira ver o progresso se acumular
+
+Preço
+Gratuito, com assinatura opcional do Pomi Pro. Sem anúncios.
+
+Falta
+Ainda não há versão web nem desktop; apenas iOS e Android.
+
+Baixar
+App Store · Google Play
+
+### 2. Forest Vício em celular
+
+O app mais conhecido da categoria. Você inicia uma sessão e planta uma árvore; se sair do app, a árvore morre. Uma mecânica simples e eficaz de "largar o celular". Gratuito nos dois sistemas; a versão do Android mostra anúncios e os extras ficam na assinatura opcional Forest Plus.
+
+Ideal para
+Quem tem como problema real pegar o celular, não focar
+
+Falta
+Gerenciamento de tarefas fraco; recursos sociais limitados.
+
+### 3. Focus To-Do Tarefas + timer
+
+Combina um timer Pomodoro com um gerenciador de tarefas completo: projetos, subtarefas, tarefas recorrentes, estimativa de pomodoros por tarefa. Sincroniza entre celular e desktop. Sem gamificação, o que alguns preferem.
+
+Ideal para
+Profissionais que acompanham o trabalho, quem usa vários dispositivos
+
+Falta
+Interface cheia; nenhuma camada de motivação.
+
+### 4. Flora Gratuito
+
+A mesma ideia de plantar árvores do Forest, mas de graça, e dá para iniciar uma sessão compartilhada com um amigo. Quem quebra a sessão mata a árvore. A pressão social funciona. Inclui também lista de tarefas e acompanhamento de hábitos.
+
+Ideal para
+Quem quer o Forest de graça, casais e duplas de estudo
+
+Falta
+Na sessão compartilhada, a pausa de uma pessoa mata a árvore de todos.
+
+### 5. Pomofocus Web
+
+Um timer Pomodoro no navegador, sem nada para instalar. Defina as durações, adicione tarefas e comece. O início mais rápido para quem trabalha no computador.
+
+Ideal para
+Quem trabalha no desktop, quem não quer mais um app
+
+Falta
+Sem app nativo para celular (funciona no navegador do celular); a versão gratuita mostra anúncios.
+
+### 6. Tide Sons
+
+Reúne um timer de foco com sons da natureza, meditação e modos de sono. Design calmo e bem acabado. O timer é secundário; o produto de verdade é o áudio.
+
+Ideal para
+Quem trabalha com ruído branco, quem quer exercícios de respiração
+
+Falta
+Sem tarefas nem recursos sociais; versão gratuita limitada.
+
+### 7. Study Bunny Estudantes
+
+Um timer de estudo com tema de coelho: você ganha moedas estudando e gasta na lojinha; também tem lista de tarefas, flashcards e acompanhamento de estudo. Fofo, mas com anúncios.
+
+Ideal para
+Estudantes que querem um personagem fofo
+
+Falta
+Anúncios; a última atualização na App Store foi em dezembro de 2024.
+
+### 8. Be Focused Apple
+
+Um timer Pomodoro limpo para iPhone e Mac. Acompanha estatísticas por tarefa e sincroniza pelo iCloud. Nada a mais, nada a menos.
+
+Ideal para
+Usuários da Apple que querem simplicidade
+
+Falta
+Não tem Android; anúncios na versão gratuita.
+
+## Qual aplicativo Pomodoro escolher?
+
+- Estudar com amigos: Pomi (sala compartilhada, timers individuais) ou Flora (sessão em dupla).
+
+- Não consigo largar o celular: Forest.
+
+- Lista de tarefas longa: Focus To-Do.
+
+- No computador, quero começar já: Pomofocus.
+
+- Trabalho com som: Tide, ou os sons de foco misturáveis do Pomi.
+
+Qualquer que seja a sua escolha, a técnica importa mais do que o app. O nosso guia da Técnica Pomodoro explica como aplicá-la.
+
+## Perguntas frequentes
+
+**Qual é o melhor app Pomodoro gratuito?**
+Para uma versão gratuita sem anúncios e totalmente utilizável, o Pomi e o Focus To-Do se destacam. O Pomi é mais forte em gamificação e em estudar junto; o Focus To-Do, em gerenciamento de tarefas. Na web, o Pomofocus é gratuito.
+
+**Existe um app Pomodoro para usar com amigos?**
+Existe. O Pomi tem salas ao vivo em que você entra com um código de convite de 6 caracteres; todos estão na mesma sala, mas cada um roda o seu próprio timer. O Flora e o Forest oferecem sessões compartilhadas de plantio de árvores, em que a saída de uma pessoa afeta todo mundo.
+
+**O timer do Pomi continua rodando quando fecho o app?**
+Continua. O timer do Pomi segue contando em segundo plano e com o app fechado. Para os outros apps, confira a página da loja; timers na web, em geral, param quando a aba ou o navegador é fechado.
+
+**O Pomi funciona offline?**
+No Pomi, o timer e o jardim funcionam sem internet; as salas, o mapa de conquista e a liga precisam de conexão. Confira a página da loja dos outros apps para saber como eles se comportam offline.
+
+**Existe alternativa gratuita ao Forest?**
+O próprio Forest é gratuito para baixar (com anúncios no Android e uma assinatura opcional, o Forest Plus). Para a mesma mecânica sem anúncios, o Flora oferece de graça. O Pomi também é gratuito; em vez de uma árvore, você cultiva uma planta por sessão, além de salas e uma disputa entre estados.
+
+
+---
+
+# Os melhores apps de foco para estudantes (2026)
+
+URL: https://pomifocus.com/blog/melhores-apps-de-foco-para-estudantes.html
+Language: pt
+Published: 2026-11-03
+Section: Estudantes
+
+Os melhores apps de foco para estudantes em 2026: um timer Pomodoro (Pomi), um bloqueador de distrações, repetição espaçada (Anki), um planejador e sons de foco. Poucos apps, uso claro, para quem estuda para o Enem, vestibulares, concursos e faculdade.
+
+**Resposta rápida:** Resposta rápida: um estudante não precisa de mais do que quatro ferramentas: um timer Pomodoro para dividir o tempo (Pomi), um bloqueador para cortar distrações, repetição espaçada para memorizar (Anki) e um planejador para enxergar a semana. O resto é opcional.
+
+## Por que quatro ferramentas, e não dez?
+
+Cada app novo é mais uma configuração, mais uma notificação, mais uma distração. Estudantes que aguentam longos períodos de estudo costumam ter uma coisa em comum: uma lista curta de apps. Este guia dá uma recomendação por necessidade, com alternativas em notas curtas.
+
+## 1. Dividir o tempo: um timer Pomodoro
+
+### Pomi Escolha
+
+Foque 25 minutos, descanse 5; cada sessão faz crescer uma planta no seu jardim de pixels. A diferença real para estudantes são as salas: entre com os colegas usando um código de convite de 6 caracteres e cada um roda o seu próprio timer. A sensação de biblioteca, sem precisar ir até uma. O mapa de conquista transforma os seus minutos de foco em pontos para o seu estado, com os 27 estados do Brasil disputando em temporadas de 7 dias. Sem anúncios, funciona offline.
+
+Como usar
+Crie uma tarefa por matéria e vincule cada sessão a ela. As estatísticas semanais mostram quantas horas foram para cada matéria.
+
+Alternativas
+Forest (se você não larga o celular), Focus To-Do (muito voltado a tarefas)
+
+Baixar
+App Store · Google Play
+
+Para uma comparação completa de timers, veja os melhores aplicativos Pomodoro de 2026.
+
+## 2. Cortar distrações: um bloqueador
+
+Abrir o TikTok, o Instagram ou o WhatsApp com o timer rodando desperdiça a sessão. As ferramentas que já vêm no celular bastam para a maioria dos estudantes:
+
+- iPhone: Ajustes → Tempo de Uso → Limites de App, ou crie um modo Foco e programe para o horário de estudo.
+
+- Android: Bem-estar digital → Modo Foco; os apps escolhidos ficam cinza e não abrem.
+
+- Computador: bloqueadores como o Cold Turkey ou o Freedom; no navegador, esconda as recomendações do YouTube com o uBlock Origin.
+
+O Pomi não bloqueia os seus apps quando uma sessão começa, de propósito. O jardim e a sala mantêm você na tarefa pela recompensa, não pela proibição. Se você quer proibição, combine o Pomi com as ferramentas do sistema acima.
+
+## 3. Memorizar: repetição espaçada
+
+O Anki (gratuito no Android e na web, pago no iOS) usa um algoritmo de repetição espaçada para mostrar um cartão pouco antes de você esquecer. Estudantes de Medicina, de Direito e de idiomas, assim como candidatos a concursos e à OAB, confiam nele há anos. Alternativa: Quizlet (mais fácil, menos poderoso).
+
+Regra prática: coloque o Anki na primeira sessão do dia, não nas pausas do Pomodoro. Terminada a revisão, passe para o conteúdo novo.
+
+## 4. Enxergar a semana: um planejador
+
+O Google Agenda ou o Calendário da Apple bastam. Reserve quantas sessões cada matéria terá por semana e depois compare com as estatísticas semanais do Pomi. A diferença entre o plano e a realidade é o plano da semana seguinte.
+
+Para anotações, Notion ou Notas da Apple, ambos gratuitos. Não gaste semanas montando um sistema; uma página simples basta.
+
+## Opcional: sons de foco
+
+Alguns estudantes trabalham em silêncio, outros com barulho de cafeteria. O Pomi inclui sons misturáveis, como chuva, cafeteria e floresta, então não precisa de outro app. Se você ouve música, que seja instrumental; letra reduz de forma mensurável a compreensão de leitura. Detalhes no artigo sobre sons para estudar.
+
+## Um dia de estudo com essas ferramentas
+
+- 8h30 Modo Foco ligado. Revisão no Anki, 1 sessão.
+
+- 9h Sala do Pomi com os amigos. Matemática, 4 sessões (2 horas), pausa longa de 20 minutos a cada 4 sessões.
+
+- 11h30 Leitura e redação, 2 sessões.
+
+- À tarde Simulado; timer desligado, tempo real de prova.
+
+- À noite Conferir as estatísticas semanais do Pomi e ajustar os blocos de amanhã na agenda.
+
+Se você quer entender o que fazer dentro de cada sessão, leia as técnicas de estudo comprovadas pela ciência.
+
+## Perguntas frequentes
+
+**Qual é o melhor app de foco para se preparar para provas?**
+Escolha por necessidade, não por um app só: um timer Pomodoro como o Pomi para dividir o tempo, o modo foco do celular para cortar as redes sociais e o Anki para memorizar. As salas do Pomi permitem estudar ao mesmo tempo que os colegas.
+
+**Como parar de pegar o celular enquanto estudo?**
+Programe o modo foco do seu celular para o horário de estudo, silencie as notificações e inicie um timer. Apps como o Pomi, que dão uma recompensa visível por sessão, reduzem a vontade de voltar para a tela.
+
+**Ouvir música enquanto estudo atrapalha?**
+Música com letra reduz a compreensão de leitura. Música instrumental ou sons de fundo contínuos, como chuva ou barulho de cafeteria, são neutros ou ajudam a maioria dos estudantes. O Pomi traz esses sons dentro do app.
+
+**Dá para estudar junto com amigos à distância?**
+Dá. No Pomi, você cria uma sala e compartilha um código de convite de 6 caracteres; todos estão na mesma sala, mas cada um no seu timer. Não precisa de câmera nem de microfone.

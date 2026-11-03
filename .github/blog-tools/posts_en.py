@@ -636,45 +636,45 @@ POSTS.append(dict(
 # Forest alternatives
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
-  slug="forest-app-alternatives", lang="en", pair="forest-alternatifi-ucretsiz-uygulamalar",
+  slug="forest-app-alternatives", lang="en", pair="forest-alternatifi-ucretsiz-uygulamalar", modified="2026-11-03",
   section="Comparison", date=D, date_human=DH, rfc822=RFC, read=6, words=1100,
   related=["best-pomodoro-apps-2026", "how-to-stop-checking-your-phone-while-studying", "does-gamification-help-you-focus"],
   title="6 Free Forest App Alternatives for Focus (2026)",
   short="Forest app alternatives",
   h1="Looking for a <span class=\"accent\">Forest</span> alternative? 6 free apps",
-  lead="Forest is paid on iOS and ad-supported on Android. Six apps that do the same job free and without ads, some adding more. Which one fits which need.",
+  lead="Forest's Android version shows ads and its extras sit behind a Forest Plus subscription. Six apps that do the same job for free, most without ads, some adding more. Which one fits which need.",
   desc="Free alternatives to the Forest app: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant and Pomofocus compared on tree-planting mechanics, phone locking, studying together and ads.",
   keywords="forest app alternative, free forest app, apps like forest, tree planting focus app, flora vs forest, phone lock app free, free focus app no ads",
-  itemlist=[("Pomi", SITE), ("Flora", "https://flora.appfinca.com/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Study Bunny", "https://apps.apple.com/app/id1219395424"), ("Focus Plant", "https://apps.apple.com/app/id1482938010"), ("Pomofocus", "https://pomofocus.io/")],
-  tldr="""<p><strong>Short answer:</strong> Forest's <strong>closest free equivalent is Flora</strong>: the same tree mechanic, shared sessions with a friend. If you want a growing garden instead of trees, rooms with friends and a city competition, <strong>Pomi</strong>. If a task list matters most, <strong>Focus To-Do</strong>. On a computer, <strong>Pomofocus</strong>. None of them charge up front on iOS.</p>""",
+  itemlist=[("Pomi", SITE), ("Flora", "https://flora.appfinca.com/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Study Bunny", "https://apps.apple.com/app/id1478345385"), ("Focus Plant", "https://apps.apple.com/app/id1459096306"), ("Pomofocus", "https://pomofocus.io/")],
+  tldr="""<p><strong>Short answer:</strong> Forest's <strong>closest ad-free equivalent is Flora</strong>: the same tree mechanic, shared sessions with a friend. If you want a growing garden instead of trees, rooms with friends and a city competition, <strong>Pomi</strong>. If a task list matters most, <strong>Focus To-Do</strong>. On a computer, <strong>Pomofocus</strong>. None of them charge up front on iOS.</p>""",
   body="""
 <h2 id="forest">Giving Forest its due first</h2>
 <p>Forest is the app that grew the focus-app category. The mechanic is clever: start a session and you plant a sapling; leave the app during the session and it withers. Trees accumulate into a forest, and virtual coins can fund real tree planting. A browser extension covers the computer.</p>
-<p>People look for alternatives for three reasons: it is <strong>paid on iOS</strong> (one-time), the <strong>free Android version has ads</strong>, and the mechanic is <strong>one-dimensional</strong>; the fear of killing a tree works for the first months, then you get used to it. Group planting, where one person leaving kills everyone's tree, also creates friction in some friend groups.</p>
+<p>People look for alternatives for three reasons: its extras sit behind a <strong>Forest Plus subscription</strong>, the <strong>Android version shows ads</strong>, and the mechanic is <strong>one-dimensional</strong>; the fear of killing a tree works for the first months, then you get used to it. Group planting, where one person leaving kills everyone's tree, also creates friction in some friend groups.</p>
 
 <h2 id="table">Comparison</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>App</th><th>Mechanic</th><th>Free tier</th><th>Ads</th><th>Phone lock</th><th>Study together</th><th>Platforms</th></tr></thead>
   <tbody>
-    <tr><td>Forest (reference)</td><td>Plant a tree; leave and it dies</td><td>Android yes, iOS no</td><td>In Android free tier</td><td>Yes (app permission)</td><td>Group tree; one break kills it for all</td><td>iOS, Android, browser</td></tr>
+    <tr><td>Forest (reference)</td><td>Plant a tree; leave and it dies</td><td>Yes; optional Forest Plus subscription</td><td>On Android</td><td>Yes (app permission)</td><td>Group tree; one break kills it for all</td><td>iOS, Android, browser</td></tr>
     <tr><td>Pomi</td><td>A plant per session in a garden; conquest map and league</td><td>Yes, full timer</td><td>None</td><td>No (encourages distance)</td><td>Rooms, everyone on their own timer</td><td>iOS, Android</td></tr>
     <tr><td>Flora</td><td>Plant a tree; leave and it dies</td><td>Yes</td><td>None</td><td>Yes</td><td>Shared tree; one break kills it for all</td><td>iOS, Android</td></tr>
-    <tr><td>Focus To-Do</td><td>Timer + task manager</td><td>Yes</td><td>None</td><td>Partial</td><td>No</td><td>iOS, Android, desktop, web</td></tr>
-    <tr><td>Study Bunny</td><td>Feed a bunny, earn coins</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>iOS, Android</td></tr>
+    <tr><td>Focus To-Do</td><td>Timer + task manager</td><td>Yes</td><td>None</td><td>Not listed</td><td>No</td><td>iOS, Android, desktop, Chrome extension</td></tr>
+    <tr><td>Study Bunny</td><td>Earn coins by studying, spend them in a shop</td><td>Yes</td><td>Yes</td><td>Not listed</td><td>Not listed</td><td>iOS, Android</td></tr>
     <tr><td>Focus Plant</td><td>Collect raindrops, grow plants</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Limited</td><td>iOS, Android</td></tr>
     <tr><td>Pomofocus</td><td>Plain web timer</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Web</td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">Based on store listings as of September 2026. Prices and features change; check the store before downloading.</p>
+<p class="note">Based on store listings as of November 2026. Prices and features change; check the store before downloading.</p>
 
 <h2 id="apps">The apps, one by one</h2>
 
 <div class="app-card">
   <h3>1. Flora <span class="tag">Closest substitute</span></h3>
-  <p>Forest's mechanic, free and without ads. Plant a sapling, leave and it dies; start a shared session with a friend. There is also an optional mode where you pledge money to charity if you break the session. If all you want from Forest is the tree and the lock, the search ends here.</p>
-  <dl><dt>Missing</dt><dd>Shallow statistics; no task management; in group sessions one person's break kills the tree for everyone.</dd></dl>
+  <p>Forest's mechanic, free and without ads. Plant a sapling, leave and it dies; start a shared session with a friend. It also includes a to-do list and habit tracker, plus opt-in services that plant real trees through partner organisations. If all you want from Forest is the tree and the lock, the search ends here.</p>
+  <dl><dt>Missing</dt><dd>In group sessions one person's break kills the tree for everyone.</dd></dl>
 </div>
 
 <div class="app-card ours">
@@ -695,8 +695,8 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>4. Study Bunny <span class="tag sun">Character</span></h3>
-  <p>A bunny you feed by studying, coins and a shop. Popular with high-school students. Cute and free, but ad-heavy and dated.</p>
-  <dl><dt>Missing</dt><dd>Ads; no social features.</dd></dl>
+  <p>A bunny-themed study timer: earn coins by studying and spend them in a shop; it also includes a to-do list, flashcards and a study tracker. Cute and free, but ad-supported.</p>
+  <dl><dt>Missing</dt><dd>Ads; the last App Store update was in December 2024.</dd></dl>
 </div>
 
 <div class="app-card">
@@ -707,8 +707,8 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>6. Pomofocus <span class="tag sky">Web</span></h3>
-  <p>No install, no account, a plain timer in the browser. If you work at a computer and want a replacement for Forest's browser extension, it does the job.</p>
-  <dl><dt>Missing</dt><dd>No mobile app; the timer stops when the tab closes; ads.</dd></dl>
+  <p>No install, a plain timer in the browser. If you work at a computer and want a replacement for Forest's browser extension, it does the job.</p>
+  <dl><dt>Missing</dt><dd>No native mobile app (it works in a mobile browser); the free tier shows ads.</dd></dl>
 </div>
 
 <h2 id="lock">Do you actually need a phone lock?</h2>
@@ -725,9 +725,9 @@ POSTS.append(dict(
 <p>For a broader comparison see <a href="best-pomodoro-apps-2026.html">the best Pomodoro apps in 2026</a>. Whether gamification works at all is discussed in a <a href="does-gamification-help-you-focus.html">separate article</a>.</p>
 """ % (IOS, ANDROID),
   faq=[
-    ("Is there a free alternative to Forest?", "Yes. Flora offers the same tree-planting and phone-locking mechanic free and without ads. Pomi is also free and ad-free; instead of trees it adds a plant to your garden per session and adds rooms with friends and a city competition."),
-    ("Why is Forest paid on iOS?", "The developer chose a one-time purchase model on iOS, with an ad-supported free version on Android. If you do not want to pay up front, Flora and Pomi offer free starts."),
-    ("What is the difference between Flora and Forest?", "The mechanic is nearly identical: plant a sapling, leave and it dies, shared sessions with a friend. Flora is free and ad-free; Forest's browser extension and real-tree programme are not in Flora."),
+    ("Is there a free alternative to Forest?", "Forest itself is free to download (with ads on Android and an optional Forest Plus subscription). For the same mechanic without ads, Flora offers tree planting and phone locking for free. Pomi is also free and ad-free; instead of trees it adds a plant to your garden per session and adds rooms with friends and a city competition."),
+    ("Is Forest free?", "Forest is free to download on iOS and Android. The Android version shows ads, and Forest Plus is an optional subscription with extra tree species and bigger rewards. If you want an ad-free start, Flora and Pomi are free."),
+    ("What is the difference between Flora and Forest?", "The mechanic is nearly identical: plant a sapling, leave and it dies, shared sessions with a friend. Flora is free and has no ads on Android. Both offer opt-in real-tree planting; Forest also has a browser extension, while Flora adds a to-do list and habit tracker."),
     ("Does a focus app that doesn't lock the phone work?", "Yes, because research shows a phone in view lowers attention even when locked. Starting the timer and putting the phone in another room is more effective than a lock. Pomi is designed around that approach."),
     ("What does Forest have that Pomi doesn't?", "A phone lock, a browser extension and a real-tree planting programme. What Pomi has that Forest doesn't: rooms where everyone runs their own timer, a conquest map where 81 cities compete, a weekly league and mixable focus sounds."),
   ],

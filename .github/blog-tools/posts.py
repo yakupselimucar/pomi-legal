@@ -15,7 +15,7 @@ POSTS = []
 # 1) TR — 2026'nın en iyi Pomodoro uygulamaları
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
-  slug="en-iyi-pomodoro-uygulamalari-2026", lang="tr", pair="best-pomodoro-apps-2026",
+  slug="en-iyi-pomodoro-uygulamalari-2026", lang="tr", pair="best-pomodoro-apps-2026", modified="2026-11-03",
   related=["forest-alternatifi-ucretsiz-uygulamalar", "pomodoro-teknigi-nedir", "odak-uygulamalarinda-oyunlastirma-ise-yarar-mi"],
   section="Karşılaştırma", date=D, date_human=DH_TR, rfc822=RFC, read=7, words=1400,
   title="2026'nın En İyi Pomodoro Uygulamaları (iOS ve Android)",
@@ -25,14 +25,12 @@ POSTS.append(dict(
   desc="2026'da iPhone ve Android için en iyi Pomodoro uygulamaları: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny ve Be Focused. Ücret, reklam, çevrimdışı ve birlikte çalışma karşılaştırması.",
   keywords="en iyi pomodoro uygulamaları, pomodoro uygulaması, odak zamanlayıcı, pomodoro android, pomodoro iphone, ders çalışma uygulaması 2026",
   tldr="""<p><strong>Kısa cevap:</strong> Arkadaşlarınla birlikte çalışmak ve ilerlemeni görselleştirmek istiyorsan <strong>Pomi</strong>; sadece telefonu elinden bırakmak istiyorsan <strong>Forest</strong>; görev listesini sayaçla birleştirmek istiyorsan <strong>Focus To-Do</strong>; hiçbir şey yüklemek istemiyorsan <strong>Pomofocus</strong> iyi bir seçim. Hepsi ücretsiz başlangıç sunuyor.</p>""",
-  itemlist=[("Pomi", SITE), ("Forest", "https://www.forestapp.cc/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Flora", "https://flora.appfinca.com/"), ("Pomofocus", "https://pomofocus.io/"), ("Tide", "https://tide.fm/"), ("Study Bunny", "https://apps.apple.com/app/id1219395424"), ("Be Focused", "https://apps.apple.com/app/id973134470")],
+  itemlist=[("Pomi", SITE), ("Forest", "https://www.forestapp.cc/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Flora", "https://flora.appfinca.com/"), ("Pomofocus", "https://pomofocus.io/"), ("Tide", "https://tide.fm/"), ("Study Bunny", "https://apps.apple.com/app/id1478345385"), ("Be Focused", "https://apps.apple.com/app/id973134470")],
   body="""
 <h2 id="nasil-sectik">Bu listeyi nasıl hazırladık?</h2>
-<p>Pomodoro uygulamalarının çoğu aynı şeyi yapar: 25 dakika say, 5 dakika mola ver. Farkı yaratan, sayacın etrafına ne koyduklarıdır. Her uygulamayı şu altı soruya göre değerlendirdik:</p>
+<p>Pomodoro uygulamalarının çoğu aynı şeyi yapar: 25 dakika say, 5 dakika mola ver. Farkı yaratan, sayacın etrafına ne koyduklarıdır. Her uygulamayı şu dört soruya göre değerlendirdik:</p>
 <ul>
   <li><strong>Ücret ve reklam:</strong> Ücretsiz sürüm gerçekten kullanılabilir mi, reklam var mı?</li>
-  <li><strong>Çevrimdışı:</strong> İnternet yokken sayaç çalışıyor mu?</li>
-  <li><strong>Arka plan:</strong> Uygulamayı kapatınca sayaç devam ediyor mu?</li>
   <li><strong>Oyunlaştırma:</strong> Seans bitince elle tutulur bir şey kazanıyor musun?</li>
   <li><strong>Birlikte çalışma:</strong> Arkadaşlarınla aynı anda odaklanabiliyor musun?</li>
   <li><strong>Platform:</strong> iOS, Android, web, masaüstü?</li>
@@ -41,20 +39,20 @@ POSTS.append(dict(
 <h2 id="tablo">Karşılaştırma tablosu</h2>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Uygulama</th><th>Platform</th><th>Ücretsiz sürüm</th><th>Reklam</th><th>Çevrimdışı</th><th>Oyunlaştırma</th><th>Birlikte çalışma</th></tr></thead>
+  <thead><tr><th>Uygulama</th><th>Platform</th><th>Ücretsiz sürüm</th><th>Reklam</th><th>Oyunlaştırma</th><th>Birlikte çalışma</th></tr></thead>
   <tbody>
-    <tr><td>Pomi</td><td>iOS, Android</td><td>Evet, tam sayaç</td><td>Yok</td><td>Evet</td><td>Piksel bahçe, fetih haritası, lig</td><td>Canlı odalar (herkes kendi sayacıyla)</td></tr>
-    <tr><td>Forest</td><td>iOS, Android, tarayıcı eklentisi</td><td>Android'de ücretsiz, iOS'ta ücretli</td><td>Ücretsiz sürümde var</td><td>Evet</td><td>Sanal ağaç dikme</td><td>Ortak ağaç dikme</td></tr>
-    <tr><td>Focus To-Do</td><td>iOS, Android, Windows, macOS, web</td><td>Evet</td><td>Yok</td><td>Evet</td><td>Yok, istatistik odaklı</td><td>Yok</td></tr>
-    <tr><td>Flora</td><td>iOS, Android</td><td>Evet</td><td>Yok</td><td>Kısmen</td><td>Ağaç dikme</td><td>Arkadaşla ortak seans</td></tr>
-    <tr><td>Pomofocus</td><td>Web</td><td>Evet</td><td>Var</td><td>Sınırlı</td><td>Yok</td><td>Yok</td></tr>
-    <tr><td>Tide</td><td>iOS, Android</td><td>Evet, sınırlı</td><td>Yok</td><td>Evet</td><td>Yok, ses odaklı</td><td>Yok</td></tr>
-    <tr><td>Study Bunny</td><td>iOS, Android</td><td>Evet</td><td>Var</td><td>Evet</td><td>Tavşan bakımı, para birimi</td><td>Yok</td></tr>
-    <tr><td>Be Focused</td><td>iOS, macOS</td><td>Evet</td><td>Ücretsiz sürümde var</td><td>Evet</td><td>Yok</td><td>Yok</td></tr>
+    <tr><td>Pomi</td><td>iOS, Android</td><td>Evet, tam sayaç</td><td>Yok</td><td>Piksel bahçe, fetih haritası, lig</td><td>Canlı odalar (herkes kendi sayacıyla)</td></tr>
+    <tr><td>Forest</td><td>iOS, Android, tarayıcı eklentisi</td><td>İki platformda da ücretsiz; isteğe bağlı Forest Plus aboneliği</td><td>Android'de var</td><td>Sanal ağaç dikme</td><td>Ortak ağaç dikme</td></tr>
+    <tr><td>Focus To-Do</td><td>iOS, Android, Windows, macOS, Chrome eklentisi</td><td>Evet</td><td>Yok</td><td>Yok, istatistik odaklı</td><td>Yok</td></tr>
+    <tr><td>Flora</td><td>iOS, Android</td><td>Evet</td><td>Yok</td><td>Ağaç dikme</td><td>Arkadaşla ortak seans</td></tr>
+    <tr><td>Pomofocus</td><td>Web, masaüstü (Windows, macOS, Linux)</td><td>Evet</td><td>Var</td><td>Yok</td><td>Yok</td></tr>
+    <tr><td>Tide</td><td>iOS, Android</td><td>Evet, sınırlı</td><td>Yok</td><td>Yok, ses odaklı</td><td>Yok</td></tr>
+    <tr><td>Study Bunny</td><td>iOS, Android</td><td>Evet</td><td>Var</td><td>Madeni para ve uygulama içi dükkân</td><td>Yok</td></tr>
+    <tr><td>Be Focused</td><td>iOS, macOS</td><td>Evet</td><td>Ücretsiz sürümde var</td><td>Yok</td><td>Yok</td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">Bilgiler Eylül 2026'daki mağaza sayfalarına dayanır. Uygulamalar fiyat ve özellik değiştirebilir; indirmeden önce mağaza sayfasını kontrol et.</p>
+<p class="note">Bilgiler Kasım 2026'daki mağaza sayfalarına dayanır. Uygulamalar fiyat ve özellik değiştirebilir; indirmeden önce mağaza sayfasını kontrol et.</p>
 
 <h2 id="liste">Uygulamalar tek tek</h2>
 
@@ -71,7 +69,7 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>2. Forest <span class="tag sun">Telefon bağımlılığı</span></h3>
-  <p>Kategorinin en bilinen uygulaması. Seansı başlatınca bir ağaç dikersin, uygulamadan çıkarsan ağaç kurur. Basit ve etkili bir "telefonu elinden bırak" mekaniği. Android'de reklamlı ücretsiz sürüm var, iOS'ta tek seferlik ücretli.</p>
+  <p>Kategorinin en bilinen uygulaması. Seansı başlatınca bir ağaç dikersin, uygulamadan çıkarsan ağaç kurur. Basit ve etkili bir "telefonu elinden bırak" mekaniği. iOS'ta ve Android'de ücretsiz indirilir; Android sürümünde reklam var, ekstra özellikler isteğe bağlı Forest Plus aboneliğinde.</p>
   <dl>
     <dt>Kime uygun</dt><dd>Sorunu odaklanmaktan çok telefonu bırakamamak olanlar</dd>
     <dt>Eksik</dt><dd>Görev yönetimi zayıf; sosyal özellikler sınırlı.</dd>
@@ -80,7 +78,7 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>3. Focus To-Do <span class="tag sky">Görev + sayaç</span></h3>
-  <p>Pomodoro sayacıyla tam bir görev yöneticisini birleştirir: projeler, alt görevler, tekrar eden işler, tahmini pomodoro sayısı. Telefon, bilgisayar ve web arasında senkronize olur. Oyunlaştırma yok, bu bazıları için artı.</p>
+  <p>Pomodoro sayacıyla tam bir görev yöneticisini birleştirir: projeler, alt görevler, tekrar eden işler, tahmini pomodoro sayısı. Telefon ve bilgisayar arasında senkronize olur. Oyunlaştırma yok, bu bazıları için artı.</p>
   <dl>
     <dt>Kime uygun</dt><dd>İş takibi yapan profesyoneller, çok cihaz kullananlar</dd>
     <dt>Eksik</dt><dd>Arayüz kalabalık; motivasyon katmanı yok.</dd>
@@ -89,10 +87,10 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>4. Flora <span class="tag">Ücretsiz</span></h3>
-  <p>Forest'a benzer ağaç dikme mekaniği, ama ücretsiz ve arkadaşınla ortak seans başlatabiliyorsun. Seansı bozan kişi ağacı öldürür; sosyal baskı işe yarıyor.</p>
+  <p>Forest'a benzer ağaç dikme mekaniği, ama ücretsiz ve arkadaşınla ortak seans başlatabiliyorsun. Seansı bozan kişi ağacı öldürür; sosyal baskı işe yarıyor. Yapılacaklar listesi ve alışkanlık takibi de içerir.</p>
   <dl>
     <dt>Kime uygun</dt><dd>Forest'ı ücretsiz isteyenler, çiftler ve ikili çalışma grupları</dd>
-    <dt>Eksik</dt><dd>İstatistikler ve görev yönetimi yüzeysel.</dd>
+    <dt>Eksik</dt><dd>Ortak seansta biri bozarsa ağaç herkes için kurur.</dd>
   </dl>
 </div>
 
@@ -101,7 +99,7 @@ POSTS.append(dict(
   <p>Tarayıcıda açılan, kurulum gerektirmeyen bir Pomodoro sayacı. Süreleri ayarlar, görev eklersin, o kadar. Bilgisayar başında çalışanlar için en hızlı başlangıç.</p>
   <dl>
     <dt>Kime uygun</dt><dd>Masaüstünde çalışanlar, uygulama yüklemek istemeyenler</dd>
-    <dt>Eksik</dt><dd>Mobil uygulama yok; sekmeyi kapatınca sayaç durur.</dd>
+    <dt>Eksik</dt><dd>Yerel mobil uygulama yok (mobil tarayıcıda çalışır); ücretsiz sürümde reklam var.</dd>
   </dl>
 </div>
 
@@ -116,10 +114,10 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>7. Study Bunny <span class="tag sun">Öğrenci</span></h3>
-  <p>Çalıştıkça beslediğin bir tavşan karakteri, biriken para birimi ve dükkân. Lise ve üniversite öğrencileri arasında popüler; sevimli ama reklam yoğunluğu yüksek.</p>
+  <p>Tavşan temalı bir çalışma sayacı: çalıştıkça para kazanır, dükkânda harcarsın; yapılacaklar listesi, flashcard ve çalışma takibi de içerir. Sevimli ama reklamlı.</p>
   <dl>
     <dt>Kime uygun</dt><dd>Sevimli karakter isteyen öğrenciler</dd>
-    <dt>Eksik</dt><dd>Reklamlar; tasarım eski.</dd>
+    <dt>Eksik</dt><dd>Reklamlar; son App Store güncellemesi Aralık 2024.</dd>
   </dl>
 </div>
 
@@ -145,9 +143,9 @@ POSTS.append(dict(
   faq=[
     ("En iyi ücretsiz Pomodoro uygulaması hangisi?", "Reklamsız ve tam özellikli ücretsiz sürüm arıyorsan Pomi ve Focus To-Do öne çıkar. Pomi oyunlaştırma ve birlikte çalışma, Focus To-Do görev yönetimi tarafında güçlüdür. Web için Pomofocus ücretsizdir."),
     ("Arkadaşlarımla birlikte kullanabileceğim bir Pomodoro uygulaması var mı?", "Evet. Pomi'de 6 haneli davet koduyla canlı odalar kurulur; herkes aynı odada ama kendi sayacıyla çalışır. Flora ve Forest ise ortak ağaç dikme seansı sunar; orada biri seansı bozarsa herkes etkilenir."),
-    ("Pomodoro uygulaması telefonu kapatınca çalışmaya devam eder mi?", "Pomi, Forest, Focus To-Do, Tide ve Be Focused arka planda ve uygulama kapalıyken saymaya devam eder. Web tabanlı Pomofocus'ta sekmeyi kapatırsan sayaç durur."),
-    ("Pomodoro uygulaması çevrimdışı çalışır mı?", "Pomi, Forest, Focus To-Do, Tide, Study Bunny ve Be Focused internet olmadan çalışır. Pomi'de odalar ve fetih haritası gibi sosyal özellikler için bağlantı gerekir, sayaç ve bahçe çevrimdışı çalışır."),
-    ("Forest yerine ücretsiz alternatif var mı?", "Flora aynı ağaç dikme mekaniğini ücretsiz sunar. Pomi de ücretsizdir; ağaç yerine seans başına bir bitki büyütürsün ve ek olarak odalar ve şehir yarışı vardır."),
+    ("Pomi'nin sayacı uygulama kapalıyken de çalışır mı?", "Evet. Pomi'nin sayacı arka planda ve uygulama kapalıyken saymaya devam eder. Diğer uygulamalar için mağaza sayfasındaki açıklamaya bak; web tabanlı sayaçlar genellikle sekme ya da tarayıcı kapanınca durur."),
+    ("Pomi çevrimdışı çalışır mı?", "Pomi'de sayaç ve bahçe internet olmadan çalışır; odalar, fetih haritası ve lig için bağlantı gerekir. Diğer uygulamaların çevrimdışı davranışını indirmeden önce mağaza sayfasından kontrol et."),
+    ("Forest yerine ücretsiz alternatif var mı?", "Forest da ücretsiz indirilir (Android'de reklamlı, isteğe bağlı Forest Plus aboneliği). Reklamsız bir alternatif arıyorsan Flora aynı ağaç dikme mekaniğini ücretsiz sunar. Pomi de ücretsizdir; ağaç yerine seans başına bir bitki büyütürsün ve ek olarak odalar ve şehir yarışı vardır."),
   ],
 ))
 
@@ -155,7 +153,7 @@ POSTS.append(dict(
 # 1) EN — Best Pomodoro apps 2026
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
-  slug="best-pomodoro-apps-2026", lang="en", pair="en-iyi-pomodoro-uygulamalari-2026",
+  slug="best-pomodoro-apps-2026", lang="en", pair="en-iyi-pomodoro-uygulamalari-2026", modified="2026-11-03",
   related=["forest-app-alternatives", "what-is-the-pomodoro-technique", "does-gamification-help-you-focus"],
   section="Comparison", date=D, date_human=DH_EN, rfc822=RFC, read=7, words=1350,
   title="The Best Pomodoro Apps in 2026 (iOS and Android)",
@@ -165,14 +163,12 @@ POSTS.append(dict(
   desc="The best Pomodoro apps for iPhone and Android in 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny and Be Focused, compared on price, ads, offline use and co-working.",
   keywords="best pomodoro apps, pomodoro app, focus timer app, pomodoro android, pomodoro iphone, study app 2026, study with me app",
   tldr="""<p><strong>Short answer:</strong> If you want to study together with friends and see your progress grow, pick <strong>Pomi</strong>. If your problem is putting the phone down, pick <strong>Forest</strong>. If you live in a task list, pick <strong>Focus To-Do</strong>. If you do not want to install anything, use <strong>Pomofocus</strong>. All of them have a free tier.</p>""",
-  itemlist=[("Pomi", SITE), ("Forest", "https://www.forestapp.cc/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Flora", "https://flora.appfinca.com/"), ("Pomofocus", "https://pomofocus.io/"), ("Tide", "https://tide.fm/"), ("Study Bunny", "https://apps.apple.com/app/id1219395424"), ("Be Focused", "https://apps.apple.com/app/id973134470")],
+  itemlist=[("Pomi", SITE), ("Forest", "https://www.forestapp.cc/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Flora", "https://flora.appfinca.com/"), ("Pomofocus", "https://pomofocus.io/"), ("Tide", "https://tide.fm/"), ("Study Bunny", "https://apps.apple.com/app/id1478345385"), ("Be Focused", "https://apps.apple.com/app/id973134470")],
   body="""
 <h2 id="method">How we picked</h2>
-<p>Most Pomodoro apps do the same core thing: count 25 minutes, then 5. What differs is what they build around the timer. We rated each app on six questions:</p>
+<p>Most Pomodoro apps do the same core thing: count 25 minutes, then 5. What differs is what they build around the timer. We rated each app on four questions:</p>
 <ul>
   <li><strong>Price and ads:</strong> Is the free tier actually usable, and does it show ads?</li>
-  <li><strong>Offline:</strong> Does the timer work without internet?</li>
-  <li><strong>Background:</strong> Does the timer keep running when you close the app?</li>
   <li><strong>Gamification:</strong> Do you earn something tangible when a session ends?</li>
   <li><strong>Studying together:</strong> Can you focus with friends at the same time?</li>
   <li><strong>Platforms:</strong> iOS, Android, web, desktop?</li>
@@ -181,20 +177,20 @@ POSTS.append(dict(
 <h2 id="table">Comparison table</h2>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>App</th><th>Platforms</th><th>Free tier</th><th>Ads</th><th>Offline</th><th>Gamification</th><th>Study together</th></tr></thead>
+  <thead><tr><th>App</th><th>Platforms</th><th>Free tier</th><th>Ads</th><th>Gamification</th><th>Study together</th></tr></thead>
   <tbody>
-    <tr><td>Pomi</td><td>iOS, Android</td><td>Yes, full timer</td><td>None</td><td>Yes</td><td>Pixel garden, conquest map, weekly league</td><td>Live rooms (everyone on their own timer)</td></tr>
-    <tr><td>Forest</td><td>iOS, Android, browser extension</td><td>Free on Android, paid on iOS</td><td>In free tier</td><td>Yes</td><td>Virtual tree planting</td><td>Group planting</td></tr>
-    <tr><td>Focus To-Do</td><td>iOS, Android, Windows, macOS, web</td><td>Yes</td><td>None</td><td>Yes</td><td>None, stats-focused</td><td>No</td></tr>
-    <tr><td>Flora</td><td>iOS, Android</td><td>Yes</td><td>None</td><td>Partial</td><td>Tree planting</td><td>Shared session with a friend</td></tr>
-    <tr><td>Pomofocus</td><td>Web</td><td>Yes</td><td>Yes</td><td>Limited</td><td>None</td><td>No</td></tr>
-    <tr><td>Tide</td><td>iOS, Android</td><td>Yes, limited</td><td>None</td><td>Yes</td><td>None, sound-focused</td><td>No</td></tr>
-    <tr><td>Study Bunny</td><td>iOS, Android</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Bunny care, in-app currency</td><td>No</td></tr>
-    <tr><td>Be Focused</td><td>iOS, macOS</td><td>Yes</td><td>In free tier</td><td>Yes</td><td>None</td><td>No</td></tr>
+    <tr><td>Pomi</td><td>iOS, Android</td><td>Yes, full timer</td><td>None</td><td>Pixel garden, conquest map, weekly league</td><td>Live rooms (everyone on their own timer)</td></tr>
+    <tr><td>Forest</td><td>iOS, Android, browser extension</td><td>Free on both; optional Forest Plus subscription</td><td>On Android</td><td>Virtual tree planting</td><td>Group planting</td></tr>
+    <tr><td>Focus To-Do</td><td>iOS, Android, Windows, macOS, Chrome extension</td><td>Yes</td><td>None</td><td>None, stats-focused</td><td>No</td></tr>
+    <tr><td>Flora</td><td>iOS, Android</td><td>Yes</td><td>None</td><td>Tree planting</td><td>Shared session with a friend</td></tr>
+    <tr><td>Pomofocus</td><td>Web, desktop (Windows, macOS, Linux)</td><td>Yes</td><td>Yes</td><td>None</td><td>No</td></tr>
+    <tr><td>Tide</td><td>iOS, Android</td><td>Yes, limited</td><td>None</td><td>None, sound-focused</td><td>No</td></tr>
+    <tr><td>Study Bunny</td><td>iOS, Android</td><td>Yes</td><td>Yes</td><td>Coins and an in-app shop</td><td>No</td></tr>
+    <tr><td>Be Focused</td><td>iOS, macOS</td><td>Yes</td><td>In free tier</td><td>None</td><td>No</td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">Based on public store listings as of September 2026. Apps change prices and features; check the store page before downloading.</p>
+<p class="note">Based on public store listings as of November 2026. Apps change prices and features; check the store page before downloading.</p>
 
 <h2 id="apps">The apps, one by one</h2>
 
@@ -211,7 +207,7 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>2. Forest <span class="tag sun">Phone addiction</span></h3>
-  <p>The best-known app in the category. Start a session and you plant a tree; leave the app and the tree dies. A simple, effective "put the phone down" mechanic. Free with ads on Android, a one-time purchase on iOS.</p>
+  <p>The best-known app in the category. Start a session and you plant a tree; leave the app and the tree dies. A simple, effective "put the phone down" mechanic. Free to download on iOS and Android; the Android version shows ads, and extras sit behind an optional Forest Plus subscription.</p>
   <dl>
     <dt>Best for</dt><dd>People whose real problem is picking up the phone, not focusing</dd>
     <dt>Missing</dt><dd>Weak task management; limited social features.</dd>
@@ -220,7 +216,7 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>3. Focus To-Do <span class="tag sky">Tasks + timer</span></h3>
-  <p>Combines a Pomodoro timer with a full task manager: projects, subtasks, recurring tasks, estimated pomodoros per task. Syncs across phone, desktop and web. No gamification, which some people prefer.</p>
+  <p>Combines a Pomodoro timer with a full task manager: projects, subtasks, recurring tasks, estimated pomodoros per task. Syncs across phone and desktop. No gamification, which some people prefer.</p>
   <dl>
     <dt>Best for</dt><dd>Professionals tracking work, multi-device users</dd>
     <dt>Missing</dt><dd>Busy interface; no motivation layer.</dd>
@@ -229,10 +225,10 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>4. Flora <span class="tag">Free</span></h3>
-  <p>The same tree-planting idea as Forest, but free, and you can start a shared session with a friend. Whoever breaks the session kills the tree. Social pressure works.</p>
+  <p>The same tree-planting idea as Forest, but free, and you can start a shared session with a friend. Whoever breaks the session kills the tree. Social pressure works. It also includes a to-do list and habit tracker.</p>
   <dl>
     <dt>Best for</dt><dd>People who want Forest for free, couples and study pairs</dd>
-    <dt>Missing</dt><dd>Shallow statistics and task management.</dd>
+    <dt>Missing</dt><dd>In a shared session, one person's break kills the tree for everyone.</dd>
   </dl>
 </div>
 
@@ -241,7 +237,7 @@ POSTS.append(dict(
   <p>A browser-based Pomodoro timer with nothing to install. Set your durations, add tasks, go. The fastest start if you work at a computer.</p>
   <dl>
     <dt>Best for</dt><dd>Desktop workers, anyone who does not want another app</dd>
-    <dt>Missing</dt><dd>No mobile app; the timer stops when you close the tab.</dd>
+    <dt>Missing</dt><dd>No native mobile app (it works in a mobile browser); the free tier shows ads.</dd>
   </dl>
 </div>
 
@@ -256,10 +252,10 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>7. Study Bunny <span class="tag sun">Students</span></h3>
-  <p>A bunny you feed by studying, in-app coins and a shop. Popular with high-school and university students. Cute, but heavy on ads.</p>
+  <p>A bunny-themed study timer: earn coins by studying and spend them in a shop; it also includes a to-do list, flashcards and a study tracker. Cute, but ad-supported.</p>
   <dl>
     <dt>Best for</dt><dd>Students who want a cute character</dd>
-    <dt>Missing</dt><dd>Ads; dated design.</dd>
+    <dt>Missing</dt><dd>Ads; the last App Store update was in December 2024.</dd>
   </dl>
 </div>
 
@@ -285,9 +281,9 @@ POSTS.append(dict(
   faq=[
     ("What is the best free Pomodoro app?", "For an ad-free, fully usable free tier, Pomi and Focus To-Do stand out. Pomi is stronger on gamification and studying together; Focus To-Do is stronger on task management. On the web, Pomofocus is free."),
     ("Is there a Pomodoro app I can use with friends?", "Yes. Pomi has live rooms you join with a 6-character invite code; everyone is in the same room but runs their own timer. Flora and Forest offer shared tree-planting sessions, where one person leaving affects everyone."),
-    ("Does the timer keep running when I close the app?", "Pomi, Forest, Focus To-Do, Tide and Be Focused keep counting in the background and when the app is closed. The web-based Pomofocus stops when you close the tab."),
-    ("Do Pomodoro apps work offline?", "Pomi, Forest, Focus To-Do, Tide, Study Bunny and Be Focused work without internet. In Pomi, social features such as rooms and the conquest map need a connection, while the timer and garden work offline."),
-    ("Is there a free alternative to Forest?", "Flora offers the same tree-planting mechanic for free. Pomi is also free; instead of a tree you grow one plant per session, plus rooms and a city competition."),
+    ("Does Pomi's timer keep running when I close the app?", "Yes. Pomi's timer keeps counting in the background and when the app is closed. For other apps, check the store listing; web-based timers generally stop when the tab or browser is closed."),
+    ("Does Pomi work offline?", "In Pomi the timer and garden work without internet; rooms, the conquest map and the league need a connection. Check other apps' store listings for their offline behaviour before downloading."),
+    ("Is there a free alternative to Forest?", "Forest itself is free to download (with ads on Android and an optional Forest Plus subscription). For the same mechanic without ads, Flora offers it for free. Pomi is also free; instead of a tree you grow one plant per session, plus rooms and a city competition."),
   ],
 ))
 

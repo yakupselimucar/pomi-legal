@@ -282,45 +282,45 @@ POSTS.append(dict(
 # Forest alternatifi ücretsiz uygulamalar
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
-  slug="forest-alternatifi-ucretsiz-uygulamalar", lang="tr", pair="forest-app-alternatives",
+  slug="forest-alternatifi-ucretsiz-uygulamalar", lang="tr", pair="forest-app-alternatives", modified="2026-11-03",
   section="Karşılaştırma", date=D, date_human=DH, rfc822=RFC, read=6, words=1150,
   related=["en-iyi-pomodoro-uygulamalari-2026", "ders-calisirken-telefonu-birakmak", "odak-uygulamalarinda-oyunlastirma-ise-yarar-mi"],
   title="Forest Alternatifi Arayanlara: Ücretsiz 6 Odak Uygulaması (2026)",
   short="Forest alternatifleri",
   h1="<span class=\"accent\">Forest</span> alternatifi arayanlara: ücretsiz 6 uygulama",
-  lead="Forest iOS'ta ücretli, Android'de reklamlı. Aynı işi ücretsiz ve reklamsız yapan, bazıları daha fazlasını ekleyen altı uygulama. Hangisi hangi ihtiyaca.",
+  lead="Forest'ın Android sürümü reklamlı, ekstra özellikleri ise Forest Plus aboneliğinde. Aynı işi ücretsiz yapan, çoğu reklamsız, bazıları daha fazlasını ekleyen altı uygulama. Hangisi hangi ihtiyaca.",
   desc="Forest uygulamasına ücretsiz alternatifler: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant ve Pomofocus. Ağaç dikme mekaniği, telefon kilitleme, birlikte çalışma ve reklam karşılaştırması.",
   keywords="forest alternatifi, forest uygulaması ücretsiz, forest benzeri uygulamalar, ağaç dikme odak uygulaması, flora vs forest, telefon kilitleme uygulaması, odak uygulaması ücretsiz",
-  itemlist=[("Pomi", SITE), ("Flora", "https://flora.appfinca.com/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Study Bunny", "https://apps.apple.com/app/id1219395424"), ("Focus Plant", "https://apps.apple.com/app/id1482938010"), ("Pomofocus", "https://pomofocus.io/")],
-  tldr="""<p><strong>Kısa cevap:</strong> Forest'ın <strong>birebir ücretsiz karşılığı Flora</strong>: aynı ağaç mekaniği, arkadaşla ortak seans. Ağaç yerine biriken bir bahçe, arkadaşlarla oda ve şehir yarışı istiyorsan <strong>Pomi</strong>. Görev listesi öncelikse <strong>Focus To-Do</strong>. Bilgisayardaysan <strong>Pomofocus</strong>. Hiçbirinde iOS için ön ödeme yok.</p>""",
+  itemlist=[("Pomi", SITE), ("Flora", "https://flora.appfinca.com/"), ("Focus To-Do", "https://www.focustodo.cn/"), ("Study Bunny", "https://apps.apple.com/app/id1478345385"), ("Focus Plant", "https://apps.apple.com/app/id1459096306"), ("Pomofocus", "https://pomofocus.io/")],
+  tldr="""<p><strong>Kısa cevap:</strong> Forest'ın <strong>reklamsız birebir karşılığı Flora</strong>: aynı ağaç mekaniği, arkadaşla ortak seans. Ağaç yerine biriken bir bahçe, arkadaşlarla oda ve şehir yarışı istiyorsan <strong>Pomi</strong>. Görev listesi öncelikse <strong>Focus To-Do</strong>. Bilgisayardaysan <strong>Pomofocus</strong>. Hiçbirinde iOS için ön ödeme yok.</p>""",
   body="""
 <h2 id="forest">Forest'ı önce hakkıyla anlatalım</h2>
 <p>Forest, odak uygulamaları kategorisini büyüten uygulama. Mekaniği zekice: seansı başlatınca bir fidan dikersin, süre boyunca uygulamadan çıkarsan fidan kurur. Ağaçlar birikir, orman olur; ayrıca toplanan sanal paralarla gerçek ağaç diktiren bir program var. Tarayıcı eklentisiyle bilgisayarda da çalışır.</p>
-<p>İnsanların alternatif aramasının üç nedeni var: <strong>iOS'ta ücretli</strong> (tek seferlik), <strong>Android'de ücretsiz sürüm reklamlı</strong> ve mekanik <strong>tek boyutlu</strong>; ağaç kurma korkusu ilk aylarda çalışıyor, sonra alışılıyor. Bir de "biri çıkınca herkesin ağacı kurusun" tarzı grup seansı, bazı arkadaş gruplarında gerginlik yaratıyor.</p>
+<p>İnsanların alternatif aramasının üç nedeni var: <strong>ek özelliklerin Forest Plus aboneliğinde</strong> olması, <strong>Android sürümündeki reklamlar</strong> ve mekaniğin <strong>tek boyutlu</strong>; ağaç kurma korkusu ilk aylarda çalışıyor, sonra alışılıyor. Bir de "biri çıkınca herkesin ağacı kurusun" tarzı grup seansı, bazı arkadaş gruplarında gerginlik yaratıyor.</p>
 
 <h2 id="tablo">Karşılaştırma</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Uygulama</th><th>Mekanik</th><th>Ücretsiz sürüm</th><th>Reklam</th><th>Telefon kilidi</th><th>Birlikte çalışma</th><th>Platform</th></tr></thead>
   <tbody>
-    <tr><td>Forest (referans)</td><td>Ağaç dik, çıkarsan kurur</td><td>Android'de var, iOS'ta yok</td><td>Android ücretsizde var</td><td>Var (uygulama izni)</td><td>Ortak ağaç, biri bozarsa herkes kaybeder</td><td>iOS, Android, tarayıcı</td></tr>
+    <tr><td>Forest (referans)</td><td>Ağaç dik, çıkarsan kurur</td><td>Evet; isteğe bağlı Forest Plus aboneliği</td><td>Android'de var</td><td>Var (uygulama izni)</td><td>Ortak ağaç, biri bozarsa herkes kaybeder</td><td>iOS, Android, tarayıcı</td></tr>
     <tr><td>Pomi</td><td>Seans başına bahçeye bitki; fetih haritası ve lig</td><td>Evet, tam sayaç</td><td>Yok</td><td>Yok (mesafe önerir)</td><td>Odalar, herkes kendi sayacıyla</td><td>iOS, Android</td></tr>
     <tr><td>Flora</td><td>Ağaç dik, çıkarsan kurur</td><td>Evet</td><td>Yok</td><td>Var</td><td>Ortak ağaç, biri bozarsa herkes kaybeder</td><td>iOS, Android</td></tr>
-    <tr><td>Focus To-Do</td><td>Sayaç + görev yöneticisi</td><td>Evet</td><td>Yok</td><td>Kısmi</td><td>Yok</td><td>iOS, Android, masaüstü, web</td></tr>
-    <tr><td>Study Bunny</td><td>Tavşan besle, para biriktir</td><td>Evet</td><td>Var</td><td>Yok</td><td>Yok</td><td>iOS, Android</td></tr>
+    <tr><td>Focus To-Do</td><td>Sayaç + görev yöneticisi</td><td>Evet</td><td>Yok</td><td>Listede yok</td><td>Yok</td><td>iOS, Android, masaüstü, Chrome eklentisi</td></tr>
+    <tr><td>Study Bunny</td><td>Çalışarak para kazan, dükkânda harca</td><td>Evet</td><td>Var</td><td>Listede yok</td><td>Listede yok</td><td>iOS, Android</td></tr>
     <tr><td>Focus Plant</td><td>Yağmur damlası biriktir, bitki yetiştir</td><td>Evet</td><td>Var</td><td>Var</td><td>Sınırlı</td><td>iOS, Android</td></tr>
     <tr><td>Pomofocus</td><td>Sade web sayacı</td><td>Evet</td><td>Var</td><td>Yok</td><td>Yok</td><td>Web</td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">Eylül 2026 mağaza sayfalarına göre. Ücret ve özellikler değişebilir; indirmeden önce mağazayı kontrol et.</p>
+<p class="note">Kasım 2026 mağaza sayfalarına göre. Ücret ve özellikler değişebilir; indirmeden önce mağazayı kontrol et.</p>
 
 <h2 id="liste">Uygulamalar tek tek</h2>
 
 <div class="app-card">
   <h3>1. Flora <span class="tag">En yakın ikame</span></h3>
-  <p>Forest'ın mekaniğini ücretsiz ve reklamsız sunar. Fidan dikersin, çıkarsan kurur; arkadaşınla ortak seans başlatabilirsin. İstersen "bozarsam bağış yapacağım" diye para koyabildiğin bir mod da var. Forest'tan tek istediğin şey ağaç ve kilitse, arama burada biter.</p>
-  <dl><dt>Eksik</dt><dd>İstatistikler yüzeysel; görev yönetimi yok; grup seansında biri bozarsa herkes kaybeder.</dd></dl>
+  <p>Forest'ın mekaniğini ücretsiz ve reklamsız sunar. Fidan dikersin, çıkarsan kurur; arkadaşınla ortak seans başlatabilirsin. Yapılacaklar listesi ve alışkanlık takibi de var; isteğe bağlı hizmetlerle uygulamadaki ağaçların karşılığında gerçek ağaç da diktirebilirsin. Forest'tan tek istediğin şey ağaç ve kilitse, arama burada biter.</p>
+  <dl><dt>Eksik</dt><dd>Grup seansında biri bozarsa herkes kaybeder.</dd></dl>
 </div>
 
 <div class="app-card ours">
@@ -341,8 +341,8 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>4. Study Bunny <span class="tag sun">Karakter</span></h3>
-  <p>Çalıştıkça beslediğin bir tavşan, para birimi ve dükkân. Lise öğrencileri arasında popüler. Sevimli ve ücretsiz ama reklam yoğun ve tasarım eski.</p>
-  <dl><dt>Eksik</dt><dd>Reklamlar; sosyal özellik yok.</dd></dl>
+  <p>Tavşan temalı bir çalışma sayacı: çalıştıkça para kazanır, dükkânda harcarsın; yapılacaklar listesi, flashcard ve çalışma takibi de var. Sevimli ve ücretsiz ama reklamlı.</p>
+  <dl><dt>Eksik</dt><dd>Reklamlar; son App Store güncellemesi Aralık 2024.</dd></dl>
 </div>
 
 <div class="app-card">
@@ -353,8 +353,8 @@ POSTS.append(dict(
 
 <div class="app-card">
   <h3>6. Pomofocus <span class="tag sky">Web</span></h3>
-  <p>Kurulum yok, hesap yok, tarayıcıda açılan sade sayaç. Bilgisayar başında çalışıyorsan ve Forest'ın tarayıcı eklentisi yerine bir şey arıyorsan yeterli.</p>
-  <dl><dt>Eksik</dt><dd>Mobil uygulama yok; sekme kapanınca sayaç durur; reklam var.</dd></dl>
+  <p>Kurulum yok, tarayıcıda açılan sade sayaç. Bilgisayar başında çalışıyorsan ve Forest'ın tarayıcı eklentisi yerine bir şey arıyorsan yeterli.</p>
+  <dl><dt>Eksik</dt><dd>Yerel mobil uygulama yok (mobil tarayıcıda çalışır); ücretsiz sürümde reklam var.</dd></dl>
 </div>
 
 <h2 id="kilit">Telefon kilidi gerçekten gerekli mi?</h2>
@@ -371,9 +371,9 @@ POSTS.append(dict(
 <p>Daha geniş bir karşılaştırma için <a href="en-iyi-pomodoro-uygulamalari-2026.html">2026'nın en iyi Pomodoro uygulamaları</a> yazısına bak. Oyunlaştırmanın gerçekten işe yarayıp yaramadığını da <a href="odak-uygulamalarinda-oyunlastirma-ise-yarar-mi.html">ayrıca tartıştık</a>.</p>
 """ % (IOS, ANDROID),
   faq=[
-    ("Forest'ın ücretsiz alternatifi var mı?", "Evet. Flora aynı ağaç dikme ve telefon kilitleme mekaniğini ücretsiz ve reklamsız sunar. Pomi de ücretsiz ve reklamsızdır; ağaç yerine seans başına bahçeye bitki ekler ve arkadaşlarla oda ile şehir yarışı özellikleri vardır."),
-    ("Forest iOS'ta neden ücretli?", "Geliştirici iOS'ta tek seferlik satın alma modelini tercih etti; Android'de reklam destekli ücretsiz sürüm vardır. Ön ödeme istemiyorsan Flora veya Pomi ücretsiz başlangıç sunar."),
-    ("Flora ile Forest arasındaki fark nedir?", "Mekanik neredeyse aynı: fidan dik, çıkarsan kurur, arkadaşla ortak seans. Flora ücretsiz ve reklamsızdır; Forest'ın tarayıcı eklentisi ve gerçek ağaç dikme programı gibi ekstraları Flora'da yoktur."),
+    ("Forest'ın ücretsiz alternatifi var mı?", "Forest da ücretsiz indirilir (Android'de reklamlı, isteğe bağlı Forest Plus aboneliği). Aynı mekaniği reklamsız istiyorsan Flora ağaç dikme ve telefon kilitlemeyi ücretsiz sunar. Pomi de ücretsiz ve reklamsızdır; ağaç yerine seans başına bahçeye bitki ekler ve arkadaşlarla oda ile şehir yarışı özellikleri vardır."),
+    ("Forest ücretsiz mi?", "Forest iOS ve Android'de ücretsiz indirilir. Android sürümü reklam içerir; Forest Plus ise ek ağaç türleri ve daha fazla ödül sunan isteğe bağlı bir aboneliktir. Reklamsız bir başlangıç istiyorsan Flora veya Pomi ücretsizdir."),
+    ("Flora ile Forest arasındaki fark nedir?", "Mekanik neredeyse aynı: fidan dik, çıkarsan kurur, arkadaşla ortak seans. Flora ücretsizdir ve Android'de reklam içermez. İkisi de isteğe bağlı gerçek ağaç dikme sunar; Forest'ın ayrıca tarayıcı eklentisi vardır, Flora ise yapılacaklar listesi ve alışkanlık takibi içerir."),
     ("Telefonu kilitlemeyen bir odak uygulaması işe yarar mı?", "Evet, çünkü araştırmalar telefonun kilitli bile olsa görüş alanında durmasının dikkati düşürdüğünü gösteriyor. Sayacı başlatıp telefonu başka odaya koymak, kilitten daha etkilidir. Pomi bu yaklaşımla tasarlandı."),
     ("Forest'ta olup Pomi'de olmayan ne var?", "Telefon kilidi, tarayıcı eklentisi ve gerçek ağaç dikme programı. Pomi'de olup Forest'ta olmayanlar: herkesin kendi sayacıyla çalıştığı odalar, 81 şehrin yarıştığı fetih haritası, haftalık lig ve karıştırılabilir odak sesleri."),
   ],

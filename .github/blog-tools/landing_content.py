@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Anahtar kelime açılış sayfaları: web Pomodoro sayacı ve online kütüphane (TR + EN).
+"""Anahtar kelime açılış sayfaları: web Pomodoro sayacı ve online kütüphane (TR + EN + pt-BR).
 
 Neden ayrı sayfalar: "pomodoro sayacı", "pomodoro timer", "online kütüphane",
 "birlikte ders çalış", "study together online" gibi aramalarda Google bir araç ya
@@ -41,6 +41,20 @@ TIMER_UI = {
         noise="Background sound", noiseOff="Off", noiseBrown="Brown noise", noisePink="Pink noise",
         auto="Auto-start the next phase", chime="Play a chime at the end", notify="Show a notification at the end",
         hint="Shortcuts: <kbd>Space</kbd> start/pause · <kbd>R</kbd> reset. Your settings stay in this browser only.",
+    ),
+    "pt": dict(
+        heading="Timer Pomodoro", modes="Modo do timer",
+        focus="Pomodoro", short="Pausa curta", long="Pausa longa",
+        start="Iniciar", pause="Pausar", resume="Continuar", reset="Zerar", skip="Pular",
+        ready="Comece quando estiver pronto.", focusRun="Em foco", shortRun="Pausa curta", longRun="Pausa longa",
+        paused="Pausado", doneFocus="Sessão concluída. Hora da pausa.", doneBreak="A pausa acabou. Pronto para a próxima sessão?",
+        notifyTitle="Pomi", notifyFocus="25 minutos concluídos. Faça uma pausa curta.", notifyBreak="A pausa acabou, hora de focar.",
+        notifyDenied="O navegador bloqueou as notificações.",
+        today="sessões hoje", settings="Configurações",
+        focusMin="Foco (min)", shortMin="Pausa curta (min)", longMin="Pausa longa (min)", longEvery="Pausa longa a cada",
+        noise="Som de fundo", noiseOff="Desligado", noiseBrown="Ruído marrom", noisePink="Ruído rosa",
+        auto="Iniciar a próxima fase automaticamente", chime="Tocar um aviso sonoro ao terminar", notify="Mostrar uma notificação ao terminar",
+        hint="Atalhos: <kbd>Espaço</kbd> iniciar/pausar · <kbd>R</kbd> zerar. Suas configurações ficam salvas apenas neste navegador.",
     ),
 }
 
@@ -360,4 +374,164 @@ PAGES.append(dict(
   cta_h="Open your first room with friends",
   cta_p="Download Pomi, create a room and send the 6-character code to your friends. Free and ad-free on iPhone, iPad and Android.",
   related=["study-with-me-how-to-study-together", "evidence-based-study-techniques", "how-to-stop-checking-your-phone-while-studying"],
+))
+
+# ═══════════════════════════════════════════════════════════════════════
+# 5) Timer Pomodoro online (pt-BR)
+# Brezilya'ya uyarlama: Enem/vestibular örnekleri, "estado" ile fetih haritası, LGPD'ye uygun "sem cookies".
+# pair = Türkçe sayfanın slug'ı (hreflang grubu).
+# ═══════════════════════════════════════════════════════════════════════
+PAGES.append(dict(
+  slug="timer-pomodoro", lang="pt", pair="pomodoro-sayaci", nav="timer",
+  modified="2026-11-03", modified_human="3 de novembro de 2026",
+  title="Timer Pomodoro Online Grátis: Sem Anúncios e Sem Cadastro | Pomi",
+  desc="Timer Pomodoro online e gratuito: 25 minutos de foco, 5 de pausa e uma pausa longa a cada 4 sessões. Sem cadastro e sem anúncios; com aviso sonoro, notificação e ruído marrom, para estudar e trabalhar.",
+  short="Timer Pomodoro",
+  kicker="Grátis · Sem cadastro · Sem anúncios",
+  h1="Timer <span class=\"accent\">Pomodoro</span> online",
+  lead="Foque por 25 minutos e descanse 5. Comece direto no navegador, sem criar conta e sem ver anúncios. Se quiser continuar no celular, cada sessão no app Pomi planta uma planta no seu jardim.",
+  keywords="timer pomodoro online, pomodoro online, cronômetro pomodoro, temporizador pomodoro, contador pomodoro, timer para estudar, timer 25 minutos, cronômetro para estudar, técnica pomodoro online, pomi, pomifocus",
+  webapp=dict(
+    name="Timer Pomodoro Online do Pomi",
+    description="Timer Pomodoro gratuito que roda no navegador: ciclo de foco e pausa 25/5, pausa longa, durações ajustáveis, aviso sonoro, notificações e ruído de fundo.",
+    features=["Ciclo Pomodoro clássico de 25/5/15 minutos", "Durações de foco e pausa ajustáveis", "Pausa longa automática a cada 4 sessões",
+              "Tempo restante no título da aba", "Aviso sonoro e notificação no computador", "Ruído marrom e rosa",
+              "Atalhos de teclado", "Sem conta e sem anúncios"],
+  ),
+  howto=dict(name="Como usar um timer Pomodoro", steps=[
+    ("Escolha uma única tarefa", "Escreva a única coisa que você vai fazer nesta sessão e deixe-a concreta, como 'resumo do capítulo 3 de Biologia'."),
+    ("Inicie o timer de 25 minutos", "Clique em Iniciar e trabalhe só nessa tarefa até o timer acabar. Anote qualquer outra ideia que aparecer."),
+    ("Faça uma pausa de 5 minutos", "Quando o timer acabar, levante, beba água e descanse os olhos. Tente ficar longe do celular."),
+    ("Pausa longa a cada quatro sessões", "Depois do quarto Pomodoro, faça uma pausa de 15 a 30 minutos e recomece o ciclo."),
+  ]),
+  tldr="""<p>Este <strong>timer Pomodoro online</strong> é gratuito e não exige cadastro, anúncios nem download. O ciclo padrão é de <strong>25 minutos de foco, 5 minutos de pausa curta e 15 minutos de pausa longa a cada 4 sessões</strong>; você pode mudar todos os tempos em Configurações. O tempo restante aparece no título da aba, e um aviso sonoro (e, se você permitir, uma notificação) avisa quando o tempo acaba. Para usar no celular, guardar o histórico das sessões e estudar junto com amigos, existe o <a href="../pt/">app Pomi</a>.</p>""",
+  body="""<h2 id="como">Como usar o timer Pomodoro</h2>
+<p>A Técnica Pomodoro é um método de gestão de tempo que Francesco Cirillo desenvolveu no fim dos anos 1980 com um cronômetro de cozinha em forma de tomate. A ideia é simples: você divide o trabalho em intervalos curtos e fixos e faz uma pausa ao fim de cada um. Use o timer assim:</p>
+<ol>
+  <li><strong>Escolha uma única tarefa.</strong> Não "estudar", mas algo concreto, como "20 questões de física do capítulo 4" ou "uma redação no formato do Enem".</li>
+  <li><strong>Inicie o timer de 25 minutos.</strong> Trabalhe só nessa tarefa até o fim; anote em um papel qualquer outra ideia que aparecer.</li>
+  <li><strong>Faça uma pausa de 5 minutos.</strong> Levante, beba água, olhe pela janela. A pausa pode começar sozinha (Configurações → iniciar automaticamente).</li>
+  <li><strong>Pausa longa a cada quatro Pomodoros.</strong> Depois da quarta sessão, descanse de 15 a 30 minutos; o timer sugere isso por você.</li>
+</ol>
+<p>Os detalhes da técnica, os erros mais comuns e as adaptações para estudantes estão no guia <a href="../blog/o-que-e-a-tecnica-pomodoro.html">O que é a Técnica Pomodoro?</a></p>
+
+<h2 id="recursos">O que este timer tem</h2>
+<ul>
+  <li><strong>Tempos clássicos e personalizados:</strong> 25/5/15 por padrão; foco de 1 a 180 minutos e pausas de 1 a 90.</li>
+  <li><strong>Tempo restante na aba:</strong> enquanto você trabalha em outra aba, o título mostra algo como "18:42 · Foco".</li>
+  <li><strong>Aviso sonoro e notificações:</strong> um toque curto avisa quando o tempo acaba; permita as notificações para receber também um alerta no computador.</li>
+  <li><strong>Som de fundo:</strong> ruído marrom ou rosa gerado pelo próprio navegador, então você não precisa abrir outro vídeo ou app. A nossa <a href="../blog/melhores-sons-para-estudar-e-focar.html">comparação de sons para estudar</a> explica qual som combina com qual tarefa.</li>
+  <li><strong>Privacidade:</strong> sem conta e sem cookies. Suas configurações e a contagem de sessões de hoje ficam só no seu navegador.</li>
+  <li><strong>Tempo correto:</strong> o timer calcula o horário de término em vez de contar segundos, então o tempo não se desvia quando a aba fica em segundo plano.</li>
+</ul>
+
+<h2 id="tempos">Quais tempos devo usar?</h2>
+<p>25/5 é um ponto de partida, não uma regra. Conforme o tipo de trabalho, estes arranjos são comuns:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Arranjo</th><th>Foco / pausa</th><th>Bom para</th></tr></thead>
+  <tbody>
+    <tr><td>Pomodoro clássico</td><td>25 min / 5 min, 15-30 min a cada 4 sessões</td><td>Começar, resolver questões, revisar</td></tr>
+    <tr><td>Ciclo curto</td><td>15 min / 3 min</td><td>Quem tem dificuldade para começar ou se distrai rápido</td></tr>
+    <tr><td>Bloco longo</td><td>50 min / 10 min</td><td>Trabalho profundo, como programar, escrever ou aprender conteúdo novo</td></tr>
+    <tr><td>52/17</td><td>52 min / 17 min</td><td>Dias longos em que você quer pausas maiores</td></tr>
+  </tbody>
+</table></div>
+<p>As vantagens e desvantagens de cada um estão em <a href="../blog/pomodoro-flowtime-ou-52-17-qual-tecnica-escolher.html">Pomodoro, 52/17 ou Flowtime?</a>, e as metas diárias em <a href="../blog/quantos-pomodoros-por-dia.html">Quantos pomodoros por dia?</a></p>
+
+<h2 id="app">Timer na web ou app Pomodoro?</h2>
+<p>Se você está no computador, esta página basta. Se estuda pelo celular ou quer criar o hábito, um app faz mais:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Este timer web</th><th>App Pomi</th></tr></thead>
+  <tbody>
+    <tr><td>Preço</td><td>Grátis</td><td>Grátis (Pomi Pro opcional)</td></tr>
+    <tr><td>Anúncios</td><td>Nenhum</td><td>Nenhum</td></tr>
+    <tr><td>Quando a aba/app fecha</td><td>O timer para</td><td>O timer continua</td></tr>
+    <tr><td>Histórico de sessões</td><td>Só a contagem de hoje</td><td>Estatísticas semanais, tarefas</td></tr>
+    <tr><td>Recompensa</td><td>—</td><td>Cada sessão planta uma planta no seu jardim de pixels</td></tr>
+    <tr><td>Estudar junto</td><td>—</td><td>Salas ao vivo com amigos, cada um no seu timer</td></tr>
+    <tr><td>Competição</td><td>—</td><td>Mapa de conquista em que os estados disputam regiões, liga semanal</td></tr>
+  </tbody>
+</table></div>
+<p class="note mint">Quer estudar ao mesmo tempo que os seus amigos? Veja <a href="../estudar-junto/">Estudar junto online</a>: nas salas do Pomi, todo mundo trabalha na mesma sala, cada um no seu timer.</p>""",
+  faq=[
+    ("Este timer Pomodoro online é gratuito?", "É. O timer é totalmente gratuito e não exige cadastro, anúncios nem download. Suas configurações ficam guardadas só no seu navegador."),
+    ("O timer para se eu fechar a aba?", "Para, sim. Enquanto a aba continuar aberta, o tempo segue correto mesmo que você trabalhe em outra aba. Se quiser um timer que continue rodando com o app fechado, instale o Pomi no celular."),
+    ("Por que o Pomodoro tem 25 minutos?", "Francesco Cirillo escolheu 25 minutos como um intervalo longo o bastante para render e merecer uma pausa, mas curto o bastante para manter a atenção total. Não é um limite científico; se 15 ou 50 minutos funcionam melhor para você, mude em Configurações."),
+    ("Depois de quantos Pomodoros se faz a pausa longa?", "No método clássico, faz-se uma pausa longa de 15 a 30 minutos depois de quatro Pomodoros. Este timer usa 4 por padrão, e você pode mudar em Configurações."),
+    ("Existe um app Pomodoro para o meu celular?", "O Pomi é um app Pomodoro gratuito para iPhone e Android. Cada sessão concluída planta uma planta no seu jardim de pixels, você pode estudar com amigos em salas ao vivo e disputar pelo seu estado no mapa de conquista. Não tem anúncios."),
+  ],
+  cta_h="Guarde as suas sessões no celular",
+  cta_p="No Pomi, cada 25 minutos planta uma planta no seu jardim, e o timer continua rodando com o app fechado. Grátis e sem anúncios, no iPhone, iPad e Android.",
+  related=["o-que-e-a-tecnica-pomodoro", "quantos-pomodoros-por-dia", "melhores-aplicativos-pomodoro-2026"],
+))
+
+# ═══════════════════════════════════════════════════════════════════════
+# 6) Estudar junto online (pt-BR)
+# ═══════════════════════════════════════════════════════════════════════
+PAGES.append(dict(
+  slug="estudar-junto", lang="pt", pair="online-kutuphane", nav="",
+  modified="2026-11-03", modified_human="3 de novembro de 2026",
+  title="Estudar Junto Online: Biblioteca Virtual com Amigos | Pomi",
+  desc="Estudar junto online em uma biblioteca virtual: nas salas do Pomi, você e os seus amigos trabalham na mesma sala, cada um no seu timer Pomodoro. Sem câmera e sem microfone. Grátis.",
+  short="Estudar junto",
+  kicker="Biblioteca virtual · Estudar com amigos",
+  h1="Estudar <span class=\"accent\">junto</span> online",
+  lead="Na biblioteca, o que prende você à mesa não é o silêncio, são as pessoas trabalhando ao redor. O Pomi leva essa sensação para o seu celular: entre na mesma sala que os seus amigos e deixe cada um trabalhar no seu timer.",
+  keywords="estudar junto online, sala de estudo online, biblioteca virtual, estudar com amigos online, estudar em grupo online, study with me, estude comigo, body doubling, app para estudar com amigos, pomi, pomifocus",
+  howto=dict(name="Como montar uma biblioteca virtual com amigos no Pomi", steps=[
+    ("Crie uma sala", "No Pomi, crie uma nova sala; o app gera um código de convite de 6 caracteres."),
+    ("Compartilhe o código", "Envie o código para os seus amigos, a sua turma ou o grupo de estudos; quem digitar o código entra na mesma sala."),
+    ("Cada um inicia a sua própria sessão", "Não existe timer compartilhado: cada pessoa inicia o seu Pomodoro e faz as pausas no seu ritmo."),
+    ("Veja os outros, trabalhe em silêncio", "Você vê quem está na sala; não precisa de câmera nem de microfone, e o chat da sala fica para as pausas. As sessões concluídas plantam plantas no jardim de cada um."),
+  ]),
+  tldr="""<p>Uma <strong>biblioteca virtual</strong> é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. No <a href="../pt/">Pomi</a>, você abre uma sala com um código de convite de 6 caracteres e <strong>estuda junto com os amigos</strong>: todo mundo está na mesma sala, mas cada um no <strong>seu próprio timer Pomodoro</strong>, sem câmera nem microfone, e o app é gratuito. Para começar agora, o timer online acima roda no seu navegador.</p>""",
+  body="""<h2 id="what">O que é uma biblioteca virtual e por que funciona?</h2>
+<p>Uma biblioteca virtual (ou sala de estudo online) recria a sensação de biblioteca quando você estuda sozinho em casa: outras pessoas trabalhando ao mesmo tempo, silêncio e blocos de estudo fixos. As transmissões "study with me" ("estude comigo") do YouTube, os servidores de estudo no Discord e as salas de Zoom com câmera ligada são versões da mesma ideia. Quem se prepara para o Enem, para vestibulares ou para concursos costuma conhecer bem esse clima.</p>
+<p>Dois efeitos conhecidos explicam por que funciona. O primeiro é a <strong>facilitação social</strong>: os psicólogos observam há muito tempo que trabalhamos com mais disposição em tarefas simples e familiares quando há outras pessoas por perto. O segundo é o <strong>body doubling</strong>: alguém trabalhando em silêncio ao seu lado baixa a barreira para começar, algo que quem tem dificuldade com procrastinação e atenção costuma relatar. Reunimos os detalhes e as pesquisas no guia <a href="../blog/estudar-junto-online-study-with-me.html">Estudar junto (study with me): por que funciona</a>.</p>
+
+<h2 id="pomi">Como estudar junto no Pomi</h2>
+<ol>
+  <li><strong>Crie uma sala.</strong> Abra uma nova sala no Pomi; o app gera um código de convite de 6 caracteres.</li>
+  <li><strong>Compartilhe o código.</strong> Envie para os amigos, o grupo da turma ou a sua equipe; quem digitar o código entra na sala.</li>
+  <li><strong>Cada um inicia a sua sessão.</strong> Não existe timer compartilhado. Quando uma pessoa faz uma pausa, a sessão de ninguém mais é interrompida.</li>
+  <li><strong>Veja os outros, trabalhe em silêncio.</strong> Você vê quem está trabalhando na sala; não precisa de câmera nem de microfone. Nas pausas, dá para trocar mensagens no chat da sala.</li>
+  <li><strong>Deixe o seu esforço visível.</strong> Cada sessão concluída planta uma planta no seu jardim de pixels e soma pontos para o seu estado no mapa de conquista.</li>
+</ol>
+<p class="note">As salas do Pomi são abertas com um código de convite; não há pareamento automático com desconhecidos. Se você ainda não tem um grupo de estudos, comece mandando o código para colegas de turma ou de cursinho. Mesmo estudando sozinho, as suas sessões somam pontos para o seu estado no mapa de conquista, então você continua fazendo parte de um time.</p>
+
+<h2 id="compare">Formas de estudar junto online, comparadas</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Opção</th><th>Com quem</th><th>Câmera</th><th>Timer</th><th>Risco de distração</th></tr></thead>
+  <tbody>
+    <tr><td>"Study with me" no YouTube</td><td>Mão única, com o streamer</td><td>Não precisa</td><td>O timer da transmissão</td><td>Recomendações e comentários</td></tr>
+    <tr><td>Servidor de estudo no Discord</td><td>Comunidade grande, em geral desconhecidos</td><td>Opcional</td><td>Bot ou app separado</td><td>Canais de chat sempre abertos</td></tr>
+    <tr><td>Biblioteca no Zoom / Meet</td><td>Grupo convidado</td><td>Em geral ligada</td><td>App separado</td><td>Cansaço da câmera</td></tr>
+    <tr><td>Salas do Pomi</td><td>Amigos para quem você passa o código</td><td>Não precisa</td><td>Cada um no seu timer, dentro do app</td><td>Baixo: só quem você convida, chat da sala visível só para os membros</td></tr>
+  </tbody>
+</table></div>
+<p>Nenhuma é a única resposta certa: o Discord serve se você quer estudar com desconhecidos em uma comunidade grande, o YouTube se basta ter alguém ao fundo e as salas do Pomi se você quer uma hora de estudo regular e silenciosa com gente que você conhece.</p>
+
+<h2 id="rules">6 regras para sessões de estudo online produtivas</h2>
+<ul>
+  <li><strong>Combine o horário com antecedência.</strong> Diga "estamos na sala às 20h" em vez de "a gente vê hoje à noite". Um horário fixo prende tanto quanto ir até a biblioteca.</li>
+  <li><strong>Uma tarefa por sessão.</strong> Escreva o que vai fazer antes de começar; que a sua tarefa, e não a sala, conduza a sessão.</li>
+  <li><strong>Use o celular só para o timer.</strong> Desligue as notificações; listamos jeitos de fazer isso em <a href="../blog/como-parar-de-olhar-o-celular-enquanto-estuda.html">Como parar de olhar o celular enquanto estuda</a>.</li>
+  <li><strong>Faça as pausas de forma independente.</strong> Sem timer compartilhado, você descansa quando precisa e os outros continuam lá quando você volta.</li>
+  <li><strong>Deixe a conversa para as pausas.</strong> O valor de uma biblioteca virtual está em ela ser silenciosa; use o chat da sala nas pausas e silencie durante a sessão.</li>
+  <li><strong>Combine com bons métodos de estudo.</strong> O timer decide quando você trabalha; as <a href="../blog/tecnicas-de-estudo-comprovadas-pela-ciencia.html">técnicas de estudo comprovadas pela ciência</a> decidem como.</li>
+</ul>
+
+<h2 id="desktop">Dá para estudar junto pelo computador?</h2>
+<p>As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o <a href="../timer-pomodoro/">timer Pomodoro online</a> deste site, mas o timer web não entra em uma sala nem salva as suas sessões. Para aparecer na sala com os seus amigos, abra o Pomi no celular e continue trabalhando no computador.</p>""",
+  faq=[
+    ("O que é uma biblioteca virtual?", "Uma biblioteca virtual é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. Transmissões study with me no YouTube, servidores do Discord, chamadas de vídeo e salas em apps como o Pomi são usados para isso."),
+    ("Estudar junto no Pomi é gratuito?", "É. O Pomi é gratuito para baixar, e criar uma sala para estudar com amigos não exige pagamento. Não há anúncios; existe uma assinatura opcional do Pomi Pro."),
+    ("Preciso ligar a câmera ou o microfone?", "Não. As salas do Pomi não precisam de câmera nem de microfone; você vê quem está trabalhando na sala e cada um trabalha em silêncio no seu timer. Nas pausas, dá para trocar mensagens no chat da sala."),
+    ("Existe timer compartilhado nas salas do Pomi?", "Não. Todo mundo está na mesma sala, mas cada um no seu próprio timer Pomodoro. Quando alguém faz uma pausa ou termina uma sessão, os outros continuam."),
+    ("Dá para estudar com desconhecidos?", "As salas do Pomi são abertas com um código de convite de 6 caracteres; não há pareamento automático com desconhecidos. Quem receber o código que você compartilhar pode entrar na sala."),
+    ("Posso entrar em uma sala do Pomi pelo computador?", "As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o timer Pomodoro online em pomifocus.com, mas ele não se conecta a uma sala."),
+  ],
+  cta_h="Abra a sua primeira sala com amigos",
+  cta_p="Baixe o Pomi, crie uma sala e mande o código de 6 caracteres para os seus amigos. Grátis e sem anúncios, no iPhone, iPad e Android.",
+  related=["estudar-junto-online-study-with-me", "tecnicas-de-estudo-comprovadas-pela-ciencia", "como-parar-de-olhar-o-celular-enquanto-estuda"],
 ))

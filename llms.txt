@@ -12,7 +12,7 @@ Pomi, odaklanmayı oyuna dönüştüren ücretsiz, retro piksel temalı bir Pomo
 - Category: Productivity (Pomodoro timer, focus timer, study app)
 - Platforms: iOS 15.0 or later (iPhone, iPad), Android
 - Price: Free to download, optional "Pomi Pro" subscription, no ads
-- Languages: Turkish, English
+- App languages: Turkish, English, Brazilian Portuguese
 - Website languages: Turkish, English, Brazilian Portuguese (pt-BR: https://pomifocus.com/pt/). In Brazil the conquest map covers Brazil's 27 states (Brazil has its own league, separate from Turkey's 81 cities).
 - Age rating: 12+
 - First release: 2026-07-05
@@ -38,8 +38,11 @@ Students, people preparing for exams, and anyone who wants a calm, motivating wa
 
 - [Pomi website](https://pomifocus.com/): Product overview and features (Turkish)
 - [Pomi website in English](https://pomifocus.com/en/): Product overview and features (English)
+- [Pomi em português](https://pomifocus.com/pt/): Product overview and features (Brazilian Portuguese)
 - [Free online Pomodoro timer](https://pomifocus.com/pomodoro-timer/): Browser-based Pomodoro timer by Pomi; 25/5/15 cycle, custom lengths, chime, notifications, brown/pink noise, no sign-up, no ads (Turkish: https://pomifocus.com/pomodoro-sayaci/)
 - [Study together online / virtual library](https://pomifocus.com/study-together/): How to study with friends in Pomi rooms, each on their own timer; comparison with YouTube study with me, Discord and Zoom (Turkish "online kütüphane": https://pomifocus.com/online-kutuphane/)
+- [Timer Pomodoro online grátis](https://pomifocus.com/timer-pomodoro/): Free browser-based Pomodoro timer in Brazilian Portuguese; 25/5/15 cycle, no sign-up, no ads
+- [Estudar junto online](https://pomifocus.com/estudar-junto/): How to study with friends in Pomi rooms, each on their own timer (Brazilian Portuguese)
 - [Download on the App Store](https://apps.apple.com/tr/app/id6784132034): iPhone and iPad
 - [Get it on Google Play](https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi): Android
 - [About the maker](https://pomifocus.com/about.html): Who builds Pomi and why
@@ -48,10 +51,11 @@ Students, people preparing for exams, and anyone who wants a calm, motivating wa
 <!-- blog:start -->
 ## Blog
 
-Guides written by the Pomi developer: 17 Turkish and 13 English articles. Full text of every article is in llms-full.txt.
+Guides written by the Pomi developer: 17 Turkish, 13 English and 13 Brazilian Portuguese (pt-BR) articles. Full text of every article is in llms-full.txt.
 
 - [Pomi Blog (Turkish)](https://pomifocus.com/blog/): Index of all Turkish posts
 - [Pomi Blog (English)](https://pomifocus.com/blog/en.html): Index of all English posts
+- [Blog do Pomi (Português do Brasil)](https://pomifocus.com/blog/pt.html): Index of all Brazilian Portuguese posts
 - [Full text of all posts](https://pomifocus.com/llms-full.txt)
 - [RSS feed](https://pomifocus.com/blog/feed.xml)
 
@@ -70,6 +74,22 @@ Guides written by the Pomi developer: 17 Turkish and 13 English articles. Full t
 - [6 Free Forest App Alternatives for Focus (2026)](https://pomifocus.com/blog/forest-app-alternatives.html): Free alternatives to the Forest app: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant and Pomofocus compared on tree-planting mechanics, phone locking, studying together and ads.
 - [How to Use Pomi: A Beginner's Guide to the Garden, Rooms, Conquest Map and League](https://pomifocus.com/blog/how-to-use-pomi.html): Pomi user guide: starting your first Pomodoro session, adding tasks, the pixel garden and plant collection, creating a room with an invite code, the conquest map, the weekly league, focus sounds, timer settings and Pomi Pro.
 - [Does Gamification Actually Help You Focus? An Honest Look at Trees, Gardens and Leagues](https://pomifocus.com/blog/does-gamification-help-you-focus.html): Does gamification work in focus and productivity apps? Research findings, punishment vs reward mechanics, the streak trap, self-determination theory, team goals and the design decisions behind Pomi.
+
+### Brazilian Portuguese articles (artigos em português)
+
+- [O que é a Técnica Pomodoro e como usar? (Guia passo a passo)](https://pomifocus.com/blog/o-que-e-a-tecnica-pomodoro.html): O que é a Técnica Pomodoro e como ela funciona? O ciclo 25/5, a pausa longa, o método original de Francesco Cirillo, os erros mais comuns e como estudantes, vestibulandos e quem trabalha em home office podem adaptar os tempos.
+- [Estudar junto online (study with me): por que funciona e como fazer à distância](https://pomifocus.com/blog/estudar-junto-online-study-with-me.html): O que é study with me ("estude comigo") e por que funciona? Body doubling e facilitação social explicados, YouTube x Discord x apps comparados e como estudar junto à distância com as salas do Pomi, em que cada um roda o seu próprio timer.
+- [Pomodoro, 52/17 ou Flowtime? Uma comparação honesta de técnicas de foco](https://pomifocus.com/blog/pomodoro-flowtime-ou-52-17-qual-tecnica-escolher.html): Pomodoro x 52/17 x Flowtime x blocos ultradianos de 90 minutos x time blocking. Origem, pontos fortes, fraquezas e o tipo de trabalho ideal de cada técnica de foco, e como combiná-las.
+- [Quantos pomodoros por dia? Metas realistas e o erro que todo mundo comete](https://pomifocus.com/blog/quantos-pomodoros-por-dia.html): Quantos pomodoros fazer por dia? Metas realistas para estudantes, vestibulandos, concurseiros e profissionais, o teto de 4 horas de foco profundo, um plano para aumentar a contagem aos poucos e sinais de esgotamento.
+- [Como parar de procrastinar: por que a gente enrola e o que realmente funciona](https://pomifocus.com/blog/como-parar-de-procrastinar.html): Por que procrastinamos e como parar? A raiz emocional da procrastinação segundo a pesquisa, a regra dos 2 minutos, intenções de implementação, Pomodoro e estudar junto: 7 métodos para usar hoje, com atenção especial a quem estuda para o Enem, vestibulares e concursos.
+- [Os melhores sons para estudar e focar: chuva, cafeteria, ruído branco e música comparados](https://pomifocus.com/blog/melhores-sons-para-estudar-e-focar.html): Os melhores sons para estudar e trabalhar: chuva, ambiente de cafeteria, ruído branco, rosa e marrom, música instrumental e lo-fi comparados. O que a pesquisa diz sobre qual som combina com qual tarefa.
+- [Como parar de olhar o celular enquanto estuda: 9 jeitos que não dependem de força de vontade](https://pomifocus.com/blog/como-parar-de-olhar-o-celular-enquanto-estuda.html): Como parar de olhar o celular enquanto estuda: a pesquisa sobre a simples presença do aparelho, deixar o celular em outro cômodo, tela em tons de cinza, modo Foco, notificações, a regra da pausa e o Pomodoro. Nove métodos práticos, do WhatsApp ao TikTok.
+- [Técnicas de estudo comprovadas pela ciência: 7 métodos que a pesquisa mostra que funcionam](https://pomifocus.com/blog/tecnicas-de-estudo-comprovadas-pela-ciencia.html): Técnicas de estudo comprovadas pela ciência: recuperação ativa, repetição espaçada, intercalação, autoteste, técnica Feynman, Pomodoro e sono. A pesquisa por trás de cada uma e como aplicar em 25 minutos, para quem estuda para o Enem, vestibulares e concursos.
+- [6 alternativas gratuitas ao app Forest para focar (2026)](https://pomifocus.com/blog/alternativas-gratuitas-ao-forest.html): Alternativas gratuitas ao app Forest: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant e Pomofocus comparados em mecânica de plantar árvores, bloqueio do celular, estudar junto e anúncios.
+- [Como usar o Pomi: guia para iniciantes sobre o jardim, as salas, o mapa de conquista e a liga](https://pomifocus.com/blog/como-usar-o-pomi.html): Guia do usuário do Pomi: iniciar a primeira sessão Pomodoro, adicionar tarefas, o jardim de pixels e a coleção de plantas, criar uma sala com código de convite, o mapa de conquista dos 27 estados, a liga semanal, os sons de foco, as configurações do timer e o Pomi Pro.
+- [Gamificação ajuda mesmo a focar? Um olhar honesto sobre árvores, jardins e ligas](https://pomifocus.com/blog/gamificacao-ajuda-a-focar.html): A gamificação funciona em apps de foco e produtividade? Resultados de pesquisa, mecânicas de punição x recompensa, a armadilha da sequência (streak), teoria da autodeterminação, metas em equipe e as decisões de design por trás do Pomi.
+- [Os melhores aplicativos Pomodoro de 2026 (iOS e Android)](https://pomifocus.com/blog/melhores-aplicativos-pomodoro-2026.html): Os melhores aplicativos Pomodoro para iPhone e Android em 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny e Be Focused comparados em preço, anúncios, uso offline e estudo em grupo.
+- [Os melhores apps de foco para estudantes (2026)](https://pomifocus.com/blog/melhores-apps-de-foco-para-estudantes.html): Os melhores apps de foco para estudantes em 2026: um timer Pomodoro (Pomi), um bloqueador de distrações, repetição espaçada (Anki), um planejador e sons de foco. Poucos apps, uso claro, para quem estuda para o Enem, vestibulares, concursos e faculdade.
 
 ### Turkish articles
 

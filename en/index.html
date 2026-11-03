@@ -130,7 +130,7 @@
           "category": "free"
         },
         "isAccessibleForFree": true,
-        "inLanguage": ["tr", "en"],
+        "inLanguage": ["tr", "en", "pt-BR"],
         "contentRating": "12+",
         "datePublished": "2026-07-05",
         "featureList": [
@@ -144,7 +144,7 @@
           "Yağmur, kafe, orman gibi karıştırılabilir odak sesleri",
           "Haftalık odak saati istatistikleri",
           "Karanlık mod, reklamsız, çevrimdışı çalışma",
-          "Türkçe ve İngilizce arayüz"
+          "Türkçe, İngilizce ve Brezilya Portekizcesi arayüz"
         ],
         "keywords": "pomi, pomifocus, pomodoro, pomodoro uygulaması, pomodoro sayacı, pomodoro app, pomodoro timer, odak zamanlayıcı, ders çalışma uygulaması, birlikte ders çalışma, birlikte çalış, online kütüphane, online ders çalışma, study with me, study together, focus timer, piksel bahçe",
         "audience": {
@@ -258,13 +258,16 @@
     .nav.is-stuck { border-bottom-color: var(--line); }
     .nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 72px; }
     .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-right: auto; }
-    .brand svg { width: 34px; height: 34px; }
+    .brand, #brandMark { flex-shrink: 0; }
+    .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .lang, .nav .btn { flex-shrink: 0; }
     .brand span {
       font-family: 'Pixelify Sans', monospace; font-size: 1.35rem;
       font-weight: 700; letter-spacing: 0.04em;
     }
     .nav-links { display: flex; gap: 1.6rem; }
     .nav-links a {
+      white-space: nowrap;
       text-decoration: none; font-size: 0.95rem; font-weight: 500;
       color: var(--ink-soft); transition: color 0.2s ease;
     }
@@ -293,7 +296,7 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -18px rgba(39,34,61,0.95); }
     .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
     .btn-ghost:hover { background: rgba(39,34,61,0.04); }
-    .btn-sm { padding: 0.6rem 1.05rem; font-size: 0.9rem; }
+    .btn-sm { padding: 0.6rem 1.05rem; font-size: 0.9rem; white-space: nowrap; }
 
     .stores { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .store {
@@ -610,7 +613,13 @@
     }
 
     /* ── Duyarlı ── */
+    @media (max-width: 1180px) {
+      .nav .wrap { gap: 0.9rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.88rem; }
+    }
     @media (max-width: 940px) {
+      .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
       .hero .lead { max-width: 46ch; }
       .cards, .steps { grid-template-columns: repeat(2, 1fr); }
@@ -621,6 +630,13 @@
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .ribbon .wrap { gap: 0.7rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .nav .wrap { gap: 0.5rem; }
+      .brand { gap: 0.4rem; }
+      .brand span:last-child { font-size: 1.15rem; }
+      .lang-btn { padding: 0.35rem 0.5rem; }
+      .btn-sm { padding: 0.5rem 0.8rem; font-size: 0.82rem; }
     }
     @media (max-width: 560px) {
       body { font-size: 16px; }
@@ -649,7 +665,7 @@
         <a href="#features" data-i18n="navFeatures">Features</a>
         <a href="#conquest" data-i18n="navConquest">Conquest</a>
         <a href="/pomodoro-timer/" data-i18n="navTimer" data-i18n-href="timerHref">Pomodoro timer</a>
-        <a href="../blog/en.html" data-i18n="navBlog">Blog</a>
+        <a href="/blog/en.html" data-i18n="navBlog" data-i18n-href="blogHref">Blog</a>
         <a href="../about.html" data-i18n="navMaker">Maker</a>
         <a href="../support.html" data-i18n="navSupport">Support</a>
       </nav>
@@ -695,7 +711,7 @@
           <p class="hero-note">
             <span data-i18n="noteA">iPhone &amp; Android</span>
             <span class="dot"></span>
-            <span data-i18n="noteB">Türkçe &amp; English</span>
+            <span data-i18n="noteB">Türkçe, English &amp; Português</span>
             <span class="dot"></span>
             <span data-i18n="noteC">No ads</span>
           </p>
@@ -939,7 +955,7 @@
         <a href="../privacy.html" data-i18n="privacyShort">Privacy</a>
         <a href="../terms.html" data-i18n="termsShort">Terms</a>
         <a href="../support.html" data-i18n="supportShort">Support</a>
-        <a href="../blog/en.html" data-i18n="blogShort">Blog</a>
+        <a href="/blog/en.html" data-i18n="blogShort" data-i18n-href="blogHref">Blog</a>
         <a href="/pomodoro-timer/" data-i18n="timerShort" data-i18n-href="timerHref">Pomodoro timer</a>
         <a href="/study-together/" data-i18n="libraryShort" data-i18n-href="libraryHref">Study together</a>
         <a href="../about.html" data-i18n="makerShort">Maker</a>
@@ -1920,7 +1936,7 @@
         heroTitle: 'Odaklan,<br />bahçen <span class="accent">büyüsün</span>.',
         heroLead: 'Pomi ücretsiz bir pomodoro sayacı: tamamladığın her 25 dakikalık seans bahçene yeni bir bitki ekler. Görevlerini planla, arkadaşlarınla aynı odada birlikte ders çalış, şehrin için yarış. Hepsi tek bir sakin ekranda.',
         storeSmallIos: 'İndir', storeSmallAndroid: 'İndir',
-        noteA: 'iPhone &amp; Android', noteB: 'Türkçe &amp; English', noteC: 'Reklam yok',
+        noteA: 'iPhone &amp; Android', noteB: 'Türkçe, English &amp; Português', noteC: 'Reklam yok',
         live: 'canlı önizleme', sessions: 'seans', gardenLabel: 'Bahçen',
         pause: 'Duraklat', start: 'Başlat',
         stateFocus: 'Odak sürüyor…', statePaused: 'Duraklatıldı', stateDone: 'Seans tamamlandı, bahçene yeni bitki eklendi 🌱',
@@ -1968,7 +1984,7 @@
         privacyShort: 'Gizlilik', termsShort: 'Şartlar', supportShort: 'Destek', blogShort: 'Blog', makerShort: 'Yapımcı',
         exploreKicker: 'Hemen dene', exploreTimer: 'Online Pomodoro sayacı', exploreLibrary: 'Online kütüphane: birlikte ders çalış', exploreGuide: 'Pomodoro tekniği nedir?',
         timerShort: 'Pomodoro sayacı', libraryShort: 'Online kütüphane',
-        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', guideHref: '/blog/pomodoro-teknigi-nedir.html',
+        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', guideHref: '/blog/pomodoro-teknigi-nedir.html', blogHref: '/blog/',
         copyright: '© 2026 Pomi (PomiFocus) — Yakup Selim Uçar tarafından geliştirildi · Konya, Türkiye',
         plants: {
           tomato: 'Domates', straw: 'Çilek', cactus: 'Kaktüs', corn: 'Mısır', carrot: 'Havuç',
@@ -1985,7 +2001,7 @@
         heroTitle: 'Focus, and watch<br />your garden <span class="accent">grow</span>.',
         heroLead: 'Pomi is a free Pomodoro timer: every 25-minute session you finish plants something new in your garden. Plan your tasks, study together with friends in live rooms, compete for your city, all on one calm screen.',
         storeSmallIos: 'Download on the', storeSmallAndroid: 'Get it on',
-        noteA: 'iPhone &amp; Android', noteB: 'Türkçe &amp; English', noteC: 'No ads',
+        noteA: 'iPhone &amp; Android', noteB: 'Türkçe, English &amp; Português', noteC: 'No ads',
         live: 'live preview', sessions: 'sessions', gardenLabel: 'Your garden',
         pause: 'Pause', start: 'Start',
         stateFocus: 'Focusing…', statePaused: 'Paused', stateDone: 'Session complete, a new plant joined your garden 🌱',
@@ -2033,7 +2049,7 @@
         privacyShort: 'Privacy', termsShort: 'Terms', supportShort: 'Support', blogShort: 'Blog', makerShort: 'Maker',
         exploreKicker: 'Try it now', exploreTimer: 'Free online Pomodoro timer', exploreLibrary: 'Study together online', exploreGuide: 'What is the Pomodoro Technique?',
         timerShort: 'Pomodoro timer', libraryShort: 'Study together',
-        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html',
+        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html', blogHref: '/blog/en.html',
         copyright: '© 2026 Pomi (PomiFocus) — developed by Yakup Selim Uçar · Konya, Türkiye',
         plants: {
           tomato: 'Tomato', straw: 'Strawberry', cactus: 'Cactus', corn: 'Corn', carrot: 'Carrot',
@@ -2050,8 +2066,7 @@
         heroTitle: 'Foque e veja<br />seu jardim <span class="accent">crescer</span>.',
         heroLead: 'Cada sessão de 25 minutos que você conclui planta algo novo no seu jardim. Organize suas tarefas, estude com os amigos na mesma sala, cada um no seu timer, e dispute pelo seu estado. Tudo em uma tela tranquila.',
         storeSmallIos: 'Baixar na', storeSmallAndroid: 'Disponível no',
-        /* TODO: quando o app ganhar pt-BR, trocar noteB por 'Português, English &amp; Türkçe'. */
-        noteA: 'iPhone &amp; Android', noteB: 'English &amp; Türkçe · PT-BR em breve', noteC: 'Sem anúncios',
+        noteA: 'iPhone &amp; Android', noteB: 'Português, English &amp; Türkçe', noteC: 'Sem anúncios',
         live: 'prévia ao vivo', sessions: 'sessões', gardenLabel: 'Seu jardim',
         pause: 'Pausar', start: 'Iniciar',
         stateFocus: 'Em foco…', statePaused: 'Pausado', stateDone: 'Sessão concluída, uma nova planta entrou no seu jardim 🌱',
@@ -2099,7 +2114,7 @@
         privacyShort: 'Privacidade', termsShort: 'Termos', supportShort: 'Suporte', blogShort: 'Blog', makerShort: 'Criador',
         exploreKicker: 'Experimente agora', exploreTimer: 'Timer Pomodoro online grátis', exploreLibrary: 'Estudar junto online', exploreGuide: 'O que é a Técnica Pomodoro?',
         timerShort: 'Timer Pomodoro', libraryShort: 'Estudar junto',
-        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html',
+        timerHref: '/timer-pomodoro/', libraryHref: '/estudar-junto/', guideHref: '/blog/o-que-e-a-tecnica-pomodoro.html', blogHref: '/blog/pt.html',
         copyright: '© 2026 Pomi (PomiFocus) — desenvolvido por Yakup Selim Uçar · Konya, Turquia',
         plants: {
           tomato: 'Tomate', straw: 'Morango', cactus: 'Cacto', corn: 'Milho', carrot: 'Cenoura',
