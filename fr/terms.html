@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditions d’utilisation — Pomi</title>
+  <meta name="description" content="Conditions d’utilisation de Pomi : abonnement Pro, résiliation, règles de la communauté, contenu utilisateur, propriété intellectuelle et droit applicable." />
+  <link rel="canonical" href="https://pomifocus.com/fr/terms.html" />
+  <link rel="alternate" hreflang="fr" href="https://pomifocus.com/fr/terms.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/terms.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/terms.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-right: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-left: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+      .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+    .highlight { background: var(--cream); border: 2px dashed var(--ink); border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../#how">Comment ça marche</a>
+        <a href="../#features">Fonctionnalités</a>
+        <a href="../#conquest">Conquête</a>
+        <a href="../#collection">Collection</a>
+        <a href="../blog/en.html">Blog</a>
+        <a href="../about.html?lang=fr">Créateur</a>
+        <a href="../support.html?lang=fr">Assistance</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){};location.href='../privacy.html?lang=tr'">TR</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){};location.href='../privacy.html?lang=en'">EN</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){};location.href='../privacy.html?lang=pt'">PT</button>
+        <button class="lang-btn active" type="button" aria-current="true">FR</button>
+      </div>
+      <a class="btn-get" href="../#get">Télécharger l’app</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>Conditions d’utilisation</h1>
+      <div class="updated">Dernière mise à jour · 26 novembre 2026</div>
+    </header>
+
+    <section>
+      <h2><span class="num">1</span><span>Acceptation</span></h2>
+      <p>En utilisant l’application Pomi, vous acceptez les présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser l’application.</p>
+      <p>Avant d’utiliser pour la première fois les fonctionnalités communautaires, comme le chat des salons, il vous sera demandé d’accepter, de manière distincte et expresse, les Règles de la communauté décrites à la section 7, directement dans l’application.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>Description du service</span></h2>
+      <p>Pomi est une application de productivité et de jeu de jardin fondée sur la méthode Pomodoro. Elle comprend des fonctionnalités communautaires, comme les salons de groupe et le chat des salons. L’application propose une offre gratuite et une offre payante (Pro).</p>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>Abonnement Pomi Pro</span></h2>
+      <div class="highlight">Les fonctionnalités Pro sont activées par un abonnement disponible sur l’App Store ou sur Google Play.</div>
+      <ul>
+        <li>Votre abonnement est renouvelé automatiquement à la fin de la période choisie.</li>
+        <li>Pour l’annuler, vous devez mettre fin à l’abonnement dans les réglages d’abonnement de l’App Store ou de Google Play au moins 24&nbsp;heures avant la date de renouvellement.</li>
+        <li>Le paiement est débité de votre identifiant Apple ou de votre compte Google Play avant le renouvellement.</li>
+        <li>Si l’abonnement n’est pas annulé pendant la période d’essai, l’abonnement payant sera facturé.</li>
+        <li>Pour les achats effectués via l’App Store, le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Contrat de licence standard d’Apple (EULA)</a> s’applique également, en complément des présentes conditions.</li>
+      </ul>
+      <p>Pour gérer votre abonnement depuis l’application, consultez <strong>Réglages &gt; Gérer l’abonnement</strong>, qui vous redirige vers les réglages de votre boutique d’applications.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>Résiliation et remboursements</span></h2>
+      <p>Vous pouvez résilier votre abonnement à tout moment depuis l’App Store ou Google Play. Les remboursements sont soumis à la politique de remboursement de la boutique concernée&nbsp;; ils ne peuvent pas être traités depuis l’application. Pour demander un remboursement auprès d’Apple, rendez-vous sur <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>. Pour la politique de remboursement de Google Play, consultez <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">support.google.com/googleplay</a>.</p>
+      <p>Les droits impératifs que la loi n° 31-08 relative à la protection du consommateur reconnaît au consommateur au Maroc demeurent entiers et ne sont pas affectés par les présentes conditions.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>Responsabilités de l’utilisateur</span></h2>
+      <ul>
+        <li>Vous devez avoir au moins <strong>13 ans</strong> pour utiliser Pomi. Si la loi de votre pays fixe un âge minimum plus élevé, c’est cet âge qui s’applique.</li>
+        <li>Si vous êtes mineur (moins de 18 ans), vous devez disposer du <strong>consentement de votre père, mère ou tuteur légal</strong> pour utiliser Pomi.</li>
+        <li>Vous êtes responsable de la confidentialité des informations de votre compte.</li>
+        <li>Vous ne pouvez utiliser l’application qu’à des fins personnelles et non commerciales.</li>
+        <li>Vous ne pouvez pas effectuer de rétro-ingénierie, copier ni distribuer l’application.</li>
+        <li>Lorsque vous partagez des captures d’écran, des vidéos ou d’autres contenus, vous êtes responsable du respect de la vie privée et des données personnelles des tiers.</li>
+        <li>Les sessions de concentration sont vérifiées à l’aide de l’heure du serveur. Il est interdit de modifier l’horloge de votre téléphone pour raccourcir une session ou influencer les classements, les récompenses ou les statistiques. Si une telle tentative est détectée, la session est annulée (aucune minute, plante, pièce ni XP n’est attribuée) et une marque (une bombe) est placée dans votre jardin pendant 1 an, visible également par les autres utilisateurs. Si vous pensez qu’il s’agit d’une erreur, écrivez à <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>&nbsp;; les marques indues sont retirées.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>Contenu de l’utilisateur et partage sur les réseaux sociaux</span></h2>
+      <p>Vous pouvez choisir de partager des contenus de l’application (captures d’écran, visuels de jardin ou de statistiques, codes d’invitation, etc.) sur des réseaux sociaux comme Threads, Instagram, X ou TikTok. Ce partage est entièrement facultatif et vous en assumez seul les conséquences.</p>
+      <ul>
+        <li>Les captures d’écran que vous partagez peuvent afficher votre nom d’utilisateur, votre adresse e-mail, vos codes de salon ou d’invitation ou vos statistiques&nbsp;; Pomi ne saurait être tenu responsable de la visibilité de ces informations par des tiers ni de tout usage abusif qui en découlerait.</li>
+        <li>En partageant publiquement un contenu au sujet de Pomi (captures d’écran, vidéos, commentaires, publications), vous nous accordez une licence non exclusive, gratuite et valable dans le monde entier, pour utiliser, reproduire, republier et intégrer ce contenu à des fins promotionnelles et marketing (y compris sur nos comptes de réseaux sociaux, notre site et nos publicités), avec ou sans mention de votre nom d’utilisateur. Si vous demandez le retrait d’une publication précise, nous y donnerons suite dans un délai raisonnable&nbsp;; cette demande ne remet toutefois pas en cause les utilisations effectuées avant elle.</li>
+        <li>Le nom « Pomi », le logo et les éléments graphiques appartiennent à Yakup Selim Uçar. Vous pouvez les utiliser uniquement pour désigner l’application, dans les limites de l’usage loyal et d’une manière qui ne suggère aucun lien officiel avec Pomi. Toute utilisation commerciale, trompeuse ou dénigrante est interdite.</li>
+        <li>Les plateformes de réseaux sociaux sont soumises à leurs propres conditions d’utilisation et politiques de confidentialité. Pomi n’est pas responsable des contenus publiés sur ces plateformes ni de leurs pratiques de traitement des données.</li>
+        <li>Pomi se réserve ses droits légaux à l’égard des publications qui dénigrent sa marque, sont trompeuses ou illicites, et peut demander à la plateforme concernée le retrait de ces contenus.</li>
+        <li>Pomi peut librement utiliser l’interface de l’application, les contenus de jeu (jardin, écrans de statistiques, etc.) et les visuels d’usage général dans ses propres supports promotionnels (comptes de réseaux sociaux, site, publicités) afin de promouvoir le produit. Dans ces usages, les informations pouvant vous identifier — nom d’utilisateur, adresse e-mail, code de salon ou d’invitation, etc. — sont <strong>floutées, recadrées ou remplacées par des données fictives (démo)</strong>&nbsp;; cet usage ne constitue donc pas un traitement de données personnelles et ne requiert pas votre consentement distinct.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>Règles de la communauté et chat des salons</span></h2>
+      <div class="highlight">Pomi applique une <strong>tolérance zéro</strong> envers les contenus offensants et les utilisateurs abusifs. Tout contenu enfreignant ces règles est retiré, et les comptes peuvent être suspendus des fonctionnalités communautaires sans préavis.</div>
+      <p>Sont interdits dans le chat des salons, dans les noms de salons et dans les noms d’utilisateur&nbsp;:</p>
+      <ul>
+        <li>Le harcèlement, l’intimidation, les menaces, l’humiliation et les contacts non désirés et insistants</li>
+        <li>Les grossièretés, insultes, discriminations et discours de haine (fondés sur la race, l’origine ethnique, la religion, le genre, l’orientation sexuelle, le handicap, etc.)</li>
+        <li>Les contenus sexuels et la nudité, ainsi que tout contenu inapproprié visant des mineurs</li>
+        <li>Les activités illégales, ou l’incitation à la consommation de drogues ou à l’automutilation</li>
+        <li>Le spam, la publicité, les arnaques et les liens malveillants</li>
+        <li>La divulgation de données personnelles de tiers (numéro de téléphone, adresse, etc.) sans leur consentement, ou le fait de se faire passer pour une autre personne</li>
+      </ul>
+      <p>Comment les règles sont appliquées&nbsp;:</p>
+      <ul>
+        <li>Vous êtes responsable du contenu que vous publiez. Les messages passent par un filtre automatique avant d’être envoyés&nbsp;; ce filtre peut ne pas détecter toutes les infractions.</li>
+        <li>Les photos sont soumises aux mêmes règles&nbsp;: elles font l’objet d’une vérification automatique avant publication, peuvent être signalées et sont supprimées automatiquement au bout de 7 jours.</li>
+        <li>Vous pouvez <strong>signaler</strong> un message inapproprié et <strong>bloquer</strong> un utilisateur qui vous dérange, directement depuis l’application&nbsp;; vous ne verrez plus les messages des personnes que vous bloquez.</li>
+        <li>Les signalements sont examinés par les administrateurs de Pomi <strong>dans un délai de 24 heures</strong>. Un message signalé par trois membres différents est masqué automatiquement, sans attendre l’examen.</li>
+        <li>Lorsqu’une infraction est confirmée, le message est retiré et le compte est suspendu des fonctionnalités communautaires (chat, réactions, création de salons et participation à des salons), de façon temporaire (par exemple 24 heures, 7 jours, 30 jours) ou définitive. Une suspension définitive vous retire également de tous les salons. Les comptes ayant commis des infractions graves ou répétées peuvent être fermés complètement.</li>
+        <li>Le créateur d’un salon peut supprimer les messages de son salon et retirer un membre&nbsp;; le membre retiré ne peut pas rejoindre à nouveau ce salon pendant <strong>24 heures</strong>. Les créateurs de salons ne voient ni les signalements ni l’identité des personnes qui signalent.</li>
+        <li><strong>Avis de retrait et recours&nbsp;:</strong> lorsque Pomi retire l’un de vos messages, vous recevez dans l’application le <strong>motif</strong> ainsi que l’indication que la décision a été prise <strong>automatiquement</strong> (filtre, vérification des photos ou masquage après plusieurs signalements) ou par une <strong>personne</strong> de l’équipe. Pour contester, écrivez à <a href="mailto:support@pomifocus.com?subject=Recours">support@pomifocus.com</a> avec pour objet « Recours », dans un délai de 30 jours&nbsp;; chaque recours est examiné par une personne qui vous répond à la même adresse.</li>
+        <li><strong>Usage abusif des signalements&nbsp;:</strong> les signalements faux, de mauvaise foi ou envoyés en masse contre un utilisateur ne sont pas pris en compte et peuvent entraîner la restriction du compte de leur auteur.</li>
+        <li>Pour contester une décision, vous pouvez écrire à <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>.</li>
+        <li>La manière dont les données du chat sont traitées et conservées est décrite dans la <a href="privacy.html">Politique de confidentialité</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>Propriété intellectuelle</span></h2>
+      <p>L’ensemble du contenu, du design et du code de l’application appartient à Yakup Selim Uçar. Ils ne peuvent être copiés ni distribués sans autorisation écrite.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>Limitation de responsabilité</span></h2>
+      <p>Pomi ne saurait être tenu responsable des dommages résultant d’interruptions du service ou de pertes de données, dans les limites permises par la loi. L’application est fournie « en l’état ». Les contenus publiés par les utilisateurs ne reflètent pas l’opinion de Pomi.</p>
+      <p>Cette limitation ne porte pas atteinte aux dispositions impératives de la loi n° 31-08 relative à la protection du consommateur ni aux droits que la loi reconnaît aux consommateurs.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>Droit applicable</span></h2>
+      <p>Les présentes conditions sont régies par le droit turc. Toutefois, les dispositions impératives de protection des consommateurs du pays de votre résidence habituelle, notamment la loi n° 31-08 pour les utilisateurs résidant au Maroc, demeurent applicables.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>Modifications</span></h2>
+      <p>Les présentes conditions peuvent être mises à jour sans préavis. La version en vigueur est toujours publiée sur cette page. Si les Règles de la communauté changent de manière substantielle, il vous sera demandé de les accepter à nouveau dans l’application.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>Contact</span></h2>
+      <p>Pour toute question&nbsp;: <a href="mailto:support@pomifocus.com">support@pomifocus.com</a></p>
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — développé par Yakup Selim Uçar · Konya, Turquie</p>
+      <p>
+        <a href="mailto:support@pomifocus.com">support@pomifocus.com</a> ·
+        <a href="privacy.html">Politique de confidentialité</a>
+      </p>
+      <div class="links"><a href="privacy.html">← Politique de confidentialité</a></div>
+    </footer>
+  </div>
+</body>
+</html>

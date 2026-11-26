@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — Pomi</title>
+  <meta name="description" content="سياسة الخصوصية لتطبيق Pomi: البيانات التي نجمعها، وسبب جمعها، ومع من نشاركها، وكيف تمارس حقوقك وفق القانون رقم 09-08 بالمغرب." />
+  <link rel="canonical" href="https://pomifocus.com/ar/privacy.html" />
+  <link rel="alternate" hreflang="ar" href="https://pomifocus.com/ar/privacy.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Arabic:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      line-height: 1.85;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    html[dir=rtl] .badge { box-shadow: -5px 5px 0 var(--ink); }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+      line-height: 1.5;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    html[dir=rtl] .updated { box-shadow: -2px 2px 0 var(--ink); }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    html[dir=rtl] section { box-shadow: -5px 5px 0 var(--ink); }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-inline-end: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    html[dir=rtl] .num { box-shadow: -2px 2px 0 var(--ink); }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      line-height: 1.5;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-inline-start: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-inline-start: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0; top: 0.65em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .placeholder {
+      display: inline-block;
+      background: var(--sun);
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 0.1rem 0.6rem;
+      font-weight: 700;
+    }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+    .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+  <style>
+    html[dir=rtl] .site-nav { text-align: right; font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif; }
+    html[dir=rtl] .site-nav .brand { margin-right: 0; margin-inline-end: auto; }
+    html[dir=rtl] .site-nav .brand span { font-family: 'Pixelify Sans', monospace; }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="الأقسام">
+        <a href="../#how">كيف يعمل</a>
+        <a href="../#features">الميزات</a>
+        <a href="../#conquest">الفتح</a>
+        <a href="../#collection">المجموعة</a>
+        <a href="../blog/en.html">المدونة</a>
+        <a href="../about.html?lang=ar">المطوّر</a>
+        <a href="../support.html?lang=ar">الدعم</a>
+      </nav>
+      <div class="lang" role="group" aria-label="اللغة / Language">
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){};location.href='../privacy.html?lang=tr'">TR</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){};location.href='../privacy.html?lang=en'">EN</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){};location.href='../pt/privacidade.html'">PT</button>
+        <button class="lang-btn active" type="button" aria-current="true">AR</button>
+      </div>
+      <a class="btn-get" href="../#get">تحميل التطبيق</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>سياسة الخصوصية</h1>
+      <div class="updated">آخر تحديث · 26 نوفمبر 2026</div>
+    </header>
+
+    <p class="lead">توضح هذه السياسة بلغة بسيطة البيانات التي يجمعها تطبيق <strong>Pomi</strong> (مؤقّت بومودورو مع حديقة بكسل آرت، وغرف دراسة مباشرة، وترتيبات بين المدن)، ولماذا نجمعها، ومع من نشاركها، وكيف تمارس حقوقك وفق <strong>القانون رقم 09-08</strong> المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي في المملكة المغربية.</p>
+
+    <section>
+      <h2><span class="num">1</span><span>المعلومات التي نجمعها</span></h2>
+      <p>قد يجمع Pomi المعلومات التالية:</p>
+      <ul>
+        <li>عنوان البريد الإلكتروني لإنشاء الحساب وتسجيل الدخول.</li>
+        <li>بيانات تسجيل الدخول عبر Apple أو Google (OAuth). عند الدخول بحساب Google نطلب <strong>الاسم وعنوان البريد الإلكتروني وصورة الملف الشخصي</strong> فقط، ولا نصل إلى أي بيانات أخرى من Google.</li>
+        <li>بيانات التقدّم داخل التطبيق: جلسات التركيز ومدتها، وحالة الحديقة، وعملات التطبيق.</li>
+        <li>اسم المستخدم والمدينة أو الجهة التي تختارها، وهي مرئية للمستخدمين الآخرين في الترتيبات والغرف و<strong>معارك المناطق</strong>.</li>
+        <li>محتوى دردشة الغرف: الرسائل والصور والردود والتفاعلات التي ترسلها، والبلاغات التي تقدمها، والمستخدمون الذين تحظرهم.</li>
+        <li>سجلات سلامة المجتمع: تاريخ قبولك لقواعد المجتمع، والبلاغات المقدَّمة ضد حسابك، ومدة الحظر وسببه إن وُجد، وسجل إزالتك من الغرفة (التفاصيل في القسم 6).</li>
+        <li>بيانات التحقق من الشراء عبر App Store أو Google Play.</li>
+        <li>بيانات الاستخدام والبيانات التقنية: أحداث داخل التطبيق (مثل فتح الشاشات وإكمال الجلسات)، وطراز الجهاز ونظام التشغيل وإصدار التطبيق، وتقارير الأعطال، ورمز إشعارات الدفع، وعلى نظام Android معرّف الإعلانات (<strong>للتحليل فقط</strong>؛ فالتطبيق لا يعرض أي إعلانات).</li>
+        <li>معرّف مجهول للجهاز: رمز عشوائي ينشئه التطبيق ولا علاقة له باسمك، يُستخدم في إحصاءات الاستخدام، ويُربط بحسابك عند تسجيل الدخول. أحداث الاستخدام التي يحفظها Pomi في قاعدة بياناته الخاصة تبقى محفوظة لمدة <strong>90 يومًا</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>كيف نستخدم المعلومات</span></h2>
+      <p>لا تُستخدم المعلومات المجموعة إلا للأغراض التالية:</p>
+      <ul>
+        <li>إنشاء حسابك وإدارته.</li>
+        <li>مزامنة تقدمك بين أجهزتك.</li>
+        <li>تشغيل الغرف الجماعية والترتيبات ودردشة الغرف والإشعارات.</li>
+        <li>حماية المجتمع: تصفية المحتوى غير اللائق، ومراجعة البلاغات، وتقييد الحسابات التي تخالف القواعد.</li>
+        <li>التحقق من اشتراكك Pro.</li>
+        <li>تحسين أداء التطبيق وإصلاح الأخطاء.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>مشاركة البيانات</span></h2>
+      <p>لا تُباع بياناتك الشخصية ولا تُؤجَّر لأطراف ثالثة أبدًا. نشاركها فقط مع مقدّمي الخدمات التالية، وبالقدر الذي تتطلبه الخدمة:</p>
+      <ul>
+        <li><strong>Supabase</strong>: تخزين البيانات بأمان، والمصادقة، ودردشة الغرف.</li>
+        <li><strong>Google Firebase</strong>: إحصاءات الاستخدام (Analytics)، وتقارير الأعطال (Crashlytics)، وإرسال الإشعارات (Cloud Messaging).</li>
+        <li><strong>Adapty</strong>: التحقق من حالة الاشتراك.</li>
+        <li><strong>Apple App Store وGoogle Play</strong>: معاملات الشراء.</li>
+        <li><strong>Telegram</strong>: تنبيه "بلاغ جديد" فقط يُرسل إلى مسؤول Pomi؛ ولا يتضمن التنبيه محتوى الرسالة ولا اسم المستخدم ولا أي معرّف.</li>
+        <li><strong>Cloudflare</strong>: تخزين الصور المرسلة في دردشة الغرف (R2).</li>
+        <li><strong>OpenAI</strong>: فحص آلي للمحتوى غير اللائق في الصور المرسلة إلى دردشة الغرف (الصورة وحدها؛ ولا يُرسل أي اسم مستخدم أو معلومات عن الحساب أو الغرفة).</li>
+      </ul>
+      <p>بحكم طبيعة هذه الميزات، يكون اسم المستخدم وإحصاءات التركيز ورسائل دردشة الغرف مرئية للمستخدمين الآخرين المعنيين. وقد تقع خوادم مقدّمي الخدمات خارج المغرب، بما في ذلك تركيا والولايات المتحدة، وتتم عمليات النقل عبر اتصالات مشفّرة. ويمكن الإفصاح عن البيانات للسلطات المختصة عندما يقتضي القانون ذلك.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>أمن البيانات</span></h2>
+      <p>تُنقل جميع البيانات عبر اتصالات مشفّرة (HTTPS/TLS) وتُخزَّن على خوادم آمنة. ولا تُحفظ كلمات المرور لديك أبدًا كنص واضح.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>المشاركة على شبكات التواصل الاجتماعي</span></h2>
+      <p>عند استخدامك ميزة المشاركة داخل التطبيق:</p>
+      <ul>
+        <li>يُمرَّر المحتوى المُنشأ (صورة أو نص) مباشرةً، عبر قائمة المشاركة في جهازك، إلى تطبيق التواصل الاجتماعي الذي تختاره (Threads وInstagram وX وTikTok وغيرها)؛ ولا يجمع Pomi أي بيانات أو يخزّنها على خوادمه أثناء هذه المشاركة.</li>
+        <li>المعلومات التي قد تظهر في لقطات الشاشة المشتركة (اسم المستخدم، والإحصاءات، ورموز الدعوة أو الغرفة وغيرها) تقع تحت سيطرتك الكاملة؛ وننصحك بمراجعة المحتوى قبل مشاركته.</li>
+        <li>قد نستخدم، لأغراض ترويجية، المحتوى الذي تشاركه علنًا عن Pomi على شبكات التواصل؛ والقواعد والترخيص الخاصان بذلك موضّحان في قسم "محتوى المستخدم ومشاركته على شبكات التواصل" ضمن شروط الاستخدام.</li>
+        <li>منصات التواصل الاجتماعي الخارجية تخضع لسياسات الخصوصية الخاصة بها، ولا يتحمل Pomi مسؤولية ممارساتها في معالجة البيانات.</li>
+        <li>في صور التطبيق المستخدمة في مواد الترويج، تُطمس المعلومات التي قد تعرّفك، كاسم المستخدم والبريد الإلكتروني ورمز الغرفة أو الدعوة، أو تُقصّ، أو تُستبدل ببيانات تجريبية (demo). لذلك لا يشكّل هذا الاستخدام معالجة لبيانات شخصية، ولا يتطلب موافقتك المنفصلة.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>دردشة الغرف وسلامة المجتمع</span></h2>
+      <p>دردشة الغرف مفتوحة فقط لأعضاء الغرفة التي انضممت إليها. ولحماية المجتمع تُعالج بياناتك على النحو التالي:</p>
+      <ul>
+        <li>رسائلك وتفاعلاتك واسم المستخدم الخاص بك لا يراها إلا أعضاء تلك الغرفة؛ والعضو الذي يغادر الغرفة لا يستطيع الاطلاع على سجل دردشتها.</li>
+        <li>تمر الرسائل عبر مرشّح كلمات آلي على خوادمنا قبل إرسالها، والرسائل التي تتضمن ألفاظًا غير لائقة لا تُسلَّم. ولا يُحلَّل محتوى الرسائل النصية بالذكاء الاصطناعي. أما الصور فتمر بفحص آلي قبل نشرها (انظر البند الأخير في هذا القسم). ولا يُستخدم محتوى الدردشة لأغراض إعلانية.</li>
+        <li>عند الإبلاغ عن رسالة، تُحفظ نسخة من الرسالة المبلَّغ عنها مع البلاغ، ويراجعها مسؤولو Pomi. ولاتخاذ قرار عادل، قد يطّلع المسؤول على المحادثة التي تسبق الرسالة وتليها. لا تُشارَك هوية المُبلِّغ مع الشخص المبلَّغ عنه، ولا يطّلع مالكو الغرف على البلاغات.</li>
+        <li>نسجّل تاريخ قبولك لقواعد المجتمع، والمستخدمين الذين تحظرهم، وقرارات الحظر الصادرة بحق حسابك (المدة والسبب)، وعمليات الإزالة من الغرفة التي يقوم بها مالكها. ويُعرض سبب الحظر عليك داخل التطبيق.</li>
+        <li>مدد الاحتفاظ: رسائل الدردشة والتفاعلات <strong>30 يومًا</strong>، وسجلات البلاغات <strong>90 يومًا</strong>، وسجلات إزالة العضو من الغرفة <strong>يومين</strong>، وسجلات إجراءات المسؤولين <strong>سنة واحدة</strong>. ويُحفظ سجل الحظر طالما استمر الحظر وكان حسابك قائمًا.</li>
+        <li>عند حذف حسابك تُحذف رسائلك وتفاعلاتك وسجلات المجتمع المرتبطة بك. وقد تُحفظ نسخ من الرسائل الواردة في بلاغات قُدِّمت ضدك، بعد فصلها عن حسابك، حتى انقضاء مدة 90 يومًا؛ وهذا ضروري للتحقيق في إساءة الاستخدام.</li>
+        <li>تنبيهات البلاغات المرسلة إلى المسؤول عبر <bdi>Telegram</bdi> لا تحتوي على محتوى الرسالة ولا أسماء المستخدمين ولا المعرّفات؛ ولا تتم المراجعة إلا من لوحة إدارة مصرّح بها ومحمية بالتحقق بخطوتين.</li>
+        <li>الصور التي ترسلها في الدردشة تُعاد ترميزها على جهازك، وتُزال منها بيانات الموقع الجغرافي (GPS) وبيانات EXIF الأخرى قبل وصولها إلى خوادمنا. وقبل نشر الصورة تُرسل إلى <strong>OpenAI</strong> (الولايات المتحدة) لفحص آلي للمحتوى غير اللائق؛ والصورة التي يُعثر فيها على محتوى غير لائق لا تُخزَّن ولا تُسلَّم. ولا يُستخدم هذا الفحص إلا لتقرير نشر الصورة أو عدم نشرها، ولا يُتخذ بموجبه أي إجراء آلي ضد حسابك، ولا تستخدم OpenAI بيانات الواجهة البرمجية لتدريب نماذجها. وإذا تعذّر الوصول إلى خدمة الفحص، فقد تُنشر الصورة دون فحص، وتبقى البلاغات ومراجعة المسؤولين سارية في كل الأحوال. تُحذف الصور تلقائيًا بعد <strong>7 أيام</strong>، والصورة التي تُزال بعد بلاغ تبقى غير متاحة لمدة <strong>30 يومًا</strong> للمراجعة، ثم تُحذف.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>مدة الاحتفاظ بالبيانات</span></h2>
+      <p>تُحفظ بياناتك طالما كان حسابك نشطًا. وعند حذف حسابك تُمحى بياناتك الشخصية نهائيًا خلال <strong>30 يومًا</strong>؛ أما مدد الاحتفاظ بدردشة الغرف وسجلات سلامة المجتمع فموضّحة في القسم 6. وتُعالج طلبات الحذف خلال المدة نفسها.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>الأسس القانونية للمعالجة</span></h2>
+      <p>ينص القانون رقم 09-08 على أن تستند معالجة المعطيات الشخصية إلى أساس قانوني مشروع. وفي Pomi نعتمد الأسس التالية:</p>
+      <ul>
+        <li><strong>الموافقة الصريحة</strong>: عندما نطلبها صراحةً، مثل إرسال الصور إلى دردشة الغرف (التي تمر بفحص آلي للصور)، وصلاحيات النظام كالإشعارات والوصول إلى المعرض أو الكاميرا. ويحق لك سحب موافقتك في أي وقت. وإن لم توافق، يصبح الخيار المرتبط بها (كإرسال الصور في الدردشة) غير متاح، ويبقى باقي التطبيق يعمل.</li>
+        <li><strong>تنفيذ العقد أو تدابير سابقة على التعاقد</strong>: إنشاء حسابك وإدارته، ومزامنة تقدمك، وتشغيل الغرف والترتيبات والدردشة، والتحقق من مشترياتك واشتراكك Pro.</li>
+        <li><strong>الالتزام القانوني</strong>: عندما يقتضي القانون ذلك، أو تطلبه سلطة مختصة.</li>
+        <li><strong>المصلحة المشروعة</strong>: سلامة المجتمع والإشراف عليه، ومنع الاحتيال والتلاعب بالترتيبات، وإحصاءات الاستخدام وتقارير الأعطال لتحسين التطبيق. نعتبر هذه المعالجة متوقعة وذات أثر محدود على خصوصيتك، ويحق لك الاعتراض عليها في أي وقت (انظر القسم 11).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>النقل الدولي للبيانات</span></h2>
+      <p>تُعالج بعض البيانات لدى مقدّمي الخدمات المذكورين في القسم 3، ومنهم Google وAdapty وCloudflare وOpenAI وTelegram، وهم معالجون في <strong>تركيا</strong> و<strong>الولايات المتحدة</strong>.</p>
+      <p>يستند النقل إلى <strong>موافقتك</strong> أو إلى <strong>تنفيذ العقد</strong> الذي تطلبه (تشغيل الخدمة التي تستخدمها)، ويُنفَّذ في جميع الحالات عبر اتصالات مشفّرة وبالحد الأدنى الضروري لكل غرض. وحيثما يلزم، يُستند كذلك إلى <strong>إطار الترخيص الصادر عن اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP)</strong>.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>خصوصية الأطفال والقاصرين</span></h2>
+      <p>لا يُوجَّه Pomi إلى الأطفال دون 13 سنة، ولا يجمع عن قصد بيانات شخصية منهم. وإذا علمنا بوجود مثل هذه الحالة، تُحذف الحساب والبيانات المرتبطة به فورًا.</p>
+      <p>بالنسبة للقاصرين، تُعالج البيانات وفق مصلحتهم الفضلى، وتقتصر على ما هو ضروري لتشغيل التطبيق. ويشترط الحصول على <strong>موافقة الولي أو الوصي الشرعي</strong> قبل جمع بيانات القاصر أو معالجتها، ويحق للولي ممارسة حقوق القاصر.</p>
+      <p>وفي <strong>دوري المغرب</strong>، يكون ملف الحديقة <strong>خاصًا افتراضيًا</strong> حتى يقرر المستخدم بنفسه عرضه.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>حقوقك</span></h2>
+      <p>يمكنك حذف حسابك وبياناتك في أي وقت من إعدادات التطبيق. ويكتمل الحذف خلال <strong>30 يومًا</strong>، مع مراعاة مدد الاحتفاظ الواردة في القسم 6.</p>
+      <p>وفقًا للقانون رقم 09-08، يحق لك أن تطلب في أي وقت، ودون مقابل:</p>
+      <ul>
+        <li><strong>الولوج</strong>: معرفة ما إذا كنا نعالج بياناتك، والاطلاع عليها، ومعرفة الجهات التي تُشارَك معها.</li>
+        <li><strong>التصحيح</strong>: تصحيح البيانات غير المكتملة أو غير الدقيقة أو القديمة.</li>
+        <li><strong>المحو</strong>: حذف البيانات التي عُولجت استنادًا إلى موافقتك، وحذف البيانات غير الضرورية أو المعالجة بما يخالف القانون.</li>
+        <li><strong>التعرّض (الاعتراض)</strong>: الاعتراض على معالجة بياناتك لأسباب مشروعة، ويشمل ذلك المعالجة القائمة على المصلحة المشروعة.</li>
+        <li><strong>سحب الموافقة</strong>: في أي وقت، دون أن يمس ذلك المعالجة السابقة المشروعة.</li>
+        <li><strong>نقل البيانات</strong>: الحصول على بياناتك بصيغة قابلة للاستعمال متى أمكن.</li>
+      </ul>
+      <p><strong>طريقة الطلب:</strong> أرسل طلبك إلى العنوان الوارد في القسم 12، وسنرد خلال الأجل الذي يحدده القانون. وقد نطلب ما يثبت أنك صاحب الحساب، لحماية بياناتك.</p>
+      <p><strong>القرارات الآلية:</strong> فحص الصور الآلي في الدردشة قد يمنع نشر صورة. إذا اعترضت، فاطلب مراجعة القرار عبر القناة نفسها، وسيتولى شخص من الفريق دراسة الحالة. ويسري الأمر نفسه على الطعن في قرار الحظر.</p>
+      <p><strong>الشكاوى:</strong> إذا رأيت أن حقوقك لم تُحترم، فيحق لك تقديم شكاية إلى <strong>اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP)</strong> عبر الموقع <bdi>cndp.ma</bdi>.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>المسؤول عن المعالجة والتواصل</span></h2>
+      <p><strong>المسؤول عن المعالجة:</strong> Yakup Selim Uçar، قونيا، تركيا (مطوّر Pomi).</p>
+      <p><strong>قناة صاحب البيانات والتواصل بشأن حماية البيانات:</strong> <a href="mailto:support@pomifocus.com"><bdi>support@pomifocus.com</bdi></a></p>
+      <p><strong>رقم التصريح أو الإذن لدى CNDP:</strong> <span class="placeholder">[سيُضاف رقم التصريح لدى CNDP قبل النشر]</span></p>
+      <p>إذا عدّلنا هذه السياسة تعديلًا جوهريًا، فسنحدّث التاريخ أعلى هذه الصفحة.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — من تطوير Yakup Selim Uçar · قونيا، تركيا</p>
+      <p>
+        <a href="mailto:support@pomifocus.com"><bdi>support@pomifocus.com</bdi></a> ·
+        <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a> ·
+        <a href="https://apps.apple.com/app/id6784132034" rel="noopener">App Store</a>
+      </p>
+      <div class="links"><a href="terms.html">شروط الاستخدام ←</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutzerklärung (DSGVO) — Pomi</title>
+  <meta name="description" content="Datenschutzerklärung der App Pomi: welche Daten verarbeitet werden, Rechtsgrundlagen nach DSGVO, BDSG und TDDDG, Einwilligung für Analyse und Absturzberichte sowie Ihre Rechte." />
+  <link rel="canonical" href="https://pomifocus.com/de/privacy.html" />
+  <link rel="alternate" hreflang="de" href="https://pomifocus.com/de/privacy.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/privacy.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://pomifocus.com/pt/privacidade.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-right: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-left: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+      .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+    .highlight { background: var(--cream); border: 2px dashed var(--ink); border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html?lang=de" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="Abschnitte">
+        <a href="../index.html?lang=de#how">So funktioniert's</a>
+        <a href="../index.html?lang=de#features">Funktionen</a>
+        <a href="../index.html?lang=de#conquest">Eroberung</a>
+        <a href="../index.html?lang=de#collection">Sammlung</a>
+        <a href="../blog/en.html">Blog</a>
+        <a href="../about.html?lang=de">Entwickler</a>
+        <a href="../support.html?lang=de">Support</a>
+      </nav>
+            <a class="btn-get" href="../index.html?lang=de#get">App herunterladen</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>Datenschutzerklärung</h1>
+      <div class="updated">Letzte Aktualisierung · 26. November 2026</div>
+    </header>
+    <p class="lead">Diese Datenschutzerklärung erläutert in verständlicher Sprache, welche Daten die App <strong>Pomi</strong> (Pomodoro mit Pixel-Garten, Live-Räume zum gemeinsamen Lernen und Ranglisten zwischen Regionen) verarbeitet, auf welcher Rechtsgrundlage dies geschieht und welche Rechte Sie nach der <strong>Datenschutz-Grundverordnung (DSGVO)</strong>, dem <strong>Bundesdatenschutzgesetz (BDSG)</strong> und dem <strong>Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG)</strong> haben.</p>
+    <section>
+      <h2><span class="num">1</span><span>Verantwortlicher und Kontakt</span></h2>
+      <p>Verantwortlicher im Sinne des Art. 4 Nr. 7 DSGVO ist:</p>
+      <ul>
+        <li><strong>Yakup Selim Uçar</strong> (Entwickler von Pomi), Konya, Türkei</li>
+        <li>Postanschrift: [wird vor Veröffentlichung ergänzt]</li>
+        <li>E-Mail für Datenschutzanfragen: <a href="mailto:support@pomifocus.com">support@pomifocus.com</a></li>
+        <li>Vertreter in der Europäischen Union gemäß Art. 27 DSGVO: [wird vor Veröffentlichung ergänzt]</li>
+      </ul>
+      <p>Datenschutzanfragen richten Sie bitte an die oben genannte E-Mail-Adresse.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>Welche Daten wir verarbeiten</span></h2>
+      <p>Pomi kann folgende Informationen verarbeiten:</p>
+      <ul>
+        <li>E-Mail-Adresse zur Erstellung des Kontos und zur Anmeldung</li>
+        <li>Anmeldung mit Apple oder Google (OAuth): Bei der Anmeldung mit Google fordern wir ausschließlich <strong>Name, E-Mail-Adresse und Profilbild</strong> an; auf andere Google-Daten greifen wir nicht zu</li>
+        <li>Fortschrittsdaten in der App (Fokus-Sitzungen und deren Dauer, Zustand des Gartens, In-App-Münzen)</li>
+        <li>Ihr Benutzername sowie das Bundesland, die Stadt oder die Region, die Sie auswählen. Diese Angaben sind anderen Nutzern in Ranglisten, Räumen und den Regionskämpfen sichtbar</li>
+        <li>Inhalte des Raum-Chats: von Ihnen gesendete Nachrichten, Fotos, Antworten und Reaktionen, von Ihnen erstellte Meldungen und von Ihnen blockierte Nutzer</li>
+        <li>Daten zur Sicherheit der Community: Datum Ihrer Zustimmung zu den Community-Regeln, Meldungen gegen Ihr Konto, gegebenenfalls Dauer und Grund einer Sperre sowie Protokolle über Entfernungen aus Räumen (Abschnitt 9)</li>
+        <li>Daten zur Prüfung von Käufen (über App Store bzw. Google Play)</li>
+        <li>Nutzungs- und technische Daten, die nur mit Ihrer Einwilligung erhoben werden (Abschnitt 5): App-Ereignisse, Gerätemodell, Betriebssystem und App-Version, Absturzberichte, Benachrichtigungs-Token, eine pseudonyme Geräte-ID (eine zufällig erzeugte Zeichenfolge ohne Bezug zu Ihrem Namen) und auf Android die Werbe-ID (ausschließlich zur Analyse; in der App werden keine Werbeanzeigen angezeigt)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>Zwecke der Verarbeitung</span></h2>
+      <p>Die Daten werden ausschließlich für folgende Zwecke verwendet:</p>
+      <ul>
+        <li>Erstellung und Verwaltung Ihres Kontos</li>
+        <li>Synchronisation Ihres Fortschritts zwischen Geräten</li>
+        <li>Betrieb der Gruppenräume, der Ranglisten, des Raum-Chats und der Benachrichtigungen</li>
+        <li>Schutz der Community: Filterung unangemessener Inhalte, Prüfung von Meldungen und Einschränkung von Konten bei Regelverstößen</li>
+        <li>Prüfung Ihres Pro-Abonnements</li>
+        <li>Verbesserung der App-Leistung und Behebung von Fehlern (Analyse und Absturzberichte nur mit Einwilligung)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>Rechtsgrundlagen (Art. 6 DSGVO)</span></h2>
+      <p>Jede Verarbeitung stützt sich auf eine der folgenden Rechtsgrundlagen:</p>
+      <ul>
+        <li><strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO):</strong> Konto anlegen und verwalten, Synchronisation des Fortschritts, Gruppenräume, Ranglisten, Raum-Chat, Benachrichtigungen, Prüfung von Käufen und des Pro-Status sowie die Verarbeitung Ihrer Chatfotos zur Veröffentlichung</li>
+        <li><strong>Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO):</strong> Sicherheit und Moderation der Community, Verhinderung von Betrug und Manipulation von Ranglisten sowie der Schutz des Betriebs. Wir haben unser Interesse gegen Ihre Rechte abgewogen. Sie können jederzeit Widerspruch einlegen (Abschnitt 13)</li>
+        <li><strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO i. V. m. § 25 Abs. 1 TDDDG):</strong> Analysedaten und Absturzberichte (Abschnitt 5) sowie der Zugriff auf Gerätefunktionen wie Benachrichtigungen, Fotogalerie oder Kamera, soweit das Betriebssystem eine Zustimmung abfragt</li>
+        <li><strong>Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO):</strong> Auskünfte an zuständige Behörden, soweit gesetzlich vorgeschrieben</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>Analyse und Absturzberichte nur mit Einwilligung</span></h2>
+      <p>Die Dienste <strong>Firebase Analytics</strong> (Nutzungsstatistiken) und <strong>Firebase Crashlytics</strong> (Absturzberichte) von Google werden nur aktiviert, wenn Sie dem ausdrücklich zustimmen. Ohne Ihre Einwilligung werden die entsprechenden Daten nicht erhoben und nicht übermittelt.</p>
+      <ul>
+        <li>Sie erteilen oder verweigern die Einwilligung in der App unter <strong>Einstellungen &gt; Datenschutz-Einstellungen</strong>. Ihre Auswahl können Sie dort jederzeit ändern.</li>
+        <li>Der Widerruf wirkt für die Zukunft und lässt die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung unberührt (Art. 7 Abs. 3 DSGVO). Er ist ebenso einfach möglich wie die Erteilung.</li>
+        <li>Erfasst werden: App-Ereignisse (z. B. Bildschirmaufrufe, abgeschlossene Sitzungen), Gerätemodell, Betriebssystem, App-Version, Absturzberichte, die pseudonyme Geräte-ID und auf Android die Werbe-ID, die ausschließlich zur Analyse verwendet wird.</li>
+        <li>Bei Verweigerung bleiben alle Kernfunktionen der App (Fokus-Timer, Garten, Räume) vollständig verfügbar.</li>
+        <li>Die Aufbewahrungsdauer der Analysedaten bei Google richtet sich nach den Einstellungen des Dienstes: [wird vor Veröffentlichung ergänzt]</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>Empfänger und Auftragsverarbeiter</span></h2>
+      <p>Wir geben Daten nicht an Dritte weiter, weder verkauft noch vermietet. Die folgenden Dienstleister erhalten Daten nur, soweit dies für die Leistung erforderlich ist. Soweit sie als Auftragsverarbeiter tätig werden, bestehen Verträge nach Art. 28 DSGVO.</p>
+      <ul>
+        <li><strong>Supabase</strong>: sichere Datenspeicherung, Authentifizierung und Raum-Chat (Server in der EU, Frankfurt am Main)</li>
+        <li><strong>Google Firebase</strong>: Nutzungsstatistiken (Analytics) und Absturzberichte (Crashlytics) nur nach Einwilligung gemäß Abschnitt 5; Benachrichtigungen (Cloud Messaging)</li>
+        <li><strong>Adapty</strong>: Prüfung des Abonnementstatus</li>
+        <li><strong>Apple App Store und Google Play</strong>: Kaufvorgänge. Diese Anbieter sind für ihre eigene Verarbeitung selbst verantwortlich</li>
+        <li><strong>Telegram</strong>: ausschließlich eine Benachrichtigung „neue Meldung“ an den Administrator von Pomi. Die Benachrichtigung enthält <strong>weder</strong> Nachrichteninhalte, Benutzernamen noch Kennungen</li>
+        <li><strong>Cloudflare</strong>: Speicherung der im Raum-Chat gesendeten Fotos (R2)</li>
+        <li><strong>OpenAI</strong>: automatische Prüfung gesendeter Fotos auf unangemessene Inhalte. Übermittelt wird nur das Foto selbst; kein Benutzername, kein Konto und keine Angaben zum Raum</li>
+      </ul>
+      <p>Ihr Benutzername, Ihre Fokus-Statistiken und Ihre Nachrichten im Raum-Chat sind aufgrund der Funktion für die anderen beteiligten Nutzer sichtbar. Eine Weitergabe an Behörden erfolgt nur, soweit eine gesetzliche Pflicht besteht.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>Übermittlung in Drittländer (Art. 44 ff. DSGVO)</span></h2>
+      <p>Die Daten Ihres Kontos und der App werden auf Servern von Supabase in der Europäischen Union (Frankfurt am Main) gespeichert. Für einzelne Dienstleister erfolgt eine Verarbeitung außerhalb der EU:</p>
+      <ul>
+        <li><strong>Türkei:</strong> Der Verantwortliche hat seinen Sitz in der Türkei. Für die Türkei liegt kein Angemessenheitsbeschluss der Europäischen Kommission vor. Die Verarbeitung erfolgt daher auf Grundlage der Standardvertragsklauseln der Europäischen Kommission gemäß Art. 46 Abs. 2 lit. c DSGVO.</li>
+        <li><strong>Vereinigte Staaten:</strong> Dienstleister wie Google, OpenAI und Cloudflare können Daten in den USA verarbeiten. Soweit der jeweilige Anbieter nach dem EU-US Data Privacy Framework zertifiziert ist, stützt sich die Übermittlung auf den Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 (Art. 45 DSGVO). Andernfalls werden Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) vereinbart.</li>
+        <li><strong>Sonstige Drittländer:</strong> Für weitere Dienstleister mit Sitz außerhalb der EU werden geeignete Garantien nach Art. 46 DSGVO vorgesehen.</li>
+      </ul>
+      <p>Eine Kopie der vereinbarten Garantien erhalten Sie auf Anfrage unter der in Abschnitt 1 genannten Adresse. Die Übermittlungen erfolgen über verschlüsselte Verbindungen und sind auf das für den jeweiligen Zweck notwendige Maß beschränkt.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>Teilen in sozialen Netzwerken</span></h2>
+      <p>Wenn Sie die Teilen-Funktion der App nutzen:</p>
+      <ul>
+        <li>Der erzeugte Inhalt (Bild oder Text) wird von Ihnen über das Teilen-Menü Ihres Geräts direkt an die von Ihnen gewählte Netzwerk-App (z. B. Threads, Instagram, X, TikTok) übergeben. Pomi erhebt oder speichert dabei keine Daten auf eigenen Servern.</li>
+        <li>Die Angaben in geteilten Bildschirmfotos (Benutzername, Statistiken, Einladungs- oder Raumcodes usw.) liegen in Ihrer Verantwortung. Bitte prüfen Sie den Inhalt vor dem Teilen.</li>
+        <li>Für Netzwerke Dritter gelten deren eigene Datenschutzbestimmungen. Pomi ist für deren Datenverarbeitung nicht verantwortlich.</li>
+        <li>Öffentlich geteilte Inhalte über Pomi können wir zu Werbezwecken verwenden. Näheres regeln die Nutzungsbedingungen, Abschnitt 6.</li>
+        <li>In Werbematerialien von Pomi werden Angaben, die Sie identifizieren könnten (Benutzername, E-Mail-Adresse, Raum- oder Einladungscode), <strong>unkenntlich gemacht, zugeschnitten oder durch Beispieldaten (Demo) ersetzt</strong>. Dabei findet keine Verarbeitung personenbezogener Daten statt; eine gesonderte Einwilligung ist daher nicht erforderlich.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>Raum-Chat und Sicherheit der Community</span></h2>
+      <p>Der Raum-Chat ist nur für die Mitglieder des Raums geöffnet, dem Sie beigetreten sind. Zum Schutz der Community werden Ihre Daten wie folgt verarbeitet (Art. 6 Abs. 1 lit. b und lit. f DSGVO):</p>
+      <ul>
+        <li>Ihre Nachrichten, Reaktionen und Ihr Benutzername sind nur für die Mitglieder dieses Raums sichtbar. Wer den Raum verlässt, kann den Chatverlauf nicht mehr einsehen.</li>
+        <li>Nachrichten werden vor dem Versand serverseitig durch einen automatischen Wortfilter geprüft; Nachrichten mit unangemessener Sprache werden nicht zugestellt. Textnachrichten werden nicht mit künstlicher Intelligenz analysiert. Chatinhalte werden nicht für Werbezwecke genutzt.</li>
+        <li>Wenn Sie eine Nachricht melden, wird eine Kopie der gemeldeten Nachricht zusammen mit der Meldung gespeichert und von den <strong>Administratoren von Pomi</strong> geprüft. Für eine faire Entscheidung kann der Administrator auch den Chatverlauf vor und nach der Nachricht einsehen. Die Identität der meldenden Person wird der gemeldeten Person nicht mitgeteilt. Raumbetreiber sehen keine Meldungen.</li>
+        <li>Wir speichern das Datum Ihrer Zustimmung zu den Community-Regeln, die von Ihnen blockierten Nutzer, Sperrentscheidungen gegen Ihr Konto (Dauer und Grund) sowie Entfernungen aus Räumen durch den Raumbetreiber. Der Sperrgrund wird Ihnen in der App angezeigt.</li>
+        <li>Meldungen an den Administrator (Telegram) enthalten keine Nachrichteninhalte, Benutzernamen oder Kennungen. Die Prüfung erfolgt ausschließlich in einem berechtigten, mit Zwei-Faktor-Authentifizierung geschützten Verwaltungsbereich.</li>
+        <li>Fotos werden auf Ihrem Gerät neu kodiert. GPS-Standort und andere EXIF-Daten werden entfernt, bevor die Fotos unsere Server erreichen. Vor der Veröffentlichung wird das Foto zur automatischen Prüfung auf unangemessene Inhalte an <strong>OpenAI</strong> (USA) übermittelt. Ein als unangemessen erkanntes Foto wird weder gespeichert noch zugestellt. Die Prüfung dient allein der Entscheidung über die Veröffentlichung; gegen Ihr Konto wird dadurch keine automatische Maßnahme getroffen. OpenAI verwendet API-Daten nicht zum Training eigener Modelle. Ist der Prüfdienst nicht erreichbar, kann ein Foto ohne Prüfung veröffentlicht werden; Meldungen und die Prüfung durch Administratoren bleiben in jedem Fall wirksam. Fotos werden nach <strong>7 Tagen</strong> automatisch gelöscht. Ein nach einer Meldung entferntes Foto bleibt <strong>30 Tage</strong> zur Prüfung gesperrt und wird danach gelöscht.</li>
+        <li>Sie können eine Entscheidung zur Bildprüfung oder eine Sperre überprüfen lassen. Wenn Sie widersprechen, sieht sich eine Person den Fall an.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>Speicherdauer</span></h2>
+      <p>Ihre Daten werden gespeichert, solange Ihr Konto besteht. Nach der Löschung Ihres Kontos werden Ihre personenbezogenen Daten innerhalb von <strong>30 Tagen</strong> dauerhaft gelöscht. Darüber hinaus gelten folgende Fristen:</p>
+      <ul>
+        <li>Chatnachrichten und Reaktionen: <strong>30 Tage</strong></li>
+        <li>Meldungsprotokolle: <strong>90 Tage</strong></li>
+        <li>Protokolle über Entfernungen aus Räumen: <strong>2 Tage</strong></li>
+        <li>Protokolle administrativer Maßnahmen: <strong>1 Jahr</strong></li>
+        <li>Sperrprotokoll: solange die Sperre andauert und Ihr Konto besteht</li>
+        <li>Fotos im Chat: <strong>7 Tage</strong>; nach einer Meldung entfernte Fotos: <strong>30 Tage</strong> zur Prüfung gesperrt, danach gelöscht</li>
+        <li>Ereignisdaten, die Pomi in der eigenen Datenbank speichert: <strong>90 Tage</strong></li>
+      </ul>
+      <p>Bei Löschung Ihres Kontos werden Ihre Nachrichten, Reaktionen und Community-Protokolle gelöscht. Kopien gemeldeter Nachrichten, die sich auf Sie beziehen, können ohne Verknüpfung mit Ihrem Konto bis zum Ablauf von 90 Tagen aufbewahrt werden, da dies zur Aufklärung von Missbrauch erforderlich ist (Art. 17 Abs. 3 DSGVO).</p>
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>Datensicherheit</span></h2>
+      <p>Alle Daten werden über verschlüsselte Verbindungen (HTTPS/TLS) übertragen und auf gesicherten Servern gespeichert. Passwörter werden niemals im Klartext gespeichert. Der Zugriff auf Verwaltungsbereiche ist auf berechtigte Personen beschränkt und durch Zwei-Faktor-Authentifizierung geschützt. Wir treffen technische und organisatorische Maßnahmen gemäß Art. 32 DSGVO.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>Kinder und Jugendliche (Art. 8 DSGVO)</span></h2>
+      <p>Pomi richtet sich nicht an Kinder unter 13 Jahren. Wird bekannt, dass Daten von Kindern unter 13 Jahren erhoben wurden, werden das Konto und die zugehörigen Daten unverzüglich gelöscht.</p>
+      <p>Für Personen unter 16 Jahren gilt: Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, ist die Einwilligung der Eltern oder Sorgeberechtigten erforderlich (Art. 8 DSGVO). Eltern und Sorgeberechtigte können sich an die Adresse in Abschnitt 1 wenden, um die Rechte ihres Kindes auszuüben oder dessen Konto löschen zu lassen.</p>
+      <p>Das Gartenprofil in der deutschen Liga ist <strong>standardmäßig privat</strong>. Sie entscheiden selbst, ob Ihr Garten für andere sichtbar wird.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">13</span><span>Ihre Rechte</span></h2>
+      <p>Ihnen stehen gegenüber uns folgende Rechte zu:</p>
+      <ul>
+        <li><strong>Auskunft</strong> über die verarbeiteten Daten (Art. 15 DSGVO)</li>
+        <li><strong>Berichtigung</strong> unrichtiger Daten (Art. 16 DSGVO)</li>
+        <li><strong>Löschung</strong> (Art. 17 DSGVO)</li>
+        <li><strong>Einschränkung</strong> der Verarbeitung (Art. 18 DSGVO)</li>
+        <li><strong>Datenübertragbarkeit</strong> in einem strukturierten, gängigen und maschinenlesbaren Format (Art. 20 DSGVO)</li>
+        <li><strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
+        <li><strong>Widerruf einer Einwilligung</strong> mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO), insbesondere für Analyse und Absturzberichte in den Datenschutz-Einstellungen</li>
+        <li><strong>Beschwerde</strong> bei einer Aufsichtsbehörde (Art. 77 DSGVO). Zuständig ist die Datenschutzaufsichtsbehörde des Bundeslandes, in dem Sie wohnen</li>
+      </ul>
+      <p><strong>Kontolöschung:</strong> Sie können Ihr Konto und Ihre Daten jederzeit in den Einstellungen der App löschen. Die Löschung wird innerhalb von 30 Tagen abgeschlossen, vorbehaltlich der Fristen in Abschnitt 10.</p>
+      <p><strong>Ausübung Ihrer Rechte:</strong> Schreiben Sie an <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>. Die Ausübung Ihrer Rechte ist kostenlos. Wir antworten innerhalb eines Monats (Art. 12 Abs. 3 DSGVO); bei komplexen Anfragen kann diese Frist verlängert werden. Zur Sicherheit können wir Informationen anfordern, mit denen wir prüfen, dass das Konto Ihnen gehört.</p>
+      <p><strong>Automatisierte Entscheidungen (Art. 22 DSGVO):</strong> Die automatische Bildprüfung kann die Veröffentlichung eines Fotos verhindern. Wenn Sie damit nicht einverstanden sind, überprüft eine Person Ihren Fall. Dasselbe gilt für eine Sperrentscheidung.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">14</span><span>Änderungen dieser Datenschutzerklärung</span></h2>
+      <p>Wir passen diese Erklärung an, wenn sich Funktionen oder rechtliche Anforderungen ändern. Die aktuelle Fassung finden Sie stets auf dieser Seite. Bei wesentlichen Änderungen der Verarbeitung informieren wir Sie in geeigneter Weise, gegebenenfalls in der App. Erforderliche Einwilligungen holen wir erneut ein.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — entwickelt von Yakup Selim Uçar · Konya, Türkei</p>
+      <p>
+        <a href="mailto:support@pomifocus.com">support@pomifocus.com</a> ·
+        <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a> ·
+        <a href="https://apps.apple.com/de/app/id6784132034?l=de" rel="noopener">App Store</a>
+      </p>
+      <div class="links"><a href="terms.html">Nutzungsbedingungen →</a></div>
+    </footer>
+  </div>
+</body>
+</html>

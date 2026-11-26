@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Pomi</title>
+  <meta name="description" content="Política de privacidad de Pomi, la app de Pomodoro con jardín de pixel art: qué datos recopilamos, para qué, con quién los compartimos y cómo ejercer los derechos en Ecuador y Guatemala." />
+  <link rel="canonical" href="https://pomifocus.com/es/privacy.html" />
+  <link rel="alternate" hreflang="es" href="https://pomifocus.com/es/privacy.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-right: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-left: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+      .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="../#how">Cómo funciona</a>
+        <a href="../#features">Funciones</a>
+        <a href="../#conquest">Conquista</a>
+        <a href="../#collection">Colección</a>
+        <a href="../blog/en.html">Blog</a>
+        <a href="../about.html?lang=es">Creador</a>
+        <a href="../support.html?lang=es">Soporte</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){};location.href='../privacy.html?lang=tr'">TR</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){};location.href='../privacy.html?lang=en'">EN</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){};location.href='../privacy.html?lang=pt'">PT</button>
+        <button class="lang-btn active" type="button" aria-current="true">ES</button>
+      </div>
+      <a class="btn-get" href="../#get">Descargar la app</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>Política de Privacidad</h1>
+      <div class="updated">Última actualización · 26 de noviembre de 2026</div>
+    </header>
+
+    <p class="lead">Esta política explica, en lenguaje sencillo, qué datos recopila la app <strong>Pomi</strong> (Pomodoro con jardín de pixel art, salas de estudio en vivo y ranking entre regiones), para qué se usan, con quién se comparten y cómo se pueden ejercer los derechos reconocidos en <strong>Ecuador</strong> y en <strong>Guatemala</strong>.</p>
+
+    <section>
+      <h2><span class="num">1</span><span>Información que recopilamos</span></h2>
+      <p>Pomi puede recopilar la siguiente información:</p>
+      <ul>
+        <li>Dirección de correo electrónico para crear la cuenta e iniciar sesión</li>
+        <li>Datos de inicio de sesión con Apple o Google (OAuth): al iniciar sesión con Google solo se solicitan <strong>nombre, correo electrónico y foto de perfil</strong>; no se accede a ningún otro dato de Google</li>
+        <li>Datos de progreso dentro de la app (sesiones de concentración y su duración, estado del jardín, monedas de la app)</li>
+        <li>Nombre de usuario y la provincia o región seleccionada, visibles para otras personas usuarias en los rankings, las salas y las Batallas de Regiones</li>
+        <li>Contenido del chat de las salas: mensajes, fotos, respuestas y reacciones enviados; denuncias presentadas y personas usuarias bloqueadas</li>
+        <li>Registros de seguridad de la comunidad: fecha de aceptación de las normas de la comunidad, denuncias sobre la cuenta, duración y motivo de una eventual prohibición, y registros de expulsión de salas (detalles en la sección 6)</li>
+        <li>Datos de verificación de compra (a través de App Store o Google Play)</li>
+        <li>Datos de uso y técnicos: eventos dentro de la app (por ejemplo, apertura de pantallas o finalización de sesiones), modelo del dispositivo, sistema operativo y versión de la app, reportes de fallos, token de notificaciones y, en Android, el identificador publicitario (<strong>solo para análisis</strong>; la app no muestra anuncios)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>Uso de la información</span></h2>
+      <p>La información recopilada se usa únicamente para los siguientes fines:</p>
+      <ul>
+        <li>Crear y administrar la cuenta</li>
+        <li>Sincronizar el progreso entre dispositivos</li>
+        <li>Operar las salas grupales, los rankings, el chat de las salas y las notificaciones</li>
+        <li>Proteger la comunidad: filtrar contenido inapropiado, revisar denuncias y restringir cuentas que incumplan las normas</li>
+        <li>Verificar la suscripción Pro</li>
+        <li>Mejorar el rendimiento de la app y corregir errores</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>Compartición de datos</span></h2>
+      <p>Los datos personales <strong>nunca se venden ni se alquilan</strong> a terceros. Solo se comparten con los siguientes prestadores de servicios, en la medida necesaria para prestar el servicio:</p>
+      <ul>
+        <li><strong>Supabase</strong>: almacenamiento seguro de datos, autenticación y chat de las salas</li>
+        <li><strong>Google Firebase</strong>: estadísticas de uso (Analytics), reportes de fallos (Crashlytics) y envío de notificaciones (Cloud Messaging)</li>
+        <li><strong>Adapty</strong>: verificación del estado de la suscripción</li>
+        <li><strong>Apple App Store y Google Play</strong>: transacciones de compra</li>
+        <li><strong>Telegram</strong>: únicamente una alerta de "nueva denuncia" a la persona administradora de Pomi; la alerta <strong>no contiene</strong> el contenido del mensaje, nombres de usuario ni ningún identificador</li>
+        <li><strong>Cloudflare</strong>: almacenamiento de las fotos enviadas al chat de las salas (R2)</li>
+        <li><strong>OpenAI</strong>: revisión automática de contenido inapropiado en las fotos enviadas al chat de las salas (solo la foto; no se envía ningún nombre de usuario, cuenta ni información de la sala)</li>
+      </ul>
+      <p>Por la naturaleza de estas funciones, el nombre de usuario, las estadísticas de concentración y los mensajes del chat de las salas son visibles para las demás personas usuarias involucradas. Los servidores de los prestadores pueden estar ubicados fuera del país de residencia; las transferencias se realizan mediante conexiones cifradas. Los datos pueden entregarse a las autoridades competentes cuando una ley lo exija.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>Seguridad de los datos</span></h2>
+      <p>Todos los datos se transmiten mediante conexiones cifradas (HTTPS/TLS) y se almacenan en servidores seguros. Las contraseñas nunca se guardan en texto sin cifrar.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>Compartir en redes sociales</span></h2>
+      <p>Cuando se utiliza la función de compartir de la app:</p>
+      <ul>
+        <li>El contenido generado (imagen o texto) se pasa directamente, mediante el menú de compartir del dispositivo, a la red social elegida (Threads, Instagram, X, TikTok, etc.); Pomi no recopila ni almacena datos en sus propios servidores durante esa acción.</li>
+        <li>La información que pueda aparecer en las capturas compartidas (nombre de usuario, estadísticas, códigos de invitación o de sala, etc.) está bajo el control de la persona usuaria; se recomienda revisar el contenido antes de compartirlo.</li>
+        <li>Pomi puede usar, con fines de difusión, el contenido que se comparte públicamente sobre Pomi en redes sociales; las reglas y la licencia correspondientes se describen en la sección "Contenido del usuario y publicaciones en redes sociales" de los Términos de Uso.</li>
+        <li>Las plataformas de redes sociales de terceros se rigen por sus propias políticas de privacidad. Pomi no se hace responsable de las prácticas de tratamiento de datos de esas plataformas.</li>
+        <li>En las imágenes de la app utilizadas en material promocional, la información que pueda identificar a una persona (nombre de usuario, correo electrónico, código de sala o de invitación, etc.) se <strong>difumina, recorta o reemplaza por datos de ejemplo (demo)</strong>. Por ello, ese uso no constituye tratamiento de datos personales y no requiere un consentimiento separado.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>Chat de las salas y seguridad de la comunidad</span></h2>
+      <p>El chat de las salas solo está abierto a las personas miembros de la sala a la que se ha unido. Para proteger la comunidad, los datos se tratan de la siguiente manera:</p>
+      <ul>
+        <li>Los mensajes, las reacciones y el nombre de usuario solo son visibles para los miembros de esa sala; quien abandona una sala deja de ver el historial del chat.</li>
+        <li>Los mensajes pasan por un filtro automático de palabras en nuestros servidores antes de enviarse; los mensajes con lenguaje inapropiado no se entregan. El contenido de los mensajes de texto no se analiza con inteligencia artificial. Las fotos, en cambio, pasan por una revisión automática de imagen antes de publicarse (véase el punto 8). El contenido del chat no se utiliza con fines publicitarios.</li>
+        <li>Cuando se denuncia un mensaje, se guarda una copia del mensaje denunciado junto con la denuncia y la revisan los <strong>administradores de Pomi</strong>. Para decidir de forma justa, el administrador también puede ver la conversación anterior y posterior al mensaje. La identidad de quien denuncia no se comparte con la persona denunciada; las personas fundadoras de las salas no ven las denuncias.</li>
+        <li>Se registran la fecha en que se aceptaron las normas de la comunidad, las personas usuarias bloqueadas, las decisiones de prohibición tomadas sobre la cuenta (duración y motivo) y las expulsiones de una sala realizadas por su fundador. El motivo de la prohibición se muestra en la app.</li>
+        <li>Plazos de conservación: mensajes y reacciones del chat, <strong>30 días</strong>; registros de denuncias, <strong>90 días</strong>; registros de expulsión de salas, <strong>2 días</strong>; registros de acciones de los administradores, <strong>1 año</strong>. El registro de una prohibición se conserva mientras la prohibición esté vigente y la cuenta exista.</li>
+        <li>Al eliminar la cuenta, se borran los mensajes, las reacciones y los registros de la comunidad asociados. Las copias de mensajes incluidas en denuncias sobre la persona pueden conservarse, sin vínculo con la cuenta, hasta que venza el plazo de 90 días; esto es necesario para investigar abusos.</li>
+        <li>Las alertas de denuncia enviadas a la persona administradora (Telegram) no contienen el contenido del mensaje, nombres de usuario ni identificadores; la revisión se realiza solo en un panel administrativo autorizado y protegido con autenticación de dos factores.</li>
+        <li>Las fotos enviadas al chat se recodifican en el dispositivo; la ubicación (GPS) y otros datos EXIF se eliminan antes de llegar a nuestros servidores. Antes de publicarse, la foto se envía a <strong>OpenAI</strong> (Estados Unidos) para una revisión automática de contenido inapropiado. Una foto considerada inapropiada no se guarda ni se entrega. Esta revisión sirve solo para decidir si la foto se publica; no se aplica ninguna sanción automática a la cuenta, y OpenAI no utiliza los datos de la API para entrenar sus modelos. Si el servicio de revisión no está disponible, la foto puede publicarse sin revisión; las denuncias y la revisión por administradores siguen aplicando en todo caso. Las fotos se eliminan automáticamente a los <strong>7 días</strong>; una foto retirada tras denuncias permanece inaccesible durante <strong>30 días</strong> para su análisis y después se elimina.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>Plazo de conservación de los datos</span></h2>
+      <p>Los datos se conservan mientras la cuenta esté activa. Al eliminar la cuenta, los datos personales se borran de forma permanente en un plazo de hasta <strong>30 días</strong>; los plazos del chat de las salas y de los registros de seguridad de la comunidad se describen en la sección 6. Las solicitudes de eliminación se tramitan en el mismo plazo.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>Bases legales del tratamiento</span></h2>
+      <p>La Ley Orgánica de Protección de Datos Personales de Ecuador exige una base de legitimación para cada tratamiento. Pomi se apoya en las siguientes:</p>
+      <ul>
+        <li><strong>Consentimiento</strong>: cuando se solicita de forma expresa, como el envío de fotos al chat de las salas (que pasan por una revisión automática de imagen) y los permisos del sistema, como notificaciones, galería o cámara. El consentimiento puede revocarse en cualquier momento. Si no se otorga, la función correspondiente no está disponible, pero el resto de la app sigue funcionando.</li>
+        <li><strong>Ejecución de un contrato o de la relación con la persona usuaria</strong>: crear y mantener la cuenta, sincronizar el progreso, operar las salas, los rankings y el chat, y verificar compras y la suscripción Pro.</li>
+        <li><strong>Interés legítimo</strong>: seguridad y moderación de la comunidad, prevención del fraude y de la manipulación de rankings, estadísticas de uso y reportes de fallos para mejorar la app. Esta base puede objetarse en cualquier momento (véase la sección 11).</li>
+        <li><strong>Obligación legal</strong>: cuando una ley o una autoridad competente lo exija.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>Transferencia internacional de datos</span></h2>
+      <p>Los datos pueden tratarse en Turquía, país donde se encuentra el responsable, y en Estados Unidos, así como en los países donde operan los prestadores de servicios de la sección 3, entre ellos Google (Firebase), Adapty, Cloudflare, OpenAI y Telegram.</p>
+      <p>Estas transferencias se realizan con garantías adecuadas conforme a la Ley Orgánica de Protección de Datos Personales de Ecuador y su Reglamento: compromisos contractuales de confidencialidad y seguridad con cada prestador, conexiones cifradas y un alcance limitado al mínimo necesario para cada finalidad.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>Privacidad de niñas, niños y adolescentes</span></h2>
+      <ul>
+        <li>Pomi no está dirigido a personas menores de 13 años y no recopila de forma consciente datos personales de niñas ni niños. Si se tiene conocimiento de un caso, la cuenta y los datos relacionados se eliminan de inmediato.</li>
+        <li><strong>Ecuador:</strong> para personas menores de 15 años, el tratamiento de sus datos requiere el consentimiento de su representante legal. Las personas de 15 a 17 años pueden otorgar su propio consentimiento, siempre que reciban información clara y comprensible sobre el tratamiento de sus datos.</li>
+        <li><strong>Ecuador:</strong> el perfil del jardín de las personas usuarias de la liga de Ecuador está <strong>oculto por defecto</strong>; la persona usuaria decide si lo hace visible.</li>
+        <li><strong>Guatemala:</strong> se aplican las garantías de protección de la niñez y la adolescencia previstas en la Ley de Protección Integral de la Niñez y la Adolescencia (Decreto 27-2003, Ley PINA).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>Derechos de las personas residentes en Ecuador</span></h2>
+      <p>Conforme a la <strong>Ley Orgánica de Protección de Datos Personales (LOPDP, 2021)</strong> y a su <strong>Reglamento (Decreto Ejecutivo 904, noviembre de 2023)</strong>, las personas titulares de datos residentes en Ecuador tienen los siguientes derechos:</p>
+      <ul>
+        <li><strong>Acceso</strong> a los datos personales que Pomi trata sobre la persona</li>
+        <li><strong>Rectificación y actualización</strong> de datos inexactos, incompletos o desactualizados</li>
+        <li><strong>Eliminación</strong> de los datos cuando ya no sean necesarios o su tratamiento no sea lícito</li>
+        <li><strong>Oposición</strong> al tratamiento, en particular al basado en interés legítimo</li>
+        <li><strong>Portabilidad</strong> de los datos</li>
+        <li><strong>Suspensión</strong> del tratamiento</li>
+        <li><strong>No ser objeto de decisiones basadas únicamente en valoraciones automatizadas</strong>; la revisión automática de fotos del chat no aplica sanciones automáticas a la cuenta, y la persona puede pedir la revisión de cualquier decisión por una persona del equipo</li>
+        <li><strong>Revocación del consentimiento</strong> en cualquier momento, sin efectos retroactivos sobre el tratamiento ya realizado</li>
+      </ul>
+      <p>Las personas usuarias pueden eliminar su cuenta y sus datos en cualquier momento desde los ajustes de la app; la eliminación se completa en un plazo de hasta <strong>30 días</strong>, respetando los plazos de la sección 6. Para ejercer los demás derechos, la solicitud puede enviarse a <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>, indicando el derecho que se quiere ejercer y el nombre de usuario de la cuenta.</p>
+      <p>Si la respuesta no es satisfactoria, puede presentarse un reclamo ante la <strong>Superintendencia de Protección de Datos Personales</strong>, autoridad de control en Ecuador.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>Derechos de las personas residentes en Guatemala</span></h2>
+      <p>Guatemala aún no cuenta con una ley general de protección de datos personales. Los derechos de las personas residentes en el país se fundamentan en el <strong>artículo 31 de la Constitución Política de la República</strong>, que reconoce el derecho de toda persona a conocer la información que conste sobre ella en registros y archivos, y en el desarrollo de la acción de habeas data por la jurisprudencia de la Corte de Constitucionalidad. También se aplican la <strong>Ley de Protección al Consumidor y Usuario (Decreto 006-2003)</strong> y, en lo que corresponda a menores, la Ley PINA (Decreto 27-2003).</p>
+      <p>Como buena práctica, Pomi reconoce también a las personas usuarias en Guatemala derechos equivalentes a los del RGPD:</p>
+      <ul>
+        <li><strong>Acceso</strong> a sus datos personales</li>
+        <li><strong>Rectificación</strong> de datos inexactos o desactualizados</li>
+        <li><strong>Supresión</strong> de sus datos, sujeta a los plazos de la sección 6 y a las obligaciones legales aplicables</li>
+        <li><strong>Oposición</strong> al tratamiento basado en interés legítimo</li>
+        <li><strong>Revocación del consentimiento</strong> en cualquier momento</li>
+      </ul>
+      <p>Las solicitudes pueden enviarse a <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>. Las personas usuarias también pueden eliminar su cuenta y sus datos desde los ajustes de la app.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">13</span><span>Responsable y contacto</span></h2>
+      <p><strong>Responsable del tratamiento:</strong> Yakup Selim Uçar, Konya, Turquía (desarrollador de Pomi).</p>
+      <p><strong>Contacto para el ejercicio de derechos y consultas sobre datos personales:</strong> <a href="mailto:support@pomifocus.com">support@pomifocus.com</a></p>
+      <p>Si esta política cambia de forma relevante, se actualizará la fecha que aparece en la parte superior de la página.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — desarrollado por Yakup Selim Uçar · Konya, Turquía</p>
+      <p>
+        <a href="mailto:support@pomifocus.com">support@pomifocus.com</a> ·
+        <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a> ·
+        <a href="https://apps.apple.com/app/id6784132034" rel="noopener">App Store</a>
+      </p>
+      <div class="links"><a href="terms.html">Términos de Uso →</a></div>
+    </footer>
+  </div>
+</body>
+</html>
