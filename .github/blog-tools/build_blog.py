@@ -31,10 +31,10 @@ import json, html, os, re, sys, unicodedata
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(__file__))
 from brand_mark import BRAND_SVG
-import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, landing_content, seo_meta
+import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, posts_changelog, landing_content, seo_meta
 
 POSTS = (posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS
-         + posts_en.POSTS + posts_pt.POSTS)
+         + posts_en.POSTS + posts_pt.POSTS + posts_changelog.POSTS)
 
 # Arama sonucu başlık/açıklama uzunlukları seo_meta.py'den (hedef: title<=60, desc<=160).
 SEO_WARNINGS = seo_meta.apply(POSTS + landing_content.PAGES)
@@ -73,22 +73,26 @@ SCREEN_ALT = {
 
 
 def with_screens(p):
-    """Yazı gövdesine POST_SCREENS'teki ekran görüntülerini yerleştirir."""
+    """Yazı gövdesine ekran görüntülerini yerleştirir.
+
+    İki kaynak: POST_SCREENS (sabit rehber ekranları) ve yazının kendi `screens` alanı
+    (sürüm notları): [dict(h2=<kaçıncı <h2>>, file="<assets/screens/ altındaki ad>", alt="...", w=390, h=844)].
+    """
     body = p["body"]
-    plan = POST_SCREENS.get(p["slug"])
+    plan = [(i, f"{scr}-{p['lang']}", SCREEN_ALT[p["lang"]][scr], 390, 844) for i, scr in POST_SCREENS.get(p["slug"], [])]
+    plan += [(x["h2"], x["file"], x["alt"], x.get("w", 390), x.get("h", 844)) for x in p.get("screens", [])]
     if not plan:
         return body
     h2s = [m.start() for m in re.finditer(r"<h2[ >]", body)]
     inserts = []
-    for idx, screen in plan:
+    for idx, file, alt, w, h in plan:
         if idx >= len(h2s):
             continue
         end = body.find("</p>", h2s[idx])
         if end == -1:
             continue
-        w, h = (390, 844)
-        fig = (f'\n<figure class="post-screen"><img src="/assets/screens/{screen}-{p["lang"]}.webp" width="{w}" height="{h}" '
-               f'alt="{html.escape(SCREEN_ALT[p["lang"]][screen])}" loading="lazy" decoding="async" /></figure>')
+        fig = (f'\n<figure class="post-screen"><img src="/assets/screens/{file}.webp" width="{w}" height="{h}" '
+               f'alt="{html.escape(alt)}" loading="lazy" decoding="async" /></figure>')
         inserts.append((end + 4, fig))
     for pos, fig in sorted(inserts, reverse=True):
         body = body[:pos] + fig + body[pos:]
@@ -174,9 +178,9 @@ T = {
 
 # Dizin sayfasında kategori sırası (burada olmayanlar sona eklenir).
 SECTION_ORDER = {
-  "tr": ["Temel bilgi", "Rehber", "Karşılaştırma", "Öğrenciler", "Pomi"],
-  "en": ["Basics", "Guide", "Comparison", "Students", "Pomi"],
-  "pt": ["Básico", "Guia", "Comparação", "Estudantes", "Pomi"],
+  "tr": ["Temel bilgi", "Rehber", "Karşılaştırma", "Öğrenciler", "Pomi", "Sürüm notları"],
+  "en": ["Basics", "Guide", "Comparison", "Students", "Pomi", "Release notes"],
+  "pt": ["Básico", "Guia", "Comparação", "Estudantes", "Pomi", "Notas de versão"],
 }
 
 def group_key(p):
@@ -830,6 +834,12 @@ def validate(all_posts):
             assert m in slugs, f"{q['slug']} içinde kırık iç bağlantı: {m}.html"
         for s in q.get("related", []): assert s in slugs, f"{q['slug']} related kırık: {s}"
         assert 'tldr' in q and q['tldr'].strip() and q['faq'], f"{q['slug']} tldr/faq eksik"
+        for x in q.get("screens", []):
+            assert os.path.exists(os.path.join(ROOT, "assets", "screens", x["file"] + ".webp")), f"{q['slug']} ekran dosyası yok: {x['file']}"
+            assert x["alt"].strip(), f"{q['slug']} ekran alt metni boş: {x['file']}"
+        if q.get("release"):
+            assert re.fullmatch(r"v\d+\.\d+\.\d+", q["release"]), f"{q['slug']} release biçimi 'v1.2.3' olmalı"
+            assert q["section"] in ("Sürüm notları", "Release notes", "Notas de versão"), f"{q['slug']} bölümü sürüm notu olmalı"
 
 if __name__ == "__main__":
     for w in SEO_WARNINGS:

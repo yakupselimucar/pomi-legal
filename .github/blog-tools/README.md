@@ -26,6 +26,10 @@ python3 .github/blog-tools/build_blog.py
 
 Elle düzenlenmiş HTML'ler betik çalışınca ezilir; içerik değişikliği her zaman `posts_*.py` üzerinden yapılmalı.
 
+## Sürüm notları (`posts_changelog.py`)
+
+Uygulama deposunda `git seo` ile üretilir (`scripts/seo.sh`); elle yazmak gerekmez. Her sürüm için tr/en/pt üç yazı, hepsi `release="vX.Y.Z"` taşır; `git seo` bu alandaki en büyük sürümü "son yazılan" sayar, bu yüzden alanı silme. Bölüm adları: "Sürüm notları" / "Release notes" / "Notas de versão". Yazıya özgü ekranlar `screens=[dict(h2, file, alt)]` alanıyla gelir; dosya `assets/screens/<file>.webp` (390x844) olmalıdır, yoksa `build_blog.py` hata verir. `git seo` yalnızca `blog/`, `assets/screens/`, `assets/og/`, `sitemap.xml`, `llms*.txt` ve `posts_changelog.py` değişirse push eder; başka dosya değişirse durur. Kullanıcıya görünen yenilik yoksa yazı üretmez.
+
 ## Portekizce (pt-BR) yazılar
 
 `pt` yazıların `pair` alanı **Türkçe** yazının slug'ıdır (hreflang grubu buradan kurulur); `lang="pt"`, `section` Portekizce ("Básico", "Guia", "Comparação", "Estudantes", "Pomi"). Betik `blog/pt.html` dizinini, hreflang üçlüsünü (tr/en/pt-BR, x-default = EN) ve `llms`/sitemap girdilerini üretir.

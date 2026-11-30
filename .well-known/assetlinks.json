@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yakupselimucar.pomi",
+      "sha256_cert_fingerprints": [
+        "57:45:03:75:37:26:76:94:0A:B3:2B:F1:1E:08:13:AA:A3:A1:6B:A7:B8:A4:EB:B5:F0:A5:67:5A:B2:F0:81:2B",
+        "32:23:D2:41:EE:BA:5F:B6:84:03:CC:C4:82:3E:67:31:D9:FE:6D:90:2D:1A:5B:90:17:D4:E1:17:A2:3D:4A:1B",
+        "6F:B7:1B:1A:B0:7C:51:74:DE:BA:D3:B8:92:74:AE:D5:17:8F:ED:14:16:D3:CC:28:58:E1:3A:83:20:DE:78:45"
+      ]
+    }
+  }
+]
