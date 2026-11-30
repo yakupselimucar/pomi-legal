@@ -18,13 +18,13 @@ Alt metin ekranda GÖRÜNEN şeyi anlatır, iddia kurmaz.
 Şablon (kopyala, doldur; `body` içindeki bağlantılar yalnızca var olan slug'lara gidebilir):
 
 POSTS.append(dict(
-  slug="pomi-1-5-2-yenilikler", lang="tr", pair=None, release="v1.5.2",
+  slug="pomi-X-Y-Z-yenilikler", lang="tr", release="vX.Y.Z",
   section="Sürüm notları", date="2026-12-01", date_human="1 Aralık 2026",
   rfc822="Tue, 01 Dec 2026 10:00:00 +0300", read=3, words=500,
   related=["pomi-nasil-kullanilir"],
   title="...", short="...", h1="...", lead="...", desc="...", keywords="...",
   tldr=\"\"\"<p><strong>Kısa cevap:</strong> ...</p>\"\"\",
-  screens=[dict(h2=0, file="pomi-1-5-2-konu-tr", alt="...")],
+  screens=[dict(h2=0, file="pomi-X-Y-Z-konu-tr", alt="...")],
   body=\"\"\"<h2 id="...">...</h2><p>...</p>\"\"\",
   faq=[("Soru?", "Cevap.")],
 ))
