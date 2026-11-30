@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) varsayılan olarak nokta ile başlayan klasörleri yayına
+# almaz. Android App Links doğrulaması /.well-known/assetlinks.json ister;
+# bu satır olmadan dosya sitede 404 döner.
+include:
+  - ".well-known"
