@@ -11,7 +11,7 @@ Language: tr
 Published: 2026-09-13
 Section: Karşılaştırma
 
-2026'da iPhone ve Android için en iyi Pomodoro uygulamaları: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny ve Be Focused. Ücret, reklam, çevrimdışı ve birlikte çalışma karşılaştırması.
+2026'da iPhone ve Android için en iyi Pomodoro uygulamaları: Pomi, Forest, Focus To-Do, Flora ve diğerleri; ücret, reklam ve çevrimdışı karşılaştırması.
 
 **Kısa cevap:** Kısa cevap: Arkadaşlarınla birlikte çalışmak ve ilerlemeni görselleştirmek istiyorsan Pomi; sadece telefonu elinden bırakmak istiyorsan Forest; görev listesini sayaçla birleştirmek istiyorsan Focus To-Do; hiçbir şey yüklemek istemiyorsan Pomofocus iyi bir seçim. Hepsi ücretsiz başlangıç sunuyor.
 
@@ -178,7 +178,7 @@ Language: en
 Published: 2026-09-13
 Section: Comparison
 
-The best Pomodoro apps for iPhone and Android in 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny and Be Focused, compared on price, ads, offline use and co-working.
+The best Pomodoro apps for iPhone and Android in 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus and more, compared on price, ads and offline use.
 
 **Short answer:** Short answer: If you want to study together with friends and see your progress grow, pick Pomi. If your problem is putting the phone down, pick Forest. If you live in a task list, pick Focus To-Do. If you do not want to install anything, use Pomofocus. All of them have a free tier.
 
@@ -345,7 +345,7 @@ Language: tr
 Published: 2026-09-13
 Section: Öğrenciler
 
-2026'da öğrenciler için en iyi odaklanma araçları: Pomodoro sayacı (Pomi), site engelleyici, aralıklı tekrar (Anki), planlayıcı ve odak sesleri. Az uygulama, net kullanım.
+2026'da öğrenciler için en iyi odaklanma araçları: Pomodoro sayacı, site engelleyici, aralıklı tekrar (Anki), planlayıcı ve odak sesleri.
 
 **Kısa cevap:** Kısa cevap: Bir öğrencinin ihtiyacı dört araçtan fazlası değil: zamanı bölmek için bir Pomodoro sayacı (Pomi), dikkat dağıtıcıları kesmek için bir engelleyici, ezber için aralıklı tekrar (Anki) ve haftayı görmek için bir planlayıcı. Gerisi isteğe bağlı.
 
@@ -436,7 +436,7 @@ Language: en
 Published: 2026-09-13
 Section: Students
 
-The best focus apps for students in 2026: a Pomodoro timer (Pomi), a distraction blocker, spaced repetition (Anki), a planner and focus sounds. Few apps, clear usage.
+The best focus apps for students in 2026: a Pomodoro timer, a distraction blocker, spaced repetition (Anki), a planner and focus sounds. Few apps, clear use.
 
 **Short answer:** Short answer: A student needs no more than four tools: a Pomodoro timer to split time (Pomi), a blocker to cut distractions, spaced repetition for memorisation (Anki) and a planner to see the week. Everything else is optional.
 
@@ -611,14 +611,14 @@ Hayır, mutfak zamanlayıcısı yeter. Uygulama, seansları kaydetmek, istatisti
 
 ---
 
-# Study With Me: Arkadaşlarınla Birlikte Ders Çalışmak Neden İşe Yarar?
+# Study With Me: Birlikte Ders Çalışmak Neden İşe Yarar?
 
 URL: https://pomifocus.com/blog/study-with-me-birlikte-ders-calisma.html
 Language: tr
 Published: 2026-09-13
 Section: Rehber
 
-Study with me nedir, neden işe yarar? Sosyal kolaylaştırma ve body doubling etkisi, YouTube ve Discord ile uygulama karşılaştırması, Pomi odalarıyla arkadaşlarla uzaktan birlikte ders çalışma rehberi.
+Study with me nedir? Sosyal kolaylaştırma ve body doubling etkisi, YouTube ve Discord ile uygulama karşılaştırması, Pomi odalarıyla uzaktan birlikte çalışma.
 
 **Kısa cevap:** Kısa cevap: Başkalarının çalıştığını görmek, beynin "şu an çalışma zamanı" sinyalini güçlendirir; buna body doubling ve sosyal kolaylaştırma denir. Bunu evde kurmanın en kolay yolu, arkadaşlarınla aynı anda bir odak odasına girip herkesin kendi sayacını çalıştırmasıdır. Kamera ya da mikrofon gerekmez. Pomi ile arkadaşlarınla nasıl online kütüphane kuracağını ayrı bir sayfada adım adım anlattık.
 
@@ -685,14 +685,14 @@ Oda oluşturan kişi 6 haneli davet kodunu paylaşır. Uygulamada Odalar sekmesi
 
 ---
 
-# Pomodoro mu, 52/17 mi, Flowtime mı? Odak Tekniklerinin Dürüst Karşılaştırması
+# Pomodoro mu, 52/17 mi, Flowtime mı? Dürüst Karşılaştırma
 
 URL: https://pomifocus.com/blog/pomodoro-mu-flowtime-mi-52-17-odak-teknikleri.html
 Language: tr
 Published: 2026-09-13
 Section: Karşılaştırma
 
-Pomodoro, 52/17, Flowtime, 90 dakikalık ultradiyen blok ve zaman bloklama karşılaştırması. Her tekniğin kökeni, artıları, eksileri ve hangi iş türüne uyduğu.
+Pomodoro, 52/17, Flowtime, 90 dakikalık ultradiyen blok ve zaman bloklama: her tekniğin kökeni, artıları, eksileri ve hangi iş türüne uyduğu.
 
 **Kısa cevap:** Kısa cevap: Başlamakta zorlanıyorsan ve işin parçalara bölünebiliyorsa Pomodoro (25/5). Bilgisayar başında uzun gün geçiriyorsan 52/17. Akışa girince bölünmek istemiyorsan Flowtime. Yazılım, yazı ve araştırma gibi ısınma gerektiren işlerde 90/20. Takvimin yoğunsa hepsinin üstüne zaman bloklama. Teknikler birbirini dışlamaz; çoğu insan ikisini birlikte kullanır.
 
@@ -809,14 +809,14 @@ Evet. Pomi'de çalışma ve mola sürelerini ayarlardan değiştirebilirsin. Sea
 
 ---
 
-# Günde Kaç Pomodoro Yapmalı? Gerçekçi Hedefler ve Sık Yapılan Hata
+# Günde Kaç Pomodoro Yapmalı? Gerçekçi Hedefler
 
 URL: https://pomifocus.com/blog/gunde-kac-pomodoro-yapmali.html
 Language: tr
 Published: 2026-09-13
 Section: Rehber
 
-Günde kaç pomodoro yapılmalı? Öğrenciler, çalışanlar ve uzaktan çalışanlar için gerçekçi hedefler, 8 pomodoro kuralı, sayıyı kademeli artırma planı ve tükenmişlik işaretleri.
+Günde kaç pomodoro yapılmalı? Öğrenci, çalışan ve uzaktan çalışanlar için gerçekçi hedefler, kademeli artırma planı ve tükenmişlik işaretleri.
 
 **Kısa cevap:** Kısa cevap: Yeni başlıyorsan günde 4 pomodoro (100 dakika net odak) iyi bir hedef. Alışınca çoğu öğrenci ve çalışan için sürdürülebilir üst sınır 8 ile 12 arası; bu 3,5 ile 5 saat gerçek odak demektir ve tam gün ofis çalışmasının çoğundan fazladır. 16 ve üstü, sınav haftası gibi kısa dönemler dışında tükenmişlik tarifi olur.
 
@@ -894,14 +894,14 @@ Kâğıt çetele en basit yol. Uygulama kullanıyorsan Pomi her tamamlanan seans
 
 ---
 
-# Pomodoro Molasında Ne Yapmalı? 5 Dakikayı İyi Kullanmanın 12 Yolu
+# Pomodoro Molasında Ne Yapmalı? 12 Mola Önerisi
 
 URL: https://pomifocus.com/blog/pomodoro-molasinda-ne-yapmali.html
 Language: tr
 Published: 2026-09-13
 Section: Rehber
 
-Pomodoro molasında ne yapılır? 5 dakikalık kısa mola ve 15-30 dakikalık uzun mola için 12 öneri, molada yapılmaması gerekenler ve telefonun neden en kötü mola olduğu.
+Pomodoro molasında ne yapılır? Kısa ve uzun mola için 12 öneri, molada yapılmaması gerekenler ve telefonun neden kötü bir mola olduğu.
 
 **Kısa cevap:** Kısa cevap: Molada yapılacak en iyi şey, seansta yapmadığın şeydir: ayağa kalk, ekrandan uzaklaş, gözünü uzağa çevir, su iç. En kötü mola, sosyal medyaya bakmaktır; 5 dakika 20 olur ve dikkat sıfırlanır. Uzun molada dışarı çık, bir şey ye ya da kısa bir şekerleme yap.
 
@@ -987,14 +987,14 @@ Bir kez atlamak sorun değil ama alışkanlık hâline gelirse birkaç tur sonra
 
 ---
 
-# Erteleme Alışkanlığını Yenmek: Neden Erteliyoruz ve Bugün Ne Yapabiliriz?
+# Erteleme Alışkanlığını Yenmek: 7 Yöntem
 
 URL: https://pomifocus.com/blog/erteleme-aliskanligini-yenmek.html
 Language: tr
 Published: 2026-09-13
 Section: Temel bilgi
 
-Erteleme neden olur, nasıl yenilir? Araştırmalara göre ertelemenin duygusal kökeni, 2 dakika kuralı, uygulama niyetleri, Pomodoro ve birlikte çalışma ile bugün uygulanabilecek 7 yöntem.
+Erteleme neden olur, nasıl yenilir? Ertelemenin duygusal kökeni, 2 dakika kuralı, uygulama niyetleri, Pomodoro ve birlikte çalışma ile 7 yöntem.
 
 **Kısa cevap:** Kısa cevap: Ertelemek tembellik değil, hoş olmayan bir duygudan (sıkıntı, kaygı, yetersizlik hissi) kısa vadede kaçmaktır. Bu yüzden çözüm, duyguyu küçültmekten geçer: görevi 2 dakikada başlanacak kadar küçült, ne zaman nerede yapacağını önceden yaz, 25 dakikalık bir sayaç kur ve mümkünse başkalarının yanında çalış. İlk 5 dakika geçince duygunun yarısı gider.
 
@@ -1076,14 +1076,14 @@ Tek başına değil; öğrencilerin büyük çoğunluğu düzenli erteler. Ancak
 
 ---
 
-# Odaklanmak İçin En İyi Sesler: Yağmur, Kafe, Beyaz Gürültü ve Müzik Karşılaştırması
+# Odaklanmak İçin En İyi Sesler: Karşılaştırma
 
 URL: https://pomifocus.com/blog/odaklanmak-icin-en-iyi-sesler.html
 Language: tr
 Published: 2026-09-13
 Section: Rehber
 
-Ders çalışırken ve çalışırken odaklanmak için en iyi sesler: yağmur, kafe ambiyansı, beyaz/pembe/kahverengi gürültü, sözsüz müzik ve lo-fi karşılaştırması. Araştırmalara göre hangi ses hangi iş için uygun.
+Odaklanmak için en iyi sesler: yağmur, kafe ambiyansı, beyaz/pembe/kahverengi gürültü, sözsüz müzik ve lo-fi. Hangi ses hangi işe uygun?
 
 **Kısa cevap:** Kısa cevap: Okuma ve yazma gibi dil işlerinde sözlü müzik zarar verir; sözsüz ve tekdüze sesler (yağmur, kahverengi gürültü, düşük sesli kafe uğultusu) nötr ya da faydalı. Tekrar ve soru çözme gibi mekanik işlerde sevdiğin müzik motivasyonu artırabilir. Genel kural: ses değişmiyorsa arka planda kalır, değişiyorsa dikkati çeker.
 
@@ -1166,18 +1166,18 @@ Genellikle evet: sözsüz, tekrarlı ve dinamik değişimi az olduğu için arka
 - Perham, N. & Currie, H. (2014). Does listening to preferred music improve reading comprehension performance? Applied Cognitive Psychology, 28(2).
 - Mehta, R., Zhu, R. & Cheema, A. (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. Journal of Consumer Research, 39(4).
 - Söderlund, G., Sikström, S. & Smart, A. (2007). Listen to the noise: Noise is beneficial for cognitive performance in ADHD. Journal of Child Psychology and Psychiatry, 48(8).
-- Haapakangas, A., Hongisto, V. et al. (2014). Effects of five speech masking sounds on performance and acoustic satisfaction. Acta Acustica united with Acustica, 100(2).
+- Haapakangas, A., Kankkunen, E., Hongisto, V. et al. (2011). Effects of five speech masking sounds on performance and acoustic satisfaction. Implications for open-plan offices. Acta Acustica united with Acustica, 97(4).
 
 ---
 
-# Evden Çalışırken Odaklanmak: Uzaktan Çalışanlar İçin Pomodoro Düzeni
+# Evden Çalışırken Odaklanmak: Pomodoro Düzeni
 
 URL: https://pomifocus.com/blog/evden-calisirken-odaklanma.html
 Language: tr
 Published: 2026-09-13
 Section: Rehber
 
-Evden çalışırken nasıl odaklanılır? Uzaktan çalışanlar için Pomodoro tabanlı gün planı, kesinti yönetimi, bildirim ayarları, iş-ev sınırı ve yalnızlıkla başa çıkma önerileri.
+Evden çalışırken nasıl odaklanılır? Pomodoro tabanlı gün planı, kesinti yönetimi, bildirim ayarları, iş-ev sınırı ve yalnızlıkla başa çıkma.
 
 **Kısa cevap:** Kısa cevap: Evde odaklanmanın üç ayağı var: zaman sınırı (Pomodoro ya da 52/17 ile bloklar), mekân sınırı (yalnızca iş için kullanılan bir köşe) ve kesinti sınırı (bildirimler kapalı, ev halkıyla anlaşılmış saatler). Güne sabit bir başlangıç ritüeli ve sabit bir bitiş saatiyle çerçeve çiz; çerçeve olmayınca iş güne yayılır ve hiçbir saat tam iş olmaz.
 
@@ -1271,14 +1271,14 @@ Haftada bir-iki gün kütüphane ya da ortak çalışma alanı, kalan günlerde 
 
 ---
 
-# Sınava Hazırlanırken Pomodoro: YKS, LGS, KPSS ve Finaller İçin Çalışma Planı
+# Sınava Hazırlanırken Pomodoro: YKS, LGS, KPSS Planı
 
 URL: https://pomifocus.com/blog/sinava-hazirlanirken-pomodoro.html
 Language: tr
 Published: 2026-09-13
 Section: Öğrenciler
 
-YKS, LGS, KPSS, ALES ve üniversite finalleri için Pomodoro tabanlı çalışma planı. Konu, soru, tekrar ve deneme için farklı döngüler, haftalık örnek program, son hafta stratejisi ve sık hatalar.
+YKS, LGS, KPSS, ALES ve finaller için Pomodoro tabanlı çalışma planı: konu, soru, tekrar ve deneme döngüleri, haftalık program, son hafta stratejisi.
 
 **Kısa cevap:** Kısa cevap: Pomodoro'yu konu çalışma ve tekrarda 25/5, soru çözmede 40/8 gibi biraz uzun bloklarla kullan; deneme sınavında kullanma, gerçek süreyle çöz. Günde 8-12 pomodoroyu üç bloğa dağıt, her bloğun sonuna 10 dakikalık tekrar koy ve haftada bir günü tamamen boş bırak. Sınav yaklaştıkça yeni konu azalır, tekrar ve soru artar.
 
@@ -1392,14 +1392,14 @@ Yeni konu öğrenme, tekrar ve özet kartlarına odaklan. Seans sayısını 6-7'
 
 ---
 
-# Ders Çalışırken Telefonu Bırakmanın 9 Yolu (Uygulama Silmeden)
+# Ders Çalışırken Telefonu Bırakmanın 9 Yolu
 
 URL: https://pomifocus.com/blog/ders-calisirken-telefonu-birakmak.html
 Language: tr
 Published: 2026-09-13
 Section: Öğrenciler
 
-Ders çalışırken telefona bakmayı nasıl bırakırım? Telefonun mevcudiyet etkisi araştırması, başka odaya koyma, gri ton, odak modu, bildirim ayarları, mola kuralı ve Pomodoro ile 9 pratik yöntem.
+Ders çalışırken telefona bakmayı nasıl bırakırım? Telefonu başka odaya koyma, gri ton, odak modu, bildirim ayarları, mola kuralı ve Pomodoro ile 9 yöntem.
 
 **Kısa cevap:** Kısa cevap: İradeye güvenme, mesafeye güven. Telefonu başka odaya koy; olmuyorsa çantaya, ters çevirip. Bildirimleri seans boyunca kapat, ekranı gri tona al, sosyal medyayı ana ekrandan kaldır. Telefona bakmayı yasaklamak yerine molaya taşı ve süresini sayaçla sınırla. Bunları bir kez ayarlarsan her gün karar vermek zorunda kalmazsın.
 
@@ -1493,14 +1493,14 @@ Evet, ama sayaçla. 5 dakikalık molanın en fazla 3 dakikası telefona gidebili
 
 ---
 
-# Verimli Ders Çalışma Teknikleri: Araştırmaların İşe Yaradığını Gösterdiği 7 Yöntem
+# Verimli Ders Çalışma Teknikleri: Araştırmalı 7 Yöntem
 
 URL: https://pomifocus.com/blog/verimli-ders-calisma-teknikleri.html
 Language: tr
 Published: 2026-09-13
 Section: Öğrenciler
 
-Bilimsel olarak kanıtlanmış ders çalışma teknikleri: aktif hatırlama, aralıklı tekrar, serpiştirme, kendini test etme, Feynman tekniği, Pomodoro ve uyku. Her teknik için araştırma dayanağı ve 25 dakikalık uygulama.
+Araştırmaların desteklediği ders çalışma teknikleri: aktif hatırlama, aralıklı tekrar, serpiştirme, kendini test etme, Feynman, Pomodoro ve uyku.
 
 **Kısa cevap:** Kısa cevap: Araştırmaların en güçlü desteklediği iki teknik kendini test etme (aktif hatırlama) ve aralıklı tekrar. Bunlara serpiştirme (konuları karıştırarak çalışma) ve kendi kelimelerinle anlatma eklenince kalıcılık belirgin artar. Tekrar okuma, altını çizme ve özet çıkarma tek başına zayıf. Pomodoro bu tekniklerin kabı: her 25 dakikanın son 3 dakikasını kitap kapalı hatırlamaya ayır.
 
@@ -1621,14 +1621,14 @@ Tek başına bir öğrenme tekniği değil, dikkat tekniğidir. Ancak her 25 dak
 
 ---
 
-# Forest Alternatifi Arayanlara: Ücretsiz 6 Odak Uygulaması (2026)
+# Forest Alternatifi: Ücretsiz 6 Odak Uygulaması (2026)
 
 URL: https://pomifocus.com/blog/forest-alternatifi-ucretsiz-uygulamalar.html
 Language: tr
 Published: 2026-09-13
 Section: Karşılaştırma
 
-Forest uygulamasına ücretsiz alternatifler: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant ve Pomofocus. Ağaç dikme mekaniği, telefon kilitleme, birlikte çalışma ve reklam karşılaştırması.
+Forest'a ücretsiz alternatifler: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant ve Pomofocus; ağaç dikme, telefon kilitleme, birlikte çalışma, reklam.
 
 **Kısa cevap:** Kısa cevap: Forest'ın reklamsız birebir karşılığı Flora: aynı ağaç mekaniği, arkadaşla ortak seans. Ağaç yerine biriken bir bahçe, arkadaşlarla oda ve şehir yarışı istiyorsan Pomi. Görev listesi öncelikse Focus To-Do. Bilgisayardaysan Pomofocus. Hiçbirinde iOS için ön ödeme yok.
 
@@ -1746,14 +1746,14 @@ Telefon kilidi, tarayıcı eklentisi ve gerçek ağaç dikme programı. Pomi'de 
 
 ---
 
-# Pomi Nasıl Kullanılır? Bahçe, Odalar, Fetih Haritası ve Lig İçin Başlangıç Rehberi
+# Pomi Nasıl Kullanılır? Başlangıç Rehberi
 
 URL: https://pomifocus.com/blog/pomi-nasil-kullanilir.html
 Language: tr
 Published: 2026-09-13
 Section: Pomi
 
-Pomi kullanım rehberi: ilk Pomodoro seansını başlatma, görev ekleme, piksel bahçe ve bitki koleksiyonu, davet koduyla oda kurma, fetih haritası, haftalık lig, odak sesleri, süre ayarları ve Pomi Pro.
+Pomi kullanım rehberi: ilk seansı başlatma, görev ekleme, piksel bahçe, davet koduyla oda kurma, fetih haritası, haftalık lig, odak sesleri ve Pomi Pro.
 
 **Kısa cevap:** Kısa cevap: Pomi'de akış üç adım: görev seç, sayacı başlat, 25 dakika odaklan. Seans bitince bahçene bir bitki eklenir ve odak dakikaların şehrinin fetih haritası puanına yazılır. Arkadaşlarınla çalışmak için bir oda aç, 6 haneli kodu paylaş; odada herkes kendi sayacıyla çalışır. Sayaç ücretsiz, reklamsız ve çevrimdışı çalışır.
 
@@ -1852,14 +1852,14 @@ iPhone, iPad (iOS 15 ve üzeri) ve Android. Web ve masaüstü sürümü şu an y
 
 ---
 
-# Pomi Fetih Haritası Nasıl Çalışır? 81 Şehir, 7 Günlük Sezonlar ve Bölge Savaşları
+# Pomi Fetih Haritası Nasıl Çalışır? 81 Şehir ve Sezonlar
 
 URL: https://pomifocus.com/blog/pomi-fetih-haritasi-nasil-calisir.html
 Language: tr
 Published: 2026-09-13
 Section: Pomi
 
-Pomi fetih haritası rehberi: odak dakikalarının şehir puanına dönüşmesi, bölgelerin el değiştirmesi, 7 günlük sezonlar, 81 şehrin yarışı, şehir seçimi ve arkadaşlarla birlikte bölge kazanma taktikleri.
+Pomi fetih haritası: odak dakikalarının şehir puanına dönüşmesi, bölgelerin el değiştirmesi, 7 günlük sezonlar, şehir seçimi ve arkadaşlarla bölge kazanma.
 
 **Kısa cevap:** Kısa cevap: Tamamladığın her seansın dakikaları şehrinin puanına eklenir. Puan biriktikçe haritadaki bölgeler şehrinin rengine döner; rakip şehirler daha çok odaklanırsa bölgeyi geri alır. Sezon 7 gün sürer, sonunda en çok bölgeyi tutan şehir kazanır ve harita sıfırlanır. Türkiye'nin 81 şehri yarışır. Tek seans bile fark yaratır.
 
@@ -1929,14 +1929,14 @@ Evet, ayarlardan şehir değiştirebilirsin. Puanların bir sonraki seanstan iti
 
 ---
 
-# Odak Uygulamalarında Oyunlaştırma İşe Yarıyor mu? Ağaçlar, Bahçeler ve Ligler Üzerine Dürüst Bir Bakış
+# Odak Uygulamalarında Oyunlaştırma İşe Yarıyor mu?
 
 URL: https://pomifocus.com/blog/odak-uygulamalarinda-oyunlastirma-ise-yarar-mi.html
 Language: tr
 Published: 2026-09-13
 Section: Temel bilgi
 
-Odak ve verimlilik uygulamalarında oyunlaştırma işe yarar mı? Araştırma bulguları, ceza ve ödül mekanikleri, seri (streak) tuzağı, öz belirleme kuramı, takım hedefleri ve Pomi'nin tasarım kararları.
+Odak uygulamalarında oyunlaştırma işe yarar mı? Araştırma bulguları, ceza ve ödül mekanikleri, seri tuzağı, öz belirleme kuramı ve Pomi'nin tasarım kararları.
 
 **Kısa cevap:** Kısa cevap: Evet ama koşullu. Araştırmalar oyunlaştırmanın kısa vadede katılımı artırdığını, uzun vadede etkinin mekaniğe ve kişiye bağlı olduğunu gösteriyor. İyi çalışanlar: görünür ilerleme, anlamlı geri bildirim, takım hedefleri. Kötü çalışanlar: ceza korkusu, kırılınca her şeyi sıfırlayan seriler ve işin kendisiyle ilgisiz ödüller. Oyunlaştırma, yapılan işi sevdiremiyorsa yalnızca başlangıcı kolaylaştırır; bu da az şey değil.
 
@@ -2027,14 +2027,14 @@ Kaygı üzerine kurulu motivasyonun uzun vadede içsel motivasyonu zayıflattı�
 
 ---
 
-# What Is the Pomodoro Technique and How Do You Use It? (Step-by-Step Guide)
+# What Is the Pomodoro Technique? A Step-by-Step Guide
 
 URL: https://pomifocus.com/blog/what-is-the-pomodoro-technique.html
 Language: en
 Published: 2026-09-13
 Section: Basics
 
-What is the Pomodoro Technique and how does it work? The 25/5 cycle, the long-break rule, Francesco Cirillo's original method, common mistakes and how students and remote workers can adapt the timings.
+What is the Pomodoro Technique? The 25/5 cycle, the long-break rule, Francesco Cirillo's original method, common mistakes and how to adapt the timings.
 
 **Short answer:** Short answer: The Pomodoro Technique splits work into 25-minute blocks of uninterrupted focus followed by 5-minute breaks. After four blocks you take a longer break of 15 to 30 minutes. Francesco Cirillo developed it in the late 1980s and named it after the tomato-shaped kitchen timer he used; pomodoro is Italian for tomato. To try it right now, use our free online Pomodoro timer in your browser.
 
@@ -2125,14 +2125,14 @@ No, a kitchen timer is enough. An app makes a difference if you want to log sess
 
 ---
 
-# Study With Me: Why Studying Together Works, and How to Do It Remotely
+# Study With Me: Why Studying Together Works
 
 URL: https://pomifocus.com/blog/study-with-me-how-to-study-together.html
 Language: en
 Published: 2026-09-13
 Section: Guide
 
-What is study with me and why does it work? Body doubling and social facilitation explained, YouTube vs Discord vs apps compared, and how to study together remotely with Pomi rooms where everyone runs their own timer.
+What is study with me and why does it work? Body doubling and social facilitation, YouTube vs Discord vs apps, and studying together in Pomi rooms.
 
 **Short answer:** Short answer: Seeing other people work strengthens your brain's "this is work time" signal; psychologists call it body doubling and social facilitation. The easiest way to get it at home is to join a focus room with friends at the same time, each running their own timer. No camera or microphone needed. How to set up a virtual library with friends in Pomi is explained step by step on a separate page.
 
@@ -2203,14 +2203,14 @@ The person who created the room shares a 6-character invite code. Enter it in th
 
 ---
 
-# Pomodoro vs 52/17 vs Flowtime: An Honest Comparison of Focus Techniques
+# Pomodoro vs 52/17 vs Flowtime: An Honest Comparison
 
 URL: https://pomifocus.com/blog/pomodoro-vs-flowtime-vs-52-17.html
 Language: en
 Published: 2026-09-13
 Section: Comparison
 
-Pomodoro vs 52/17 vs Flowtime vs 90-minute ultradian blocks vs time blocking. The origin, strengths, weaknesses and ideal work type for each focus technique, plus how to combine them.
+Pomodoro vs 52/17 vs Flowtime vs 90-minute ultradian blocks vs time blocking: origin, strengths, weaknesses, the ideal work for each and how to combine them.
 
 **Short answer:** Short answer: If starting is your problem and the work splits into pieces, use Pomodoro (25/5). If you spend long days at a computer, try 52/17. If being interrupted mid-flow drives you mad, use Flowtime. For coding, writing and research that need a warm-up, 90/20. If your calendar is busy, put time blocking on top of any of them. They are not mutually exclusive; most people run two at once.
 
@@ -2327,14 +2327,14 @@ Yes. Work and break durations are adjustable in Pomi's settings. Whatever the le
 
 ---
 
-# How Many Pomodoros a Day? Realistic Targets and the Mistake Everyone Makes
+# How Many Pomodoros a Day? Realistic Targets
 
 URL: https://pomifocus.com/blog/how-many-pomodoros-a-day.html
 Language: en
 Published: 2026-09-13
 Section: Guide
 
-How many pomodoros should you do per day? Realistic targets for students, full-time workers and remote workers, the 4-hour deep-work ceiling, a plan to raise your count gradually, and burnout warning signs.
+How many pomodoros should you do per day? Realistic targets for students and remote workers, the 4-hour deep-work ceiling and burnout warning signs.
 
 **Short answer:** Short answer: If you are new, 4 pomodoros a day (100 minutes of net focus) is a good target. Once it is a habit, the sustainable ceiling for most students and workers is 8 to 12, which is 3.5 to 5 hours of real focus and more than most full office days contain. Sixteen or more is a recipe for burnout outside short bursts like exam week.
 
@@ -2412,14 +2412,14 @@ A paper tally is the simplest. If you use an app, Pomi adds a plant to your gard
 
 ---
 
-# How to Stop Procrastinating: Why We Do It and What Actually Works Today
+# How to Stop Procrastinating: 7 Methods That Work
 
 URL: https://pomifocus.com/blog/how-to-stop-procrastinating.html
 Language: en
 Published: 2026-09-13
 Section: Basics
 
-Why do we procrastinate and how do we stop? The emotional root of procrastination according to research, the 2-minute rule, implementation intentions, Pomodoro and studying together: 7 methods you can use today.
+Why do we procrastinate and how do we stop? The emotional root, the 2-minute rule, implementation intentions and Pomodoro: 7 methods for today.
 
 **Short answer:** Short answer: Procrastination is not laziness; it is a short-term escape from an unpleasant feeling such as boredom, anxiety or self-doubt. So the fix is to shrink the feeling: make the task small enough to start in 2 minutes, write down when and where you will do it, set a 25-minute timer, and if possible work near other people. Once the first 5 minutes pass, half the feeling is gone.
 
@@ -2501,14 +2501,14 @@ Not on its own; the large majority of students procrastinate regularly. If it co
 
 ---
 
-# The Best Background Sounds for Studying: Rain, Café, White Noise and Music Compared
+# The Best Background Sounds for Studying, Compared
 
 URL: https://pomifocus.com/blog/best-background-sounds-for-studying.html
 Language: en
 Published: 2026-09-13
 Section: Guide
 
-The best background sounds for studying and working: rain, café ambience, white, pink and brown noise, instrumental music and lo-fi compared. What research says about which sound suits which task.
+The best background sounds for studying: rain, café ambience, white, pink and brown noise, instrumental music and lo-fi compared, and which suits which task.
 
 **Short answer:** Short answer: For reading and writing, music with lyrics hurts; wordless, steady sounds (rain, brown noise, a low café murmur) are neutral or helpful. For mechanical work such as review and problem sets, music you like can boost motivation. The general rule: if the sound does not change, it stays in the background; if it changes, it pulls attention.
 
@@ -2591,18 +2591,18 @@ Usually yes: it is wordless, repetitive and has little dynamic change, so it sta
 - Perham, N. & Currie, H. (2014). Does listening to preferred music improve reading comprehension performance? Applied Cognitive Psychology, 28(2).
 - Mehta, R., Zhu, R. & Cheema, A. (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. Journal of Consumer Research, 39(4).
 - Söderlund, G., Sikström, S. & Smart, A. (2007). Listen to the noise: Noise is beneficial for cognitive performance in ADHD. Journal of Child Psychology and Psychiatry, 48(8).
-- Haapakangas, A., Hongisto, V. et al. (2014). Effects of five speech masking sounds on performance and acoustic satisfaction. Acta Acustica united with Acustica, 100(2).
+- Haapakangas, A., Kankkunen, E., Hongisto, V. et al. (2011). Effects of five speech masking sounds on performance and acoustic satisfaction. Implications for open-plan offices. Acta Acustica united with Acustica, 97(4).
 
 ---
 
-# How to Stop Checking Your Phone While Studying: 9 Ways That Don't Need Willpower
+# How to Stop Checking Your Phone While Studying: 9 Ways
 
 URL: https://pomifocus.com/blog/how-to-stop-checking-your-phone-while-studying.html
 Language: en
 Published: 2026-09-13
 Section: Students
 
-How to stop checking your phone while studying: the mere-presence research, putting the phone in another room, greyscale, focus mode, notification settings, the break rule and Pomodoro. Nine practical methods.
+How to stop checking your phone while studying: the mere-presence research, another room, greyscale, focus mode, notifications, the break rule and Pomodoro.
 
 **Short answer:** Short answer: Trust distance, not willpower. Put the phone in another room; if you can't, in a bag, face down. Silence notifications for the whole session, switch the screen to greyscale, move social apps off the home screen. Instead of banning the phone, move it to the break and cap it with a timer. Set these up once and you stop having to decide every day.
 
@@ -2696,14 +2696,14 @@ Yes, with a timer. At most three of the five break minutes should go to the phon
 
 ---
 
-# Evidence-Based Study Techniques: 7 Methods Research Shows Actually Work
+# Evidence-Based Study Techniques: 7 Methods That Work
 
 URL: https://pomifocus.com/blog/evidence-based-study-techniques.html
 Language: en
 Published: 2026-09-13
 Section: Students
 
-Scientifically proven study techniques: active recall, spaced repetition, interleaving, self-testing, the Feynman technique, Pomodoro and sleep. The research behind each one and how to apply it in 25 minutes.
+Research-backed study techniques: active recall, spaced repetition, interleaving, self-testing, the Feynman technique, Pomodoro and sleep.
 
 **Short answer:** Short answer: The two techniques with the strongest evidence are self-testing (active recall) and spaced repetition. Add interleaving (mixing topics) and explaining in your own words and retention climbs noticeably. Re-reading, highlighting and summarising are weak on their own. Pomodoro is the container: spend the last 3 minutes of every 25 recalling with the book closed.
 
@@ -2831,7 +2831,7 @@ Language: en
 Published: 2026-09-13
 Section: Comparison
 
-Free alternatives to the Forest app: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant and Pomofocus compared on tree-planting mechanics, phone locking, studying together and ads.
+Free alternatives to the Forest app: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant and Pomofocus compared on tree-planting, phone locking and ads.
 
 **Short answer:** Short answer: Forest's closest ad-free equivalent is Flora: the same tree mechanic, shared sessions with a friend. If you want a growing garden instead of trees, rooms with friends and a city competition, Pomi. If a task list matters most, Focus To-Do. On a computer, Pomofocus. None of them charge up front on iOS.
 
@@ -2949,14 +2949,14 @@ A phone lock, a browser extension and a real-tree planting programme. What Pomi 
 
 ---
 
-# How to Use Pomi: A Beginner's Guide to the Garden, Rooms, Conquest Map and League
+# How to Use Pomi: A Beginner's Guide
 
 URL: https://pomifocus.com/blog/how-to-use-pomi.html
 Language: en
 Published: 2026-09-13
 Section: Pomi
 
-Pomi user guide: starting your first Pomodoro session, adding tasks, the pixel garden and plant collection, creating a room with an invite code, the conquest map, the weekly league, focus sounds, timer settings and Pomi Pro.
+Pomi user guide: your first Pomodoro session, tasks, the pixel garden, rooms with an invite code, the conquest map, weekly league, focus sounds and Pomi Pro.
 
 **Short answer:** Short answer: Pomi's flow is three steps: pick a task, start the timer, focus for 25 minutes. When the session ends a plant is added to your garden and your focus minutes score points for your city on the conquest map. To work with friends, open a room and share the 6-character code; everyone in the room runs their own timer. The timer is free, ad-free and works offline.
 
@@ -3055,14 +3055,14 @@ iPhone and iPad (iOS 15 or later) and Android. There is no web or desktop versio
 
 ---
 
-# Does Gamification Actually Help You Focus? An Honest Look at Trees, Gardens and Leagues
+# Does Gamification Help You Focus? An Honest Look
 
 URL: https://pomifocus.com/blog/does-gamification-help-you-focus.html
 Language: en
 Published: 2026-09-13
 Section: Basics
 
-Does gamification work in focus and productivity apps? Research findings, punishment vs reward mechanics, the streak trap, self-determination theory, team goals and the design decisions behind Pomi.
+Does gamification work in focus apps? Research findings, punishment vs reward, the streak trap, self-determination theory and Pomi's design choices.
 
 **Short answer:** Short answer: Yes, with conditions. Research shows gamification raises engagement in the short term, while long-term effects depend on the mechanic and the person. What works: visible progress, meaningful feedback, team goals. What fails: fear of punishment, streaks that reset everything, and rewards unrelated to the work. If gamification cannot make you like the work, it only makes starting easier; that is still worth a lot.
 
@@ -3160,7 +3160,7 @@ Language: pt
 Published: 2026-11-03
 Section: Básico
 
-O que é a Técnica Pomodoro e como ela funciona? O ciclo 25/5, a pausa longa, o método original de Francesco Cirillo, os erros mais comuns e como estudantes, vestibulandos e quem trabalha em home office podem adaptar os tempos.
+O que é a Técnica Pomodoro? O ciclo 25/5, a pausa longa, o método original de Francesco Cirillo, os erros comuns e como adaptar os tempos ao seu estudo.
 
 **Resposta rápida:** Resposta rápida: a Técnica Pomodoro divide o trabalho em blocos de 25 minutos de foco sem interrupção, seguidos de pausas de 5 minutos. Depois de quatro blocos, você faz uma pausa mais longa, de 15 a 30 minutos. Francesco Cirillo criou o método no fim dos anos 1980 e o batizou com o nome do cronômetro de cozinha em forma de tomate que usava; pomodoro é "tomate" em italiano. Para testar agora mesmo, use nosso timer Pomodoro online grátis no navegador.
 
@@ -3251,14 +3251,14 @@ Não, um cronômetro de cozinha basta. O app faz diferença se você quer regist
 
 ---
 
-# Estudar junto online (study with me): por que funciona e como fazer à distância
+# Estudar junto online (study with me): por que funciona
 
 URL: https://pomifocus.com/blog/estudar-junto-online-study-with-me.html
 Language: pt
 Published: 2026-11-03
 Section: Guia
 
-O que é study with me ("estude comigo") e por que funciona? Body doubling e facilitação social explicados, YouTube x Discord x apps comparados e como estudar junto à distância com as salas do Pomi, em que cada um roda o seu próprio timer.
+O que é study with me? Body doubling e facilitação social, YouTube x Discord x apps e como estudar junto à distância com as salas do Pomi, cada um no seu timer.
 
 **Resposta rápida:** Resposta rápida: ver outras pessoas trabalhando reforça no cérebro o sinal de "hora de trabalhar"; psicólogos chamam isso de body doubling e facilitação social. O jeito mais fácil de ter isso em casa é entrar em uma sala de foco com amigos, todos ao mesmo tempo, cada um com o seu timer. Não precisa de câmera nem de microfone. O passo a passo para montar uma biblioteca virtual com amigos no Pomi está em uma página à parte.
 
@@ -3329,14 +3329,14 @@ Quem criou a sala compartilha um código de convite de 6 caracteres. Digite-o na
 
 ---
 
-# Pomodoro, 52/17 ou Flowtime? Uma comparação honesta de técnicas de foco
+# Pomodoro, 52/17 ou Flowtime? Comparação honesta
 
 URL: https://pomifocus.com/blog/pomodoro-flowtime-ou-52-17-qual-tecnica-escolher.html
 Language: pt
 Published: 2026-11-03
 Section: Comparação
 
-Pomodoro x 52/17 x Flowtime x blocos ultradianos de 90 minutos x time blocking. Origem, pontos fortes, fraquezas e o tipo de trabalho ideal de cada técnica de foco, e como combiná-las.
+Pomodoro x 52/17 x Flowtime x blocos ultradianos de 90 minutos x time blocking: origem, pontos fortes, fraquezas, trabalho ideal de cada um e como combinar.
 
 **Resposta rápida:** Resposta rápida: se o seu problema é começar e o trabalho se divide em partes, use o Pomodoro (25/5). Se você passa o dia inteiro no computador, teste o 52/17. Se ser interrompido no meio do fluxo te tira do sério, use o Flowtime. Para programação, escrita e pesquisa que pedem aquecimento, o 90/20. Se a sua agenda é cheia, coloque o time blocking por cima de qualquer uma delas. As técnicas não se excluem; a maioria das pessoas usa duas ao mesmo tempo.
 
@@ -3453,14 +3453,14 @@ Dá. Os tempos de foco e de pausa são ajustáveis nas configurações do Pomi. 
 
 ---
 
-# Quantos pomodoros por dia? Metas realistas e o erro que todo mundo comete
+# Quantos pomodoros por dia? Metas realistas
 
 URL: https://pomifocus.com/blog/quantos-pomodoros-por-dia.html
 Language: pt
 Published: 2026-11-03
 Section: Guia
 
-Quantos pomodoros fazer por dia? Metas realistas para estudantes, vestibulandos, concurseiros e profissionais, o teto de 4 horas de foco profundo, um plano para aumentar a contagem aos poucos e sinais de esgotamento.
+Quantos pomodoros fazer por dia? Metas realistas para estudantes, vestibulandos e concurseiros, o teto de 4 horas de foco profundo e sinais de esgotamento.
 
 **Resposta rápida:** Resposta rápida: para quem está começando, 4 pomodoros por dia (100 minutos de foco líquido) é uma boa meta. Quando virar hábito, o teto sustentável para a maioria dos estudantes e profissionais é de 8 a 12, ou seja, de 3h30 a 5h de foco real, mais do que cabe em muitos dias de trabalho. Dezesseis ou mais é receita de esgotamento, fora de períodos curtos como a semana de provas.
 
@@ -3538,14 +3538,14 @@ Um risquinho no papel é o mais simples. Se você usa um app, o Pomi planta uma 
 
 ---
 
-# Como parar de procrastinar: por que a gente enrola e o que realmente funciona
+# Como parar de procrastinar: 7 métodos que funcionam
 
 URL: https://pomifocus.com/blog/como-parar-de-procrastinar.html
 Language: pt
 Published: 2026-11-03
 Section: Básico
 
-Por que procrastinamos e como parar? A raiz emocional da procrastinação segundo a pesquisa, a regra dos 2 minutos, intenções de implementação, Pomodoro e estudar junto: 7 métodos para usar hoje, com atenção especial a quem estuda para o Enem, vestibulares e concursos.
+Por que procrastinamos e como parar? A raiz emocional, a regra dos 2 minutos, intenções de implementação, Pomodoro e estudar junto, para Enem e concursos.
 
 **Resposta rápida:** Resposta rápida: procrastinar não é preguiça; é uma fuga de curto prazo de um sentimento desagradável, como tédio, ansiedade ou dúvida sobre si mesmo. Por isso a solução é encolher o sentimento: deixe a tarefa tão pequena que dê para começar em 2 minutos, escreva quando e onde vai fazê-la, programe um timer de 25 minutos e, se possível, trabalhe perto de outras pessoas. Passados os primeiros 5 minutos, metade do sentimento já foi embora.
 
@@ -3627,14 +3627,14 @@ Sozinha, não; a grande maioria dos estudantes procrastina com frequência. Se e
 
 ---
 
-# Os melhores sons para estudar e focar: chuva, cafeteria, ruído branco e música comparados
+# Os melhores sons para estudar e focar, comparados
 
 URL: https://pomifocus.com/blog/melhores-sons-para-estudar-e-focar.html
 Language: pt
 Published: 2026-11-03
 Section: Guia
 
-Os melhores sons para estudar e trabalhar: chuva, ambiente de cafeteria, ruído branco, rosa e marrom, música instrumental e lo-fi comparados. O que a pesquisa diz sobre qual som combina com qual tarefa.
+Os melhores sons para estudar: chuva, cafeteria, ruído branco, rosa e marrom, música instrumental e lo-fi comparados. Qual som combina com qual tarefa.
 
 **Resposta rápida:** Resposta rápida: para ler e escrever, música com letra atrapalha; sons contínuos e sem palavras (chuva, ruído marrom, um murmúrio baixo de cafeteria) são neutros ou ajudam. Para trabalho mecânico, como revisão e listas de exercícios, uma música de que você gosta pode aumentar a motivação. A regra geral: se o som não muda, ele fica no fundo; se muda, puxa a atenção.
 
@@ -3717,18 +3717,18 @@ Geralmente sim: não tem palavras, é repetitiva e quase não varia de intensida
 - Perham, N. & Currie, H. (2014). Does listening to preferred music improve reading comprehension performance? Applied Cognitive Psychology, 28(2).
 - Mehta, R., Zhu, R. & Cheema, A. (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. Journal of Consumer Research, 39(4).
 - Söderlund, G., Sikström, S. & Smart, A. (2007). Listen to the noise: Noise is beneficial for cognitive performance in ADHD. Journal of Child Psychology and Psychiatry, 48(8).
-- Haapakangas, A., Hongisto, V. et al. (2014). Effects of five speech masking sounds on performance and acoustic satisfaction. Acta Acustica united with Acustica, 100(2).
+- Haapakangas, A., Kankkunen, E., Hongisto, V. et al. (2011). Effects of five speech masking sounds on performance and acoustic satisfaction. Implications for open-plan offices. Acta Acustica united with Acustica, 97(4).
 
 ---
 
-# Como parar de olhar o celular enquanto estuda: 9 jeitos que não dependem de força de vontade
+# Como parar de olhar o celular enquanto estuda: 9 jeitos
 
 URL: https://pomifocus.com/blog/como-parar-de-olhar-o-celular-enquanto-estuda.html
 Language: pt
 Published: 2026-11-03
 Section: Estudantes
 
-Como parar de olhar o celular enquanto estuda: a pesquisa sobre a simples presença do aparelho, deixar o celular em outro cômodo, tela em tons de cinza, modo Foco, notificações, a regra da pausa e o Pomodoro. Nove métodos práticos, do WhatsApp ao TikTok.
+Como parar de olhar o celular enquanto estuda: pesquisa sobre a simples presença do aparelho, outro cômodo, tons de cinza, modo Foco, notificações e Pomodoro.
 
 **Resposta rápida:** Resposta rápida: confie na distância, não na força de vontade. Deixe o celular em outro cômodo; se não der, dentro da mochila, virado para baixo. Silencie as notificações durante toda a sessão, ponha a tela em tons de cinza e tire as redes sociais da tela inicial. Em vez de proibir o celular, leve-o para a pausa e limite-o com um timer. Configure isso uma vez e você deixa de ter que decidir todo dia.
 
@@ -3822,14 +3822,14 @@ Pode, com timer. No máximo três dos cinco minutos de pausa devem ir para o cel
 
 ---
 
-# Técnicas de estudo comprovadas pela ciência: 7 métodos que a pesquisa mostra que funcionam
+# Técnicas de estudo comprovadas pela ciência: 7 métodos
 
 URL: https://pomifocus.com/blog/tecnicas-de-estudo-comprovadas-pela-ciencia.html
 Language: pt
 Published: 2026-11-03
 Section: Estudantes
 
-Técnicas de estudo comprovadas pela ciência: recuperação ativa, repetição espaçada, intercalação, autoteste, técnica Feynman, Pomodoro e sono. A pesquisa por trás de cada uma e como aplicar em 25 minutos, para quem estuda para o Enem, vestibulares e concursos.
+Técnicas de estudo comprovadas pela ciência: recuperação ativa, repetição espaçada, intercalação, autoteste, Feynman, Pomodoro e sono, para Enem e concursos.
 
 **Resposta rápida:** Resposta rápida: as duas técnicas com mais evidência são o autoteste (recuperação ativa) e a repetição espaçada. Some a intercalação (misturar assuntos) e explicar com as próprias palavras, e a retenção sobe de forma perceptível. Reler, grifar e resumir são fracos sozinhos. O Pomodoro é o recipiente: use os últimos 3 minutos de cada 25 para relembrar com o livro fechado.
 
@@ -3959,7 +3959,7 @@ Language: pt
 Published: 2026-11-03
 Section: Comparação
 
-Alternativas gratuitas ao app Forest: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant e Pomofocus comparados em mecânica de plantar árvores, bloqueio do celular, estudar junto e anúncios.
+Alternativas gratuitas ao app Forest: Pomi, Flora, Focus To-Do, Study Bunny, Focus Plant e Pomofocus comparados em árvores, bloqueio do celular e anúncios.
 
 **Resposta rápida:** Resposta rápida: o equivalente mais próximo do Forest, sem anúncios, é o Flora: a mesma mecânica de árvores, com sessões compartilhadas com um amigo. Se você quer um jardim que cresce no lugar de árvores, salas com amigos e uma disputa entre estados, o Pomi. Se a lista de tarefas é o que mais importa, o Focus To-Do. No computador, o Pomofocus. Nenhum deles cobra para baixar no iOS.
 
@@ -4077,14 +4077,14 @@ Bloqueio do celular, extensão de navegador e um programa de plantio de árvores
 
 ---
 
-# Como usar o Pomi: guia para iniciantes sobre o jardim, as salas, o mapa de conquista e a liga
+# Como usar o Pomi: guia para iniciantes
 
 URL: https://pomifocus.com/blog/como-usar-o-pomi.html
 Language: pt
 Published: 2026-11-03
 Section: Pomi
 
-Guia do usuário do Pomi: iniciar a primeira sessão Pomodoro, adicionar tarefas, o jardim de pixels e a coleção de plantas, criar uma sala com código de convite, o mapa de conquista dos 27 estados, a liga semanal, os sons de foco, as configurações do timer e o Pomi Pro.
+Guia do Pomi: primeira sessão Pomodoro, tarefas, jardim de pixels, salas com código de convite, mapa de conquista dos 27 estados, liga semanal e Pomi Pro.
 
 **Resposta rápida:** Resposta rápida: o fluxo do Pomi tem três passos: escolher uma tarefa, iniciar o timer e focar por 25 minutos. Quando a sessão termina, uma planta entra no seu jardim e os seus minutos de foco somam pontos para o seu estado no mapa de conquista. Para trabalhar com amigos, abra uma sala e compartilhe o código de 6 caracteres; cada pessoa da sala roda o seu próprio timer. O timer é gratuito, sem anúncios e funciona offline.
 
@@ -4183,14 +4183,14 @@ iPhone e iPad (iOS 15 ou posterior) e Android. No momento não há versão web n
 
 ---
 
-# Gamificação ajuda mesmo a focar? Um olhar honesto sobre árvores, jardins e ligas
+# Gamificação ajuda mesmo a focar? Um olhar honesto
 
 URL: https://pomifocus.com/blog/gamificacao-ajuda-a-focar.html
 Language: pt
 Published: 2026-11-03
 Section: Básico
 
-A gamificação funciona em apps de foco e produtividade? Resultados de pesquisa, mecânicas de punição x recompensa, a armadilha da sequência (streak), teoria da autodeterminação, metas em equipe e as decisões de design por trás do Pomi.
+A gamificação funciona em apps de foco? Resultados de pesquisa, punição x recompensa, a armadilha da sequência (streak), autodeterminação e o design do Pomi.
 
 **Resposta rápida:** Resposta rápida: ajuda, com condições. A pesquisa mostra que a gamificação aumenta o engajamento no curto prazo, enquanto os efeitos de longo prazo dependem da mecânica e da pessoa. O que funciona: progresso visível, feedback significativo, metas em equipe. O que falha: medo de punição, sequências que zeram tudo e recompensas sem relação com o trabalho. Se a gamificação não consegue fazer você gostar do trabalho, ela só facilita o começo; e isso ainda vale muito.
 
@@ -4288,7 +4288,7 @@ Language: pt
 Published: 2026-11-03
 Section: Comparação
 
-Os melhores aplicativos Pomodoro para iPhone e Android em 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus, Tide, Study Bunny e Be Focused comparados em preço, anúncios, uso offline e estudo em grupo.
+Os melhores aplicativos Pomodoro para iPhone e Android em 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus e mais, comparados em preço, anúncios e uso offline.
 
 **Resposta rápida:** Resposta rápida: se você quer estudar junto com amigos e ver o seu progresso crescer, escolha o Pomi. Se o seu problema é largar o celular, o Forest. Se você vive em uma lista de tarefas, o Focus To-Do. Se não quer instalar nada, o Pomofocus. Todos têm uma versão gratuita.
 
@@ -4455,7 +4455,7 @@ Language: pt
 Published: 2026-11-03
 Section: Estudantes
 
-Os melhores apps de foco para estudantes em 2026: um timer Pomodoro (Pomi), um bloqueador de distrações, repetição espaçada (Anki), um planejador e sons de foco. Poucos apps, uso claro, para quem estuda para o Enem, vestibulares, concursos e faculdade.
+Os melhores apps de foco para estudantes em 2026: timer Pomodoro, bloqueador de distrações, repetição espaçada (Anki), planejador e sons de foco.
 
 **Resposta rápida:** Resposta rápida: um estudante não precisa de mais do que quatro ferramentas: um timer Pomodoro para dividir o tempo (Pomi), um bloqueador para cortar distrações, repetição espaçada para memorizar (Anki) e um planejador para enxergar a semana. O resto é opcional.
 

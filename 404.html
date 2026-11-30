@@ -11,9 +11,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/pixelify-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
     :root {
       --cream: #FDFAF2;
@@ -51,26 +51,99 @@
       color: var(--ink); font-weight: 700; text-decoration: none;
     }
     .links a.primary { background: var(--btn); color: var(--btn-text); }
-    .links a:hover, .links a:focus-visible { transform: translateY(-2px); outline: 3px solid var(--leaf); outline-offset: 2px; }
-    .alt { margin-top: 1.4rem; font-size: 0.9rem; }
-    .alt a { color: var(--leaf); font-weight: 700; }
+    .links a:hover, .links a:focus-visible,
+    .lang button:hover, .lang button:focus-visible { transform: translateY(-2px); outline: 3px solid var(--leaf); outline-offset: 2px; }
+    /* Dil seçici: bağlantı değil düğme. Bu sayfada dil değişir, ana sayfaya gidilmez. */
+    .lang { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.4rem; }
+    .lang button {
+      min-width: 48px; min-height: 48px; padding: 0 0.9rem; font: inherit; font-weight: 700; cursor: pointer;
+      border: 2px solid var(--ink); border-radius: 12px; background: var(--cream); color: var(--ink);
+    }
+    .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
   </style>
 </head>
 <body>
   <main>
     <p class="code" aria-hidden="true">404</p>
-    <h1>Bu sayfa bahçede yok</h1>
-    <p>Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
-    <nav class="links" aria-label="Önerilen sayfalar">
+    <h1 id="t-h1">Bu sayfa bahçede yok</h1>
+    <p id="t-p">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <nav class="links" id="t-nav" aria-label="Önerilen sayfalar">
       <a class="primary" href="/">Ana sayfa</a>
       <a href="/pomodoro-sayaci/">Pomodoro sayacı</a>
       <a href="/online-kutuphane/">Online kütüphane</a>
       <a href="/blog/">Blog</a>
     </nav>
-    <p class="alt">
-      <a href="/en/">English</a> ·
-      <a href="/pt/">Português</a>
-    </p>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
   </main>
+
+  <script>
+    /* Metinler ve bağlantılar dile göre; tr statik HTML'de zaten var (JS kapalıysa da çalışır).
+       Dil sırası: adresteki dil (/en/…, /pt/…) > kayıtlı tercih (pomi-lang) > tarayıcı dili. */
+    const T = {
+      tr: {
+        html: 'tr', title: 'Sayfa bulunamadı — Pomi',
+        desc: 'Aradığın sayfa bulunamadı. Pomi ana sayfasına, blog yazılarına veya pomodoro sayacına dönebilirsin.',
+        h1: 'Bu sayfa bahçede yok', p: 'Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.', nav: 'Önerilen sayfalar',
+        links: [['/', 'Ana sayfa', true], ['/pomodoro-sayaci/', 'Pomodoro sayacı'], ['/online-kutuphane/', 'Online kütüphane'], ['/blog/', 'Blog']],
+      },
+      en: {
+        html: 'en', title: 'Page not found — Pomi',
+        desc: 'The page you were looking for could not be found. Head back to the Pomi home page, the blog or the Pomodoro timer.',
+        h1: 'This page isn\'t in the garden', p: 'The page may have moved, or it may never have existed.', nav: 'Suggested pages',
+        links: [['/en/', 'Home', true], ['/pomodoro-timer/', 'Pomodoro timer'], ['/study-together/', 'Study together'], ['/blog/en.html', 'Blog']],
+      },
+      pt: {
+        html: 'pt-BR', title: 'Página não encontrada — Pomi',
+        desc: 'A página que você procurava não foi encontrada. Volte para a página inicial do Pomi, o blog ou o timer Pomodoro.',
+        h1: 'Esta página não está no jardim', p: 'A página pode ter mudado de lugar ou nunca ter existido.', nav: 'Páginas sugeridas',
+        links: [['/pt/', 'Início', true], ['/timer-pomodoro/', 'Timer Pomodoro'], ['/estudar-junto/', 'Estudar junto'], ['/blog/pt.html', 'Blog']],
+      },
+    };
+
+    function detectLang() {
+      const path = location.pathname;
+      if (/^\/(en)(\/|$)|^\/blog\/en\.html|^\/(pomodoro-timer|study-together)(\/|$)/.test(path)) return 'en';
+      if (/^\/(pt)(\/|$)|^\/blog\/pt\.html|^\/(timer-pomodoro|estudar-junto)(\/|$)/.test(path)) return 'pt';
+      let stored = '';
+      try { stored = localStorage.getItem('pomi-lang') || ''; } catch (e) { /* özel mod */ }
+      if (T[stored]) return stored;
+      const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (const l of prefs) {
+        if (/^pt\b/i.test(l)) return 'pt';
+        if (/^en\b/i.test(l)) return 'en';
+        if (/^tr\b/i.test(l)) return 'tr';
+      }
+      return 'tr';
+    }
+
+    function setLanguage(lang, remember) {
+      const t = T[lang] || T.tr;
+      if (remember) { try { localStorage.setItem('pomi-lang', lang); } catch (e) { /* özel mod */ } }
+      document.documentElement.lang = t.html;
+      document.title = t.title;
+      document.querySelector('meta[name="description"]').setAttribute('content', t.desc);
+      document.getElementById('t-h1').textContent = t.h1;
+      document.getElementById('t-p').textContent = t.p;
+      const nav = document.getElementById('t-nav');
+      nav.setAttribute('aria-label', t.nav);
+      nav.innerHTML = '';
+      t.links.forEach(([href, label, primary]) => {
+        const a = document.createElement('a');
+        a.href = href; a.textContent = label;
+        if (primary) a.className = 'primary';
+        nav.appendChild(a);
+      });
+      document.querySelectorAll('.lang button').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)));
+    }
+
+    document.querySelectorAll('.lang button').forEach(b =>
+      b.addEventListener('click', () => setLanguage(b.getAttribute('data-lang'), true)));
+    setLanguage(detectLang(), false);
+  </script>
 </body>
 </html>

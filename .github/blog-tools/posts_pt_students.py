@@ -80,7 +80,7 @@ POSTS.append(dict(
     "Perham, N. &amp; Currie, H. (2014). Does listening to preferred music improve reading comprehension performance? <em>Applied Cognitive Psychology</em>, 28(2).",
     "Mehta, R., Zhu, R. &amp; Cheema, A. (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. <em>Journal of Consumer Research</em>, 39(4).",
     "Söderlund, G., Sikström, S. &amp; Smart, A. (2007). Listen to the noise: Noise is beneficial for cognitive performance in ADHD. <em>Journal of Child Psychology and Psychiatry</em>, 48(8).",
-    "Haapakangas, A., Hongisto, V. et al. (2014). Effects of five speech masking sounds on performance and acoustic satisfaction. <em>Acta Acustica united with Acustica</em>, 100(2).",
+    "Haapakangas, A., Kankkunen, E., Hongisto, V. et al. (2011). Effects of five speech masking sounds on performance and acoustic satisfaction. Implications for open-plan offices. <em>Acta Acustica united with Acustica</em>, 97(4).",
   ],
 ))
 

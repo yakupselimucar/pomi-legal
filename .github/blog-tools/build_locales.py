@@ -85,6 +85,20 @@ def build(lang):
 
     html = re.sub(r'<a\b[^>]*\bdata-i18n-href="[\w-]+"[^>]*>', fill_href, html)
 
+    # 1c) dile göre değişen görseller (ekran görüntüleri): data-i18n-src / data-i18n-alt
+    def fill_img(m):
+        tag = m.group(0)
+        for attr, marker in (("src", "data-i18n-src"), ("alt", "data-i18n-alt")):
+            km = re.search(marker + r'="([\w-]+)"', tag)
+            if not km:
+                continue
+            if km.group(1) not in d:
+                sys.exit(f"{lang}'de eksik görsel anahtarı: {km.group(1)}")
+            tag = re.sub(r'(?<![\w-])' + attr + r'="[^"]*"', lambda _: f'{attr}="{esc_attr(d[km.group(1)])}"', tag, count=1)
+        return tag
+
+    html = re.sub(r'<img\b[^>]*\bdata-i18n-(?:src|alt)="[\w-]+"[^>]*>', fill_img, html, flags=re.S)
+
     def sub1(old, new, count=1):
         nonlocal html
         if html.count(old) < 1:

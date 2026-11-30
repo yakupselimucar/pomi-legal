@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="title">Pomi: Timer Pomodoro e App para Estudar Junto | PomiFocus</title>
-  <meta name="description" content="O Pomi é um app de timer Pomodoro gratuito: cada sessão de foco de 25 minutos vira uma planta no seu jardim de pixels. Estude junto com amigos em salas ao vivo. Sem anúncios." />
+  <meta name="description" content="O Pomi é um timer Pomodoro gratuito: cada sessão de 25 minutos vira uma planta no seu jardim de pixels. Estude com amigos em salas ao vivo. Sem anúncios." />
   <meta name="theme-color" content="#FDFAF2" />
   <meta name="google-site-verification" content="ksQ0jsBxj6E8-zLNA4Qo1GrZgX5ZLlbdkG1mTrzX-94" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Pomi" />
   <meta property="og:title" content="Pomi: Timer Pomodoro e App para Estudar Junto | PomiFocus" />
-  <meta property="og:description" content="O Pomi é um app de timer Pomodoro gratuito: cada sessão de foco de 25 minutos vira uma planta no seu jardim de pixels. Estude junto com amigos em salas ao vivo. Sem anúncios." />
+  <meta property="og:description" content="O Pomi é um timer Pomodoro gratuito: cada sessão de 25 minutos vira uma planta no seu jardim de pixels. Estude com amigos em salas ao vivo. Sem anúncios." />
   <meta property="og:url" content="https://pomifocus.com/pt/" />
   <meta property="og:image" content="https://pomifocus.com/assets/og-default.png" />
   <meta property="og:image:width" content="1200" />
@@ -99,7 +99,7 @@
         "@id": "https://pomifocus.com/#webpage",
         "url": "https://pomifocus.com/pt/",
         "name": "Pomi: Timer Pomodoro e App para Estudar Junto | PomiFocus",
-        "description": "O Pomi é um app de timer Pomodoro gratuito: cada sessão de foco de 25 minutos vira uma planta no seu jardim de pixels. Estude junto com amigos em salas ao vivo. Sem anúncios.",
+        "description": "O Pomi é um timer Pomodoro gratuito: cada sessão de 25 minutos vira uma planta no seu jardim de pixels. Estude com amigos em salas ao vivo. Sem anúncios.",
         "inLanguage": "pt-BR",
         "isPartOf": { "@id": "https://pomifocus.com/#website" },
         "about": { "@id": "https://pomifocus.com/#app" },
@@ -164,9 +164,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/pixelify-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
     /* ── Palet: uygulamanın kendi renkleri, tanıtım için yumuşatılmış tonlarla ── */
     :root {
@@ -443,6 +443,19 @@
       margin: 0.9rem 0 0.85rem; text-wrap: balance;
     }
     .band-head h2 .accent { color: var(--cherry-deep); }
+
+    /* ── Ekran görüntüleri ── */
+    .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.8rem, 1.8vw, 1.4rem); align-items: start; }
+    .shot { margin: 0; }
+    .shot img {
+      display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 22px;
+      background: var(--paper); box-shadow: 0 22px 46px -36px rgba(39, 34, 61, 0.6);
+    }
+    .shot figcaption { margin-top: 0.7rem; text-align: center; font-size: 0.9rem; color: var(--ink-soft); }
+    .shot-wide { grid-column: 1 / -1; max-width: 760px; width: 100%; margin: clamp(0.6rem, 1.5vw, 1.2rem) auto 0; }
+    @media (max-width: 640px) {
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     /* ── Nasıl çalışır ── */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 2rem); }
@@ -844,6 +857,47 @@
           <p class="lead" data-i18n="colLead">Cada planta tem seus próprios estágios de crescimento e sua raridade. Algumas chegam no primeiro dia, outras só depois de uma longa sequência.</p>
         </div>
         <div class="collection" id="collectionGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ══ Ekran görüntüleri ══
+         Gerçek uygulama ekranları (WebP, boyutlu, tembel yüklenir). Görseller dile göre değişir:
+         data-i18n-src / data-i18n-alt (build_locales.py ve tarayıcı içi dil değişimi işler).
+         Ekrandaki sayılar örnek veridir; alt metin bunu bir iddia olarak yazmaz. ══ -->
+    <section class="band" id="screens" style="padding-top:0">
+      <div class="wrap">
+        <div class="band-head" data-reveal>
+          <p class="kicker" data-i18n="screensKicker">Capturas de tela</p>
+          <h2 data-i18n="screensTitle">Assim o Pomi <span class="accent">é por dentro</span>.</h2>
+          <p class="lead" data-i18n="screensLead">O timer, o jardim, o mapa de conquista, o Pomicon e a biblioteca ao vivo. Os números, nomes e escolhas exibidos são dados de exemplo.</p>
+        </div>
+        <div class="shots" data-reveal>
+          <figure class="shot">
+            <img src="/assets/screens/timer-pt.webp" width="390" height="844" loading="lazy" decoding="async"
+                 data-i18n-src="shotTimer" data-i18n-alt="shotTimerAlt" alt="Tela do timer Pomodoro do Pomi: anel de contagem regressiva de 25:00 e botão de iniciar" />
+            <figcaption data-i18n="shotTimerCap">Timer</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/screens/garden-pt.webp" width="390" height="844" loading="lazy" decoding="async"
+                 data-i18n-src="shotGarden" data-i18n-alt="shotGardenAlt" alt="Tela do jardim de pixels do Pomi: coleção de plantas que cresce com as sessões de foco" />
+            <figcaption data-i18n="shotGardenCap">Jardim</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/screens/map-pt.webp" width="390" height="844" loading="lazy" decoding="async"
+                 data-i18n-src="shotMap" data-i18n-alt="shotMapAlt" alt="Tela do mapa de conquista do Pomi: ranking semanal de foco dos estados no mapa do Brasil" />
+            <figcaption data-i18n="shotMapCap">Mapa de conquista</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/screens/pomicon-pt.webp" width="390" height="844" loading="lazy" decoding="async"
+                 data-i18n-src="shotPomicon" data-i18n-alt="shotPomiconAlt" alt="Tela do Pomicon do Pomi: criando seu próprio avatar (Pomicon) com as espécies de plantas que você tem" />
+            <figcaption data-i18n="shotPomiconCap">Pomicon</figcaption>
+          </figure>
+          <figure class="shot shot-wide">
+            <img src="/assets/screens/library-pt.webp" width="844" height="390" loading="lazy" decoding="async"
+                 data-i18n-src="shotLibrary" data-i18n-alt="shotLibraryAlt" alt="Cena da biblioteca ao vivo do Pomi, exemplo: uma biblioteca em pixels em tela cheia onde cada um senta na sua própria mesa" />
+            <figcaption data-i18n="shotLibraryCap">Biblioteca ao vivo · exemplo</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -1905,7 +1959,7 @@
     const translations = {
       tr: {
         title: 'Pomi: Pomodoro Sayacı & Birlikte Ders Çalış | PomiFocus',
-        description: 'Pomi ücretsiz bir pomodoro uygulaması: her 25 dakikalık odak seansı piksel bahçende bir bitkiye dönüşür. Arkadaşlarınla online kütüphanedeki gibi birlikte ders çalış. iPhone ve Android.',
+        description: 'Pomi ücretsiz pomodoro uygulaması: her 25 dakikalık seans piksel bahçende bir bitki olur. Arkadaşlarınla online kütüphane gibi birlikte çalış.',
         skip: 'İçeriğe geç',
         navHow: 'Nasıl çalışır', navFeatures: 'Özellikler', navConquest: 'Fetih', navCollection: 'Koleksiyon', navTimer: 'Pomodoro sayacı', navSupport: 'Destek', navBlog: 'Blog', navMaker: 'Yapımcı', navGet: 'İndir',
         heroKicker: 'Pomodoro uygulaması · Birlikte ders çalış',
@@ -1950,6 +2004,24 @@
         mapS3b: '1 seans', mapS3: 'fark yaratmak için yeter',
         colKicker: 'Koleksiyon',
         colTitle: 'Odaklandıkça <span class="accent">açılan</span> bitkiler.',
+        screensKicker: 'Ekran görüntüleri',
+        screensTitle: 'Pomi içeriden <span class="accent">böyle</span> görünür.',
+        screensLead: 'Sayaç, bahçe, fetih haritası, Pomicon ve canlı kütüphane. Ekranlardaki sayılar, isimler ve seçimler örnek verilerdir.',
+        shotPomicon: '/assets/screens/pomicon-tr.webp',
+        shotPomiconAlt: 'Pomi\'nin Pomicon ekranı: sahip olduğun bitki türlerinden kendi avatarını (Pomicon) tasarlama',
+        shotPomiconCap: 'Pomicon',
+        shotLibrary: '/assets/screens/library-tr.webp',
+        shotLibraryAlt: 'Pomi canlı kütüphane sahnesi, örnek görünüm: herkesin kendi masasında oturduğu tam ekran piksel kütüphane',
+        shotLibraryCap: 'Canlı kütüphane · örnek görünüm',
+        shotTimer: '/assets/screens/timer-tr.webp',
+        shotGarden: '/assets/screens/garden-tr.webp',
+        shotMap: '/assets/screens/map-tr.webp',
+        shotTimerAlt: 'Pomi\'nin pomodoro sayacı ekranı: 25:00 geri sayım halkası ve başlat düğmesi',
+        shotGardenAlt: 'Pomi\'nin piksel bahçe ekranı: odak seanslarıyla büyüyen bitki koleksiyonu',
+        shotMapAlt: 'Pomi fetih haritası ekranı: Türkiye haritasında şehirlerin haftalık odak sıralaması',
+        shotTimerCap: 'Sayaç',
+        shotGardenCap: 'Bahçe',
+        shotMapCap: 'Fetih haritası',
         colLead: 'Her bitkinin kendi büyüme aşamaları ve nadirliği var. Bazıları ilk günden, bazıları uzun bir seriden sonra gelir.',
         ctaKicker: 'Hazırsan',
         ctaTitle: 'Bugün 25 dakika.<br />Yarın bir <span class="accent">bahçe</span>.',
@@ -1969,7 +2041,7 @@
       },
       en: {
         title: 'Pomi: Pomodoro Timer App & Study Together | PomiFocus',
-        description: 'Pomi is a free Pomodoro timer app: every 25-minute focus session grows a plant in your pixel garden. Study together with friends in live rooms, each on their own timer. No ads.',
+        description: 'Pomi is a free Pomodoro timer app: every 25-minute focus session grows a plant in your pixel garden. Study with friends in live rooms. No ads.',
         skip: 'Skip to content',
         navHow: 'How it works', navFeatures: 'Features', navConquest: 'Conquest', navCollection: 'Collection', navTimer: 'Pomodoro timer', navSupport: 'Support', navBlog: 'Blog', navMaker: 'Maker', navGet: 'Get the app',
         heroKicker: 'Pomodoro timer app · Study together',
@@ -2014,6 +2086,24 @@
         mapS3b: '1 session', mapS3: 'is enough to matter',
         colKicker: 'Collection',
         colTitle: 'Plants that <span class="accent">unlock</span> as you focus.',
+        screensKicker: 'Screenshots',
+        screensTitle: 'This is what Pomi <span class="accent">looks like</span> inside.',
+        screensLead: 'The timer, the garden, the conquest map, Pomicon and the live library. Numbers, names and choices shown on screen are sample data.',
+        shotPomicon: '/assets/screens/pomicon-en.webp',
+        shotPomiconAlt: 'Pomi\'s Pomicon screen: designing your own avatar (Pomicon) from the plant species you own',
+        shotPomiconCap: 'Pomicon',
+        shotLibrary: '/assets/screens/library-en.webp',
+        shotLibraryAlt: 'Pomi\'s live library scene, sample view: a full-screen pixel library where everyone sits at their own desk',
+        shotLibraryCap: 'Live library · sample view',
+        shotTimer: '/assets/screens/timer-en.webp',
+        shotGarden: '/assets/screens/garden-en.webp',
+        shotMap: '/assets/screens/map-en.webp',
+        shotTimerAlt: 'Pomi\'s Pomodoro timer screen: a 25:00 countdown ring and a start button',
+        shotGardenAlt: 'Pomi\'s pixel garden screen: a plant collection that grows with focus sessions',
+        shotMapAlt: 'Pomi\'s conquest map screen: weekly focus ranking of cities on a map of Turkey',
+        shotTimerCap: 'Timer',
+        shotGardenCap: 'Garden',
+        shotMapCap: 'Conquest map',
         colLead: 'Every plant has its own growth stages and rarity. Some arrive on day one, others after a long streak.',
         ctaKicker: 'Whenever you\'re ready',
         ctaTitle: '25 minutes today.<br />A <span class="accent">garden</span> tomorrow.',
@@ -2033,7 +2123,7 @@
       },
       pt: {
         title: 'Pomi: Timer Pomodoro e App para Estudar Junto | PomiFocus',
-        description: 'O Pomi é um app de timer Pomodoro gratuito: cada sessão de foco de 25 minutos vira uma planta no seu jardim de pixels. Estude junto com amigos em salas ao vivo. Sem anúncios.',
+        description: 'O Pomi é um timer Pomodoro gratuito: cada sessão de 25 minutos vira uma planta no seu jardim de pixels. Estude com amigos em salas ao vivo. Sem anúncios.',
         skip: 'Ir para o conteúdo',
         navHow: 'Como funciona', navFeatures: 'Recursos', navConquest: 'Conquista', navCollection: 'Coleção', navTimer: 'Timer Pomodoro', navSupport: 'Suporte', navBlog: 'Blog', navMaker: 'Criador', navGet: 'Baixar o app',
         heroKicker: 'App Pomodoro · Estude junto',
@@ -2078,6 +2168,24 @@
         mapS3b: '1 sessão', mapS3: 'já faz diferença',
         colKicker: 'Coleção',
         colTitle: 'Plantas que <span class="accent">se desbloqueiam</span> conforme você foca.',
+        screensKicker: 'Capturas de tela',
+        screensTitle: 'Assim o Pomi <span class="accent">é por dentro</span>.',
+        screensLead: 'O timer, o jardim, o mapa de conquista, o Pomicon e a biblioteca ao vivo. Os números, nomes e escolhas exibidos são dados de exemplo.',
+        shotPomicon: '/assets/screens/pomicon-pt.webp',
+        shotPomiconAlt: 'Tela do Pomicon do Pomi: criando seu próprio avatar (Pomicon) com as espécies de plantas que você tem',
+        shotPomiconCap: 'Pomicon',
+        shotLibrary: '/assets/screens/library-pt.webp',
+        shotLibraryAlt: 'Cena da biblioteca ao vivo do Pomi, exemplo: uma biblioteca em pixels em tela cheia onde cada um senta na sua própria mesa',
+        shotLibraryCap: 'Biblioteca ao vivo · exemplo',
+        shotTimer: '/assets/screens/timer-pt.webp',
+        shotGarden: '/assets/screens/garden-pt.webp',
+        shotMap: '/assets/screens/map-pt.webp',
+        shotTimerAlt: 'Tela do timer Pomodoro do Pomi: anel de contagem regressiva de 25:00 e botão de iniciar',
+        shotGardenAlt: 'Tela do jardim de pixels do Pomi: coleção de plantas que cresce com as sessões de foco',
+        shotMapAlt: 'Tela do mapa de conquista do Pomi: ranking semanal de foco dos estados no mapa do Brasil',
+        shotTimerCap: 'Timer',
+        shotGardenCap: 'Jardim',
+        shotMapCap: 'Mapa de conquista',
         colLead: 'Cada planta tem seus próprios estágios de crescimento e sua raridade. Algumas chegam no primeiro dia, outras só depois de uma longa sequência.',
         ctaKicker: 'Quando você estiver pronto',
         ctaTitle: '25 minutos hoje.<br />Um <span class="accent">jardim</span> amanhã.',
@@ -2124,6 +2232,14 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const value = t(el.getAttribute('data-i18n'));
         if (value) el.innerHTML = value;
+      });
+      document.querySelectorAll('[data-i18n-src]').forEach(el => {
+        const src = t(el.getAttribute('data-i18n-src'));
+        if (src) el.setAttribute('src', src);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const alt = t(el.getAttribute('data-i18n-alt'));
+        if (alt) el.setAttribute('alt', alt);
       });
       document.querySelectorAll('[data-i18n-href]').forEach(el => {
         const href = t(el.getAttribute('data-i18n-href'));
