@@ -12,11 +12,14 @@
   <meta property="og:title" content="Pomi: Timer Pomodoro e App para Estudar Junto | PomiFocus" />
   <meta property="og:description" content="O Pomi é um app de timer Pomodoro gratuito: cada sessão de foco de 25 minutos vira uma planta no seu jardim de pixels. Estude junto com amigos em salas ao vivo. Sem anúncios." />
   <meta property="og:url" content="https://pomifocus.com/pt/" />
-  <meta property="og:image" content="https://play-lh.googleusercontent.com/WaWFwXR226D_Io_QAYJtJhSvobvVXbsYmC8AEDGRghM6rWmKqVafH-0lv7LazRdnB2Cbn-OiwHuM6Y1K05TnFQ=s512" />
+  <meta property="og:image" content="https://pomifocus.com/assets/og-default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:locale:alternate" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pomifocus.com/assets/og-default.png" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://pomifocus.com/pt/" />
   <link rel="alternate" hreflang="tr" href="https://pomifocus.com/" />
@@ -62,7 +65,7 @@
         "url": "https://pomifocus.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://play-lh.googleusercontent.com/WaWFwXR226D_Io_QAYJtJhSvobvVXbsYmC8AEDGRghM6rWmKqVafH-0lv7LazRdnB2Cbn-OiwHuM6Y1K05TnFQ=s512",
+          "url": "https://pomifocus.com/assets/pomi-logo-512.png",
           "width": 512,
           "height": 512
         },
@@ -113,7 +116,7 @@
         "applicationSubCategory": "Pomodoro zamanlayıcı",
         "operatingSystem": "iOS 15.0 veya üzeri, Android",
         "availableOnDevice": "iPhone, iPad, Android telefon",
-        "image": "https://play-lh.googleusercontent.com/WaWFwXR226D_Io_QAYJtJhSvobvVXbsYmC8AEDGRghM6rWmKqVafH-0lv7LazRdnB2Cbn-OiwHuM6Y1K05TnFQ=s512",
+        "image": "https://pomifocus.com/assets/pomi-logo-512.png",
         "installUrl": [
           "https://apps.apple.com/tr/app/id6784132034",
           "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi"
@@ -157,7 +160,10 @@
     ]
   }
   </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' rx='3' fill='%23FBF4E4'/><rect x='7' y='2' width='2' height='2' fill='%2346C39A'/><rect x='5' y='3' width='6' height='2' fill='%2346C39A'/><rect x='3' y='5' width='10' height='8' fill='%2327223D'/><rect x='4' y='6' width='8' height='6' fill='%23E8455B'/><rect x='5' y='7' width='2' height='1' fill='%23FF7A8C'/><rect x='6' y='9' width='1' height='1' fill='%2327223D'/><rect x='9' y='9' width='1' height='1' fill='%2327223D'/></svg>" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -386,20 +392,6 @@
       margin-top: 0.4rem; line-height: 1;
     }
     .fc-state { text-align: center; color: var(--ink-soft); font-size: 0.9rem; min-height: 1.4em; }
-    .fc-people {
-      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-      margin-top: 0.85rem; font-size: 0.86rem; color: var(--ink-soft);
-    }
-    .fc-people b { color: var(--ink); font-weight: 700; }
-    .fc-avatars { display: inline-flex; }
-    .fc-avatars span {
-      width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
-      background: var(--cream); border: 2px solid var(--paper);
-      display: inline-grid; place-items: center; margin-left: -9px;
-      box-shadow: 0 2px 6px -3px rgba(39, 34, 61, 0.5);
-    }
-    .fc-avatars span:first-child { margin-left: 0; }
-    
     .fc-garden {
       margin-top: 0.85rem; height: 84px; border-radius: 14px;
       background: linear-gradient(180deg, #F6EBD3 0%, #EFDFC0 100%);
@@ -726,10 +718,6 @@
           <div class="fc-ring"><svg viewBox="0 0 32 32" id="ringSvg" shape-rendering="crispEdges" aria-hidden="true"></svg></div>
           <p class="fc-clock" id="clock" aria-live="off">25:00</p>
           <p class="fc-state" id="state" data-i18n="stateFocus">Em foco…</p>
-          <div class="fc-people">
-            <span class="fc-avatars" id="peopleAvatars" aria-hidden="true"></span>
-            <span id="peopleText"></span>
-          </div>
           <div class="fc-garden" id="garden" aria-hidden="true"></div>
           <div class="fc-foot">
             <span data-i18n="gardenLabel">Seu jardim</span>
@@ -928,12 +916,12 @@
           <p class="kicker" data-i18n="legalKicker">Documentos</p>
         </div>
         <div class="legal" data-reveal>
-          <a href="../privacy.html">
+          <a href="/pt/privacidade.html" data-i18n-href="privacyHref">
             <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
             <span data-i18n="privacy">Política de Privacidade</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a href="../terms.html">
+          <a href="/pt/termos.html" data-i18n-href="termsHref">
             <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2.5h5L12 5.5v8H4z"/><path d="M6 8h4M6 10.5h4"/></svg></span>
             <span data-i18n="terms">Termos de Uso</span>
             <span class="arrow" aria-hidden="true">→</span>
@@ -952,8 +940,8 @@
     <div class="wrap">
       <span data-i18n="copyright">© 2026 Pomi (PomiFocus) — desenvolvido por Yakup Selim Uçar · Konya, Turquia</span>
       <span class="fl">
-        <a href="../privacy.html" data-i18n="privacyShort">Privacidade</a>
-        <a href="../terms.html" data-i18n="termsShort">Termos</a>
+        <a href="/pt/privacidade.html" data-i18n="privacyShort" data-i18n-href="privacyHref">Privacidade</a>
+        <a href="/pt/termos.html" data-i18n="termsShort" data-i18n-href="termsHref">Termos</a>
         <a href="../support.html" data-i18n="supportShort">Suporte</a>
         <a href="/blog/pt.html" data-i18n="blogShort" data-i18n-href="blogHref">Blog</a>
         <a href="/timer-pomodoro/" data-i18n="timerShort" data-i18n-href="timerHref">Timer Pomodoro</a>
@@ -982,9 +970,6 @@
       }
     };
 
-    /* Odak kartındaki "birlikte çalışan kişi" sayısı. Sabit bir değer;
-       gerçek veriye bağlamak istersen burayı güncelle. */
-    const FOCUS_PEOPLE = 1240;
 
     /* ── 2) Piksel çizim yardımcıları (uygulamanın 16'lık sprite ızgarası) ── */
     const C = {
@@ -1564,7 +1549,6 @@
     }
 
     /* Avatar için gövdeye yakın kırpma (yüz ortada kalsın) */
-    const plantAvatarSVG = (id, size) => plantSVG(id, size, 'ripe', '4 6 16 16');
 
     /* ── 3) Marka işareti ── */
     document.getElementById('brandMark').innerHTML =
@@ -1916,14 +1900,6 @@
       collectionEl.appendChild(cell);
     });
 
-    /* ── Birlikte odaklananlar: küçük bitki avatarları ── */
-    const peopleAvatars = document.getElementById('peopleAvatars');
-    const peopleText = document.getElementById('peopleText');
-    ['tomato', 'sunflower', 'lavender', 'pine'].forEach(id => {
-      const dot = document.createElement('span');
-      dot.innerHTML = plantAvatarSVG(id, 28);
-      peopleAvatars.appendChild(dot);
-    });
 
     /* ── 9) Çeviriler ── */
     const translations = {
@@ -1969,7 +1945,6 @@
         mapL3: 'Sezon sonunda en çok bölgeyi tutan şehir kazanır',
         mapHint: 'Bir şehre dokun',
         mapCity: '{city} · {rank}. sıra · {regions} bölge · {defenders} savunucu',
-        people: 'şu anda <b>{n} kişi</b> Pomi\'de odakta',
         mapS1b: '81', mapS1: 'şehir yarışıyor',
         mapS2b: '7 gün', mapS2: 'süren sezonlar',
         mapS3b: '1 seans', mapS3: 'fark yaratmak için yeter',
@@ -1984,7 +1959,7 @@
         privacyShort: 'Gizlilik', termsShort: 'Şartlar', supportShort: 'Destek', blogShort: 'Blog', makerShort: 'Yapımcı',
         exploreKicker: 'Hemen dene', exploreTimer: 'Online Pomodoro sayacı', exploreLibrary: 'Online kütüphane: birlikte ders çalış', exploreGuide: 'Pomodoro tekniği nedir?',
         timerShort: 'Pomodoro sayacı', libraryShort: 'Online kütüphane',
-        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', guideHref: '/blog/pomodoro-teknigi-nedir.html', blogHref: '/blog/',
+        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', guideHref: '/blog/pomodoro-teknigi-nedir.html', blogHref: '/blog/', privacyHref: '/privacy.html', termsHref: '/terms.html',
         copyright: '© 2026 Pomi (PomiFocus) — Yakup Selim Uçar tarafından geliştirildi · Konya, Türkiye',
         plants: {
           tomato: 'Domates', straw: 'Çilek', cactus: 'Kaktüs', corn: 'Mısır', carrot: 'Havuç',
@@ -2034,7 +2009,6 @@
         mapL3: 'The city holding the most regions wins the season',
         mapHint: 'Tap a city',
         mapCity: '{city} · rank {rank} · {regions} regions · {defenders} defenders',
-        people: '<b>{n} people</b> are focusing on Pomi right now',
         mapS1b: '81', mapS1: 'cities competing',
         mapS2b: '7 days', mapS2: 'per season',
         mapS3b: '1 session', mapS3: 'is enough to matter',
@@ -2049,7 +2023,7 @@
         privacyShort: 'Privacy', termsShort: 'Terms', supportShort: 'Support', blogShort: 'Blog', makerShort: 'Maker',
         exploreKicker: 'Try it now', exploreTimer: 'Free online Pomodoro timer', exploreLibrary: 'Study together online', exploreGuide: 'What is the Pomodoro Technique?',
         timerShort: 'Pomodoro timer', libraryShort: 'Study together',
-        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html', blogHref: '/blog/en.html',
+        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html', blogHref: '/blog/en.html', privacyHref: '/privacy.html', termsHref: '/terms.html',
         copyright: '© 2026 Pomi (PomiFocus) — developed by Yakup Selim Uçar · Konya, Türkiye',
         plants: {
           tomato: 'Tomato', straw: 'Strawberry', cactus: 'Cactus', corn: 'Corn', carrot: 'Carrot',
@@ -2099,7 +2073,6 @@
         mapL3: 'No fim da temporada, vence o estado que dominar mais regiões',
         mapHint: 'Toque em um estado',
         mapCity: '{city} · {rank}º lugar · {regions} regiões · {defenders} defensores',
-        people: 'agora, <b>{n} pessoas</b> estão focando no Pomi',
         mapS1b: '27', mapS1: 'estados na disputa',
         mapS2b: '7 dias', mapS2: 'por temporada',
         mapS3b: '1 sessão', mapS3: 'já faz diferença',
@@ -2114,7 +2087,7 @@
         privacyShort: 'Privacidade', termsShort: 'Termos', supportShort: 'Suporte', blogShort: 'Blog', makerShort: 'Criador',
         exploreKicker: 'Experimente agora', exploreTimer: 'Timer Pomodoro online grátis', exploreLibrary: 'Estudar junto online', exploreGuide: 'O que é a Técnica Pomodoro?',
         timerShort: 'Timer Pomodoro', libraryShort: 'Estudar junto',
-        timerHref: '/timer-pomodoro/', libraryHref: '/estudar-junto/', guideHref: '/blog/o-que-e-a-tecnica-pomodoro.html', blogHref: '/blog/pt.html',
+        timerHref: '/timer-pomodoro/', libraryHref: '/estudar-junto/', guideHref: '/blog/o-que-e-a-tecnica-pomodoro.html', blogHref: '/blog/pt.html', privacyHref: '/pt/privacidade.html', termsHref: '/pt/termos.html',
         copyright: '© 2026 Pomi (PomiFocus) — desenvolvido por Yakup Selim Uçar · Konya, Turquia',
         plants: {
           tomato: 'Tomate', straw: 'Morango', cactus: 'Cacto', corn: 'Milho', carrot: 'Cenoura',
@@ -2159,7 +2132,6 @@
       document.querySelectorAll('[data-plant]').forEach(el => {
         el.textContent = translations[lang].plants[el.getAttribute('data-plant')] || '';
       });
-      peopleText.innerHTML = t('people').replace('{n}', FOCUS_PEOPLE.toLocaleString(NUMBER_LOCALE[lang]));
       if (window.repaintWarMap) window.repaintWarMap();
       document.querySelectorAll('.lang-btn').forEach(btn =>
         btn.classList.toggle('active', btn.getAttribute('data-lang') === lang));

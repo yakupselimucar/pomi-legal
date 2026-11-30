@@ -29,7 +29,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT = os.path.join(ROOT, "blog")
 SITE = "https://pomifocus.com/"
 BLOG = SITE + "blog/"
-LOGO = "https://play-lh.googleusercontent.com/WaWFwXR226D_Io_QAYJtJhSvobvVXbsYmC8AEDGRghM6rWmKqVafH-0lv7LazRdnB2Cbn-OiwHuM6Y1K05TnFQ=s512"
+LOGO = SITE + "assets/pomi-logo-512.png"          # schema logosu (kendi alan adımızda, kalıcı)
+OG_IMAGE = SITE + "assets/og-default.png"         # 1200x630 paylaşım görseli (og:image, twitter:image, BlogPosting.image)
 IOS = "https://apps.apple.com/tr/app/id6784132034"
 ANDROID = "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi"
 RELATED_MAX = 3
@@ -46,8 +47,11 @@ STORES = {"tr": (IOS, ANDROID), "en": (IOS, ANDROID), "pt": (IOS_PT, ANDROID_PT)
 HOME_REL = {"tr": "../", "en": "../en/", "pt": "../pt/"}   # blog/ ve açılış sayfalarından bakınca
 BLOG_FILE = {"tr": "", "en": "en.html", "pt": "pt.html"}
 
-# Ana sayfa (index.html) ile birebir aynı favicon.
-FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' rx='3' fill='%23FBF4E4'/><rect x='7' y='2' width='2' height='2' fill='%2346C39A'/><rect x='5' y='3' width='6' height='2' fill='%2346C39A'/><rect x='3' y='5' width='10' height='8' fill='%2327223D'/><rect x='4' y='6' width='8' height='6' fill='%23E8455B'/><rect x='5' y='7' width='2' height='1' fill='%23FF7A8C'/><rect x='6' y='9' width='1' height='1' fill='%2327223D'/><rect x='9' y='9' width='1' height='1' fill='%2327223D'/></svg>"
+# Google arama sonucundaki favicon taranabilir bir dosya URL'si ister; data: URI olmaz.
+FAVICON_LINKS = ('  <link rel="icon" href="/favicon.ico" sizes="48x48" />\n'
+                 '  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />\n'
+                 '  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n'
+                 '  <link rel="manifest" href="/site.webmanifest" />')
 
 T = {
   "tr": dict(skip="İçeriğe geç", home="Ana sayfa", blog="Blog", support="Destek", get="İndir",
@@ -211,10 +215,13 @@ def head_common(title, desc, url, lang, extra="", base=""):
   <meta property="og:title" content="{html.escape(title)}" />
   <meta property="og:description" content="{html.escape(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{LOGO}" />
+  <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="{OG_LOCALE[lang]}" />
-  <meta name="twitter:card" content="summary" />
-{extra}  <link rel="icon" href="{FAVICON}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{OG_IMAGE}" />
+{extra}{FAVICON_LINKS}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -263,7 +270,7 @@ def post_page(p, all_posts):
          "datePublished": p["date"], "dateModified": p.get("modified", p["date"]),
          "author": {"@id": SITE + "#founder"},
          "publisher": {"@id": SITE + "#organization"},
-         "image": LOGO,
+         "image": OG_IMAGE,
          "isPartOf": {"@id": BLOG + "#blog"},
          "about": {"@id": SITE + "#app"},
          "keywords": p["keywords"],
@@ -431,6 +438,9 @@ def feed(all_posts):
 """
 
 STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23"), ("about.html", "2026-10-22"), ("support.html", "2026-10-22"), ("privacy.html", "2026-10-22"), ("terms.html", "2026-10-22")]
+# Elle yazılmış, dizine açık hukuki sayfalar (noindex olanlar bilerek yok: indir, oda, dogrula, sifre, arkadas)
+STATIC_PAGES += [("pt/privacidade.html", "2026-11-03"), ("pt/termos.html", "2026-11-03"), ("pt/pais.html", "2026-11-03")]
+STATIC_PAGES += [(f"{l}/{n}.html", "2026-11-26") for l in ("de", "id", "sq", "es", "fr", "ar") for n in ("privacy", "terms")]
 STATIC_PAGES += [(q["slug"] + "/", q["modified"]) for q in landing_content.PAGES]
 
 def sitemap(all_posts):

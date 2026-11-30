@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayfa bulunamadı — Pomi</title>
+  <meta name="description" content="Aradığın sayfa bulunamadı. Pomi ana sayfasına, blog yazılarına veya pomodoro sayacına dönebilirsin." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#FDFAF2" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FDFAF2;
+      --paper: #FFFFFF;
+      --ink: #27223D;
+      --ink-soft: #5A5470;
+      --tomato: #E8455B;
+      --leaf: #167A5F; --btn: #C8283E; --btn-text: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --cream: #1C1830; --paper: #272240; --ink: #F5EFE0; --ink-soft: #B9B2CC; --tomato: #FF7A8C; --leaf: #46C39A; --btn: #FF7A8C; --btn-text: #27223D; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+      background: var(--cream); color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.55;
+    }
+    main {
+      width: min(100%, 560px); text-align: center; background: var(--paper);
+      border: 2px solid var(--ink); border-radius: 18px; padding: 2.2rem 1.6rem 2rem;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .code {
+      font-family: 'Pixelify Sans', ui-monospace, monospace; font-weight: 700;
+      font-size: clamp(4rem, 18vw, 6.5rem); line-height: 1; margin: 0; color: var(--tomato);
+      letter-spacing: 0.02em;
+    }
+    h1 { font-family: 'Pixelify Sans', ui-monospace, monospace; font-size: 1.6rem; margin: 0.6rem 0 0.4rem; }
+    p { margin: 0.3rem 0; color: var(--ink-soft); }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.4rem; }
+    .links a {
+      min-height: 48px; display: inline-flex; align-items: center; padding: 0 1.1rem;
+      border: 2px solid var(--ink); border-radius: 12px; background: var(--cream);
+      color: var(--ink); font-weight: 700; text-decoration: none;
+    }
+    .links a.primary { background: var(--btn); color: var(--btn-text); }
+    .links a:hover, .links a:focus-visible { transform: translateY(-2px); outline: 3px solid var(--leaf); outline-offset: 2px; }
+    .alt { margin-top: 1.4rem; font-size: 0.9rem; }
+    .alt a { color: var(--leaf); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Bu sayfa bahçede yok</h1>
+    <p>Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <nav class="links" aria-label="Önerilen sayfalar">
+      <a class="primary" href="/">Ana sayfa</a>
+      <a href="/pomodoro-sayaci/">Pomodoro sayacı</a>
+      <a href="/online-kutuphane/">Online kütüphane</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <p class="alt">
+      <a href="/en/">English</a> ·
+      <a href="/pt/">Português</a>
+    </p>
+  </main>
+</body>
+</html>
