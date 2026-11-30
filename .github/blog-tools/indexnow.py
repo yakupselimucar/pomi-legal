@@ -16,9 +16,8 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 HOST = "pomifocus.com"
@@ -58,17 +57,17 @@ def main(argv: list[str]) -> int:
     if dry:
         print(f"[dry-run] {len(urls)} URL, anahtar {key[:6]}…")
         return 0
-    req = urllib.request.Request(
-        ENDPOINT,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json; charset=utf-8"},
-        method="POST",
+    # macOS'taki Python'un kendi sertifika deposu olmadığından TLS doğrulaması
+    # başarısız olur; doğrulamayı kapatmak yerine sistemin curl'ünü kullanırız.
+    proc = subprocess.run(
+        ["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
+         "-H", "Content-Type: application/json; charset=utf-8",
+         "--data-binary", "@-", "--max-time", "30", ENDPOINT],
+        input=json.dumps(payload), capture_output=True, text=True,
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            code = resp.status
-    except urllib.error.HTTPError as e:
-        code = e.code
+    code = int(proc.stdout) if proc.stdout.strip().isdigit() else 0
+    if code == 0:
+        print(proc.stderr.strip(), file=sys.stderr)
     # 200 = alındı, 202 = alındı (anahtar doğrulaması bekliyor). Diğerleri hata.
     ok = code in (200, 202)
     print(f"IndexNow: {len(urls)} URL → HTTP {code} {'✓' if ok else '✗'}")
