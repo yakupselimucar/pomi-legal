@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politika e Privatësisë — Pomi</title>
+  <meta name="description" content="Politika e Privatësisë e Pomi: çfarë të dhënash mblidhen, pse, me kë ndahen dhe si ushtroni të drejtat tuaja sipas Ligjit nr. 124/2024 për mbrojtjen e të dhënave personale." />
+  <link rel="canonical" href="https://pomifocus.com/sq/privacy.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/privacy.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://pomifocus.com/pt/privacidade.html" />
+  <link rel="alternate" hreflang="de" href="https://pomifocus.com/de/privacy.html" />
+  <link rel="alternate" hreflang="id" href="https://pomifocus.com/id/privacy.html" />
+  <link rel="alternate" hreflang="sq" href="https://pomifocus.com/sq/privacy.html" />
+  <link rel="alternate" hreflang="es" href="https://pomifocus.com/es/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://pomifocus.com/fr/privacy.html" />
+  <link rel="alternate" hreflang="ar" href="https://pomifocus.com/ar/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-right: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-left: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+      .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pomi" />
+  <meta property="og:title" content="Politika e Privatësisë — Pomi" />
+  <meta property="og:description" content="Politika e Privatësisë e Pomi: çfarë të dhënash mblidhen, pse, me kë ndahen dhe si ushtroni të drejtat tuaja sipas Ligjit nr. 124/2024 për mbrojtjen e të dhënave personale." />
+  <meta property="og:url" content="https://pomifocus.com/sq/privacy.html" />
+  <meta property="og:image" content="https://pomifocus.com/assets/og-default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sq_AL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pomifocus.com/assets/og-default.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="Seksionet">
+        <a href="../#how">Si funksionon</a>
+        <a href="../#features">Veçoritë</a>
+        <a href="../#conquest">Pushtimi</a>
+        <a href="../#collection">Koleksioni</a>
+        <a href="../blog/en.html">Blog</a>
+        <a href="../about.html?lang=sq">Krijuesi</a>
+        <a href="../support.html?lang=sq">Mbështetja</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Gjuha / Language">
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){};location.href='../privacy.html?lang=tr'">TR</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){};location.href='../privacy.html?lang=en'">EN</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){};location.href='../privacy.html?lang=pt'">PT</button>
+        <button class="lang-btn active" type="button" aria-current="true">SQ</button>
+      </div>
+      <a class="btn-get" href="../#get">Shkarko aplikacionin</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>Politika e Privatësisë</h1>
+      <div class="updated">Përditësimi i fundit · 26 nëntor 2026</div>
+    </header>
+
+    <p class="lead">Kjo politikë shpjegon, me gjuhë të thjeshtë, cilat të dhëna personale mbledh aplikacioni <strong>Pomi</strong> (Pomodoro me kopsht në pixel art, biseda dhe dhoma studimi live, renditje dhe Luftërat e Rajoneve), pse i mbledh, me kë i ndan dhe si mund të ushtroni të drejtat tuaja sipas <strong>Ligjit nr. 124/2024 «Për mbrojtjen e të dhënave personale»</strong>.</p>
+
+    <section>
+      <h2><span class="num">1</span><span>Të dhënat që mbledhim</span></h2>
+      <p>Pomi mund të mbledhë të dhënat e mëposhtme:</p>
+      <ul>
+        <li>Adresa e e-mailit për krijimin e llogarisë dhe hyrjen</li>
+        <li>Të dhënat e hyrjes me Apple ose Google (OAuth) — kur hyni me Google, kërkojmë vetëm <strong>emrin, adresën e e-mailit dhe fotografinë e profilit</strong>; nuk hyjmë në asnjë tjetër të dhënë të Google-it</li>
+        <li>Të dhënat e përparimit brenda aplikacionit (seancat e fokusit dhe kohëzgjatja, gjendja e kopshtit, monedhat brenda aplikacionit)</li>
+        <li>Emri juaj i përdoruesit dhe qyteti ose rajoni që zgjidhni — të dukshme për përdoruesit e tjerë në renditje, dhoma dhe Luftërat e Rajoneve</li>
+        <li>Përmbajtjet e bisedës së dhomës: mesazhet, fotografitë, përgjigjet dhe reagimet që dërgoni; ankesat që bëni dhe përdoruesit që bllokoni</li>
+        <li>Regjistrat e sigurisë së komunitetit: data kur pranuat Rregullat e Komunitetit, ankesat për llogarinë tuaj, kohëzgjatja dhe arsyeja e bllokimit, nëse ka, dhe regjistrat e largimit nga dhoma (shih pikën 6)</li>
+        <li>Të dhënat e verifikimit të blerjes (përmes App Store ose Google Play)</li>
+        <li>Të dhëna përdorimi dhe teknike: ngjarjet brenda aplikacionit (p.sh. hapja e ekraneve, përfundimi i seancave), modeli i pajisjes, sistemi operativ dhe versioni i aplikacionit, raportet e rrëzimeve, shenja e njoftimeve dhe, në Android, ID-ja e reklamave (<strong>vetëm për analizë</strong>; aplikacioni nuk shfaq reklama)</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>Si i përdorim informacionet</span></h2>
+      <p>Informacionet e mbledhura përdoren vetëm për qëllimet e mëposhtme:</p>
+      <ul>
+        <li>Për të krijuar dhe menaxhuar llogarinë tuaj</li>
+        <li>Për të sinkronizuar përparimin tuaj ndërmjet pajisjeve</li>
+        <li>Për të funksionuar dhomat e grupit, renditjet, bisedën e dhomës dhe njoftimet</li>
+        <li>Për të mbajtur komunitetin të sigurt: filtrimin e përmbajtjes së papërshtatshme, shqyrtimin e ankesave dhe kufizimin e llogarive që shkelin rregullat</li>
+        <li>Për të verifikuar abonimin tuaj Pro</li>
+        <li>Për të përmirësuar performancën e aplikacionit dhe për të korrigjuar gabimet</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>Ndarja e të dhënave</span></h2>
+      <p>Të dhënat tuaja personale <strong>nuk shiten kurrë dhe nuk jepen me qira</strong> te palët e treta. Ndahen vetëm me ofruesit e mëposhtëm të shërbimeve, në masën e nevojshme për të ofruar shërbimin:</p>
+      <ul>
+        <li><strong>Supabase</strong> — ruajtje e sigurt e të dhënave, autentikim dhe biseda e dhomave</li>
+        <li><strong>Google Firebase</strong> — statistika përdorimi (Analytics), raporte rrëzimesh (Crashlytics) dhe dërgim njoftimesh (Cloud Messaging)</li>
+        <li><strong>Adapty</strong> — verifikimi i gjendjes së abonimit</li>
+        <li><strong>Apple App Store dhe Google Play</strong> — transaksionet e blerjes</li>
+        <li><strong>Telegram</strong> — vetëm një njoftim «ankesë e re» për administratorin e Pomi; ky njoftim <strong>nuk përmban</strong> përmbajtjen e mesazhit, emrat e përdoruesve ose ndonjë identifikues</li>
+        <li><strong>Cloudflare</strong> — ruajtja e fotografive të dërguara në bisedën e dhomës (R2)</li>
+        <li><strong>OpenAI</strong> — kontroll automatik i përmbajtjes së papërshtatshme në fotografitë e dërguara në bisedën e dhomës (vetëm fotografia; nuk dërgohet asnjë emër përdoruesi, llogari ose informacion dhome)</li>
+      </ul>
+      <p>Për shkak të natyrës së këtyre veçorive, emri juaj i përdoruesit, statistikat tuaja të fokusit dhe mesazhet e bisedës së dhomës janë të dukshme për përdoruesit e tjerë që marrin pjesë. Serverët e ofruesve të shërbimit mund të ndodhen jashtë vendit; transferimet bëhen me lidhje të enkriptuara. Të dhënat mund t'u jepen autoriteteve kompetente kur ligji e kërkon.</p>
+
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>Siguria e të dhënave</span></h2>
+      <p>Të gjitha të dhënat transmetohen me lidhje të enkriptuara (HTTPS/TLS) dhe ruhen në serverë të sigurt. Fjalëkalimet tuaja nuk ruhen kurrë në tekst të thjeshtë.</p>
+      <p>Në rast të një shkeljeje të të dhënave personale që rrezikon të drejtat dhe liritë tuaja, do ta njoftojmë autoritetin mbikëqyrës (IDP) brenda 72 orësh nga momenti kur e kemi vërejtur, dhe, kur kërkohet, edhe ju.</p>
+
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>Ndarja në rrjetet sociale</span></h2>
+      <p>Kur përdorni veçorinë e ndarjes së aplikacionit:</p>
+      <ul>
+        <li>Përmbajtja e krijuar (imazh/tekst) i kalon drejtpërdrejt, përmes menysë së ndarjes të pajisjes suaj, aplikacionit të rrjetit social që zgjidhni (Threads, Instagram, X, TikTok etj.); Pomi nuk mbledh dhe nuk ruan asnjë të dhënë në serverët e veta gjatë kësaj ndarjeje</li>
+        <li>Informacionet që mund të shfaqen në pamjet e ekranit të ndara (emri i përdoruesit, statistikat, kodet e ftesës ose të dhomës etj.) janë plotësisht nën kontrollin tuaj; ju rekomandojmë të shqyrtoni përmbajtjen përpara se ta ndani</li>
+        <li>Mund të përdorim për promovim përmbajtjen që ndani publikisht për Pomi në rrjetet sociale; rregullat dhe licenca për këtë përshkruhen te seksioni «Përmbajtja e përdoruesit dhe ndarja në rrjetet sociale» i Kushteve të Përdorimit</li>
+        <li>Platformat e rrjeteve sociale të palëve të treta u nënshtrohen politikave të tyre të privatësisë. Pomi nuk mban përgjegjësi për praktikat e tyre të përpunimit të të dhënave</li>
+        <li>Në pamjet e aplikacionit të përdorura në materialet promocionale, informacionet që mund t'ju identifikojnë — emri i përdoruesit, e-maili, kodi i dhomës ose i ftesës etj. — <strong>errësohen, shkurtohen ose zëvendësohen me të dhëna shembull (demo)</strong>. Prandaj ky përdorim nuk përbën përpunim të të dhënave personale dhe nuk kërkon pëlqimin tuaj të veçantë</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>Biseda e dhomës dhe siguria e komunitetit</span></h2>
+      <p>Biseda e dhomës është e hapur vetëm për anëtarët e dhomës ku keni hyrë. Për të mbajtur komunitetin të sigurt, të dhënat tuaja trajtohen si më poshtë:</p>
+      <ul>
+        <li>Mesazhet, reagimet dhe emri juaj i përdoruesit janë të dukshme vetëm për anëtarët e asaj dhome; anëtari që largohet nga një dhomë nuk e sheh më historikun e bisedës</li>
+        <li>Mesazhet kalojnë nëpër një filtër automatik fjalësh në serverët tanë përpara dërgimit; mesazhet me gjuhë të papërshtatshme nuk dorëzohen. Përmbajtja e mesazheve me tekst nuk analizohet me inteligjencë artificiale. Fotografitë, nga ana tjetër, kalojnë nëpër një kontroll automatik imazhi përpara publikimit (shih më poshtë)</li>
+        <li>Kur raportoni një mesazh, një kopje e mesazhit të raportuar ruhet bashkë me raportin dhe shqyrtohet nga <strong>administratorët e Pomi</strong>. Për të vendosur drejt, administratori mund të shohë edhe bisedën para dhe pas mesazhit. Identiteti i atij që raporton nuk u ndahet personave të raportuar; pronarët e dhomave nuk i shohin raportet</li>
+        <li>Regjistrojmë datën kur pranoni Rregullat e Komunitetit, përdoruesit që bllokoni, vendimet e bllokimit për llogarinë tuaj (kohëzgjatja dhe arsyeja) dhe largimet nga dhoma të kryera nga pronari i dhomës. Arsyeja e bllokimit u shfaqet juve në aplikacion</li>
+        <li>Afatet e ruajtjes: mesazhet dhe reagimet e bisedës <strong>30 ditë</strong>, regjistrat e raportimeve <strong>90 ditë</strong>, regjistrat e largimit nga dhoma <strong>2 ditë</strong>, regjistrat e veprimeve të administratorëve <strong>1 vit</strong>. Regjistri i bllokimit mbahet për aq kohë sa zgjat bllokimi dhe llogaria juaj ekziston</li>
+        <li>Kur fshini llogarinë tuaj, mesazhet, reagimet dhe regjistrat e komunitetit tuaj fshihen. Kopjet e mesazheve në raportet e bëra për ju mund të mbahen, pa lidhje me llogarinë tuaj, deri në përfundim të afatit 90-ditor; kjo është e nevojshme për të hetuar keqpërdorimet</li>
+        <li>Njoftimet e raportimit për administratorin (Telegram) nuk përmbajnë përmbajtjen e mesazhit, emrat e përdoruesve ose identifikues; shqyrtimi bëhet vetëm në një panel administrativ të autorizuar, të mbrojtur me verifikim në dy faktorë</li>
+        <li>Fotografitë që dërgoni në bisedë rikodohen në pajisjen tuaj; vendndodhja (GPS) dhe të dhënat e tjera EXIF hiqen para se të arrijnë te serverët tanë. Përpara publikimit, fotografia dërgohet te <strong>OpenAI</strong> (SHBA) për kontroll automatik të përmbajtjes së papërshtatshme. Një fotografi e konsideruar e papërshtatshme nuk ruhet dhe nuk dorëzohet. Ky kontroll përdoret vetëm për të vendosur nëse fotografia publikohet; nuk merret asnjë masë automatike kundër llogarisë suaj, dhe OpenAI nuk i përdor të dhënat e API-t për trajnimin e modeleve të veta. Nëse shërbimi i kontrollit nuk është në dispozicion, fotografia mund të publikohet pa kontroll; raportimet dhe shqyrtimi nga administratorët vlejnë në çdo rast. Fotografitë fshihen automatikisht pas <strong>7 ditësh</strong>; një fotografi e hequr pas raportimit mbetet e padukshme për <strong>30 ditë</strong> për shqyrtim dhe më pas fshihet</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>Afati i ruajtjes së të dhënave</span></h2>
+      <p>Të dhënat tuaja mbahen për aq kohë sa llogaria juaj është aktive. Kur fshini llogarinë, të dhënat tuaja personale fshihen përfundimisht brenda <strong>30 ditësh</strong>; afatet për bisedën e dhomës dhe për regjistrat e sigurisë së komunitetit përshkruhen në pikën 6. Kërkesat për fshirje trajtohen brenda të njëjtit afat.</p>
+
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>Bazat ligjore të përpunimit</span></h2>
+      <p>Ligji nr. 124/2024 kërkon një bazë ligjore për çdo përpunim të të dhënave personale. Te Pomi përdoren bazat e mëposhtme:</p>
+      <ul>
+        <li><strong>Pëlqimi</strong>: kur e kërkojmë në mënyrë të shprehur, si për dërgimin e fotografive në bisedën e dhomës (që i nënshtrohen kontrollit automatik të imazhit) dhe për lejet e sistemit, si njoftimet ose qasja te galeria dhe kamera. Mund ta tërhiqni pëlqimin kur të dëshironi. Nëse nuk jepni pëlqimin, veçoria përkatëse (p.sh. dërgimi i fotografive në bisedë) nuk është e disponueshme, ndërsa pjesa tjetër e aplikacionit vazhdon të funksionojë</li>
+        <li><strong>Ekzekutimi i kontratës</strong>: krijimi dhe mbajtja e llogarisë suaj, sinkronizimi i përparimit, funksionimi i dhomave, renditjeve dhe bisedës, si dhe verifikimi i blerjeve dhe i abonimit Pro</li>
+        <li><strong>Interesi legjitim</strong>: siguria dhe moderimi i komunitetit, parandalimi i mashtrimeve dhe i manipulimit të renditjeve, statistikat e përdorimit dhe raportet e rrëzimeve për të përmirësuar aplikacionin. E konsiderojmë këtë përdorim të pritshëm dhe me ndikim të ulët në privatësinë tuaj; mund ta kundërshtoni në çdo kohë (shih pikën 11)</li>
+        <li><strong>Detyrim ligjor</strong>: kur një ligj ose një autoritet kompetent e kërkon</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>Transferimi ndërkombëtar i të dhënave</span></h2>
+      <p>Të dhënat e llogarisë dhe të aplikacionit ruhen në serverët e Supabase në Bashkimin Evropian (Frankfurt, Gjermani). Disa nga ofruesit e shërbimeve të listuar te pika 3 — si Google (Firebase), Adapty, Cloudflare, OpenAI dhe Telegram — mund të përpunojnë të dhëna në vende të tjera, përfshirë Turqinë dhe Shtetet e Bashkuara.</p>
+      <p>Kur nuk ekziston vendim i përshtatshmërisë për vendin përkatës, transferimet bazohen në garanci të përshtatshme (si klauzolat kontraktuale standarde), në pëlqimin tuaj ose në një bazë tjetër të parashikuar nga ligji, veçanërisht kur transferimi është i nevojshëm për të ofruar shërbimin që përdorni. Lidhjet janë të enkriptuara dhe transferimi kufizohet në minimumin e nevojshëm për secilin qëllim.</p>
+
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>Fëmijët dhe të miturit</span></h2>
+      <ul>
+        <li>Pomi nuk është i destinuar për fëmijë nën 13 vjeç dhe nuk mbledh me vetëdije të dhëna personale nga fëmijët. Nëse vihet re një rast i tillë, llogaria dhe të dhënat përkatëse fshihen menjëherë</li>
+        <li>Për personat nën 18 vjeç, përpunimi i të dhënave bazohet në pëlqimin e prindit ose kujdestarit ligjor dhe i nënshtrohet mbrojtjes shtesë. Prindërit dhe kujdestarët mund të na kontaktojnë për të ushtruar të drejtat e të miturit</li>
+        <li>Për llogaritë nga Shqipëria, kopshti (profili i bahçes) është si parazgjedhje i fshehur, derisa vetë përdoruesi të vendosë ta shfaqë</li>
+        <li>Të dhënat përdoren vetëm në masën e nevojshme për funksionimin e aplikacionit dhe nuk përdoren për reklama</li>
+      </ul>
+
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>Të drejtat tuaja</span></h2>
+      <p>Mund ta fshini llogarinë dhe të dhënat tuaja në çdo kohë nga cilësimet e aplikacionit. Fshirja përfundon brenda <strong>30 ditësh</strong>, duke respektuar afatet e pikës 6.</p>
+      <p>Sipas Ligjit nr. 124/2024 «Për mbrojtjen e të dhënave personale», keni të drejtë, pa pagesë:</p>
+      <ul>
+        <li>të merrni konfirmimin nëse të dhënat tuaja përpunohen dhe të keni qasje në to (e drejta e qasjes);</li>
+        <li>të kërkoni korrigjimin e të dhënave të paplota, të pasakta ose të vjetruara;</li>
+        <li>të kërkoni fshirjen e të dhënave (e drejta për t'u harruar);</li>
+        <li>të kërkoni kufizimin e përpunimit të të dhënave tuaja;</li>
+        <li>të merrni të dhënat tuaja në një format të strukturuar dhe të lexueshëm nga kompjuteri (e drejta e transferueshmërisë);</li>
+        <li>të kundërshtoni përpunimin e bazuar në interesin legjitim;</li>
+        <li>të tërhiqni pëlqimin në çdo kohë, pa cenuar ligjshmërinë e përpunimit që u krye më parë.</li>
+      </ul>
+      <p><strong>Si ta kërkoni:</strong> shkruani te adresa e pikës 12. Do t'ju përgjigjemi pa vonesë të tepërt. Për sigurinë tuaj, mund të kërkojmë informacion që konfirmon se llogaria është e juaja.</p>
+      <p><strong>Rishikimi i vendimeve automatike:</strong> kontrolli automatik i fotografive mund të pengojë publikimin e një fotografie. Nëse nuk jeni dakord, kërkoni rishqyrtimin e vendimit përmes të njëjtit kanal; një person do ta shqyrtojë rastin. E njëjta vlen edhe për apelimin e një vendimi bllokimi.</p>
+      <p>Nëse mendoni se të drejtat tuaja nuk janë respektuar, mund të paraqisni ankesë te <strong>Komisioneri për të Drejtën e Informimit dhe Mbrojtjen e të Dhënave Personale (IDP)</strong>, <a href="https://www.idp.al" rel="noopener">idp.al</a>.</p>
+
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>Kontrolluesi dhe kontakti</span></h2>
+      <p><strong>Kontrolluesi:</strong> Yakup Selim Uçar, Konya, Turqi (zhvilluesi i Pomi).</p>
+      <p><strong>Kontakti për subjektet e të dhënave dhe për çështjet e mbrojtjes së të dhënave:</strong> <a href="mailto:support@pomifocus.com">support@pomifocus.com</a></p>
+      <p>Nëse ndryshojmë në mënyrë të rëndësishme këtë politikë, do ta përditësojmë datën në krye të kësaj faqeje.</p>
+
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — zhvilluar nga Yakup Selim Uçar · Konya, Turqi</p>
+      <p>
+        <a href="mailto:support@pomifocus.com">support@pomifocus.com</a> ·
+        <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a> ·
+        <a href="https://apps.apple.com/app/id6784132034?l=sq" rel="noopener">App Store</a>
+      </p>
+      <div class="links"><a href="terms.html">Kushtet e Përdorimit →</a></div>
+    </footer>
+  </div>
+</body>
+</html>

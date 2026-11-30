@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi (UU PDP) — Pomi</title>
+  <meta name="description" content="Kebijakan privasi aplikasi Pomi sesuai UU PDP: data yang dikumpulkan, dasar hukum, pembagian data, masa retensi, perlindungan anak, dan hak Anda." />
+  <link rel="canonical" href="https://pomifocus.com/id/privacy.html" />
+  <link rel="alternate" hreflang="tr" href="https://pomifocus.com/privacy.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://pomifocus.com/pt/privacidade.html" />
+  <link rel="alternate" hreflang="de" href="https://pomifocus.com/de/privacy.html" />
+  <link rel="alternate" hreflang="id" href="https://pomifocus.com/id/privacy.html" />
+  <link rel="alternate" hreflang="sq" href="https://pomifocus.com/sq/privacy.html" />
+  <link rel="alternate" hreflang="es" href="https://pomifocus.com/es/privacy.html" />
+  <link rel="alternate" hreflang="fr" href="https://pomifocus.com/fr/privacy.html" />
+  <link rel="alternate" hreflang="ar" href="https://pomifocus.com/ar/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pomifocus.com/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E4;
+      --paper: #FFFFFF;
+      --cherry: #FF5B6E;
+      --mint: #2FB99B;
+      --sky: #4FA3E3;
+      --grape: #9B6DD6;
+      --sun: #FFC23D;
+      --peach: #F58E6F;
+      --ink: #27223D;
+      --ink-soft: #8B83A6;
+      --ink-line: rgba(39, 34, 61, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(var(--ink-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .badge .tomato { font-size: 2.75rem; line-height: 1; }
+    .badge .name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    section {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-right: 0.7rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+    section:nth-of-type(7n+1) .num { background: var(--cherry); }
+    section:nth-of-type(7n+2) .num { background: var(--mint); }
+    section:nth-of-type(7n+3) .num { background: var(--sky); }
+    section:nth-of-type(7n+4) .num { background: var(--grape); }
+    section:nth-of-type(7n+5) .num { background: var(--peach); }
+    section:nth-of-type(7n+6) .num { background: var(--sun); color: var(--ink); }
+    section:nth-of-type(7n+7) .num { background: var(--cherry); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    p, li { font-size: 0.97rem; color: var(--ink); }
+    p + p { margin-top: 0.6rem; }
+    ul + p { margin-top: 0.6rem; }
+    ul { padding-left: 0; list-style: none; margin-top: 0.6rem; }
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+    }
+    strong { font-weight: 700; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 35% no-repeat;
+      padding: 0 2px;
+    }
+    a:hover { background-size: 100% 100%; }
+
+    footer { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2.5rem; }
+    footer .links { margin-top: 0.6rem; }
+    footer a { color: var(--ink); }
+      .lead { font-size: 1.02rem; margin: 0 0 1.75rem; }
+    .highlight { background: var(--cream); border: 2px dashed var(--ink); border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+  </style>
+  <link rel="stylesheet" href="../site-nav.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pomi" />
+  <meta property="og:title" content="Kebijakan Privasi (UU PDP) — Pomi" />
+  <meta property="og:description" content="Kebijakan privasi aplikasi Pomi sesuai UU PDP: data yang dikumpulkan, dasar hukum, pembagian data, masa retensi, perlindungan anak, dan hak Anda." />
+  <meta property="og:url" content="https://pomifocus.com/id/privacy.html" />
+  <meta property="og:image" content="https://pomifocus.com/assets/og-default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pomifocus.com/assets/og-default.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pomi"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="5" width="8.03" height="1.03" fill="#27223D"/><rect x="3" y="6" width="10.03" height="1.03" fill="#27223D"/><rect x="2" y="7" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="8" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="9" width="12.03" height="1.03" fill="#27223D"/><rect x="2" y="10" width="12.03" height="1.03" fill="#27223D"/><rect x="3" y="11" width="10.03" height="1.03" fill="#27223D"/><rect x="4" y="12" width="8.03" height="1.03" fill="#27223D"/><rect x="4" y="4" width="7.03" height="1.03" fill="#27223D"/><rect x="4" y="13" width="7.03" height="1.03" fill="#27223D"/><rect x="5" y="5" width="6.03" height="1.03" fill="#E8455B"/><rect x="4" y="6" width="8.03" height="1.03" fill="#E8455B"/><rect x="3" y="7" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="8" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="9" width="10.03" height="1.03" fill="#E8455B"/><rect x="3" y="10" width="10.03" height="1.03" fill="#E8455B"/><rect x="4" y="11" width="8.03" height="1.03" fill="#E8455B"/><rect x="5" y="12" width="6.03" height="1.03" fill="#E8455B"/><rect x="9" y="11" width="3.03" height="1.03" fill="#C0344A"/><rect x="8" y="12" width="2.03" height="1.03" fill="#C0344A"/><rect x="5" y="6" width="2.03" height="1.03" fill="#FF7A8C"/><rect x="4" y="7" width="1.03" height="1.03" fill="#FF7A8C"/><rect x="7" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="2" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="8" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="9" y="3" width="1.03" height="1.03" fill="#46C39A"/><rect x="7" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="8" y="4" width="1.03" height="1.03" fill="#2E9B78"/><rect x="5" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="10" y="4" width="1.03" height="1.03" fill="#46C39A"/><rect x="6" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="9" y="8" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="9" y="8" width="0.53" height="0.53" fill="#FFFFFF"/><rect x="4" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="11" y="9" width="1.03" height="1.03" fill="#FFC2CE"/><rect x="7" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="8" y="10" width="1.03" height="1.03" fill="#27223D"/><rect x="6" y="9" width="0.63" height="0.63" fill="#27223D"/><rect x="9.4" y="9" width="0.63" height="0.63" fill="#27223D"/></svg><span>Pomi</span></a>
+      <nav class="nav-links" aria-label="Bagian">
+        <a href="../#how">Cara kerja</a>
+        <a href="../#features">Fitur</a>
+        <a href="../#conquest">Penaklukan</a>
+        <a href="../#collection">Koleksi</a>
+        <a href="../blog/en.html">Blog</a>
+        <a href="../about.html?lang=id">Pembuat</a>
+        <a href="../support.html?lang=id">Dukungan</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){};location.href='../privacy.html?lang=tr'">TR</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){};location.href='../privacy.html?lang=en'">EN</button>
+        <button class="lang-btn" type="button" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){};location.href='../privacy.html?lang=pt'">PT</button>
+        <button class="lang-btn active" type="button" aria-current="true">ID</button>
+      </div>
+      <a class="btn-get" href="../#get">Unduh aplikasi</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="tomato">🍅</div>
+        <div class="name">POMI</div>
+      </div>
+      <h1>Kebijakan Privasi</h1>
+      <div class="updated">Pembaruan terakhir · 26 November 2026</div>
+    </header>
+
+    <p class="lead">Kebijakan ini menjelaskan dengan bahasa sederhana data apa saja yang dikumpulkan aplikasi <strong>Pomi</strong> (Pomodoro dengan taman pixel art, ruang belajar langsung, dan peringkat antarwilayah), mengapa data itu dikumpulkan, dengan siapa data itu dibagikan, dan bagaimana Anda menggunakan hak Anda berdasarkan <strong>Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong>.</p>
+
+    <section>
+      <h2><span class="num">1</span><span>Pengendali Data dan Kerangka Hukum</span></h2>
+      <p><strong>Pengendali Data Pribadi:</strong> Yakup Selim Uçar, Konya, Turki (pengembang Pomi). Kontak untuk seluruh urusan data pribadi: <a href="mailto:support@pomifocus.com">support@pomifocus.com</a>.</p>
+      <p>Kebijakan ini disusun sesuai dengan UU PDP beserta peraturan pelaksanaannya, UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik sebagaimana telah diubah (UU ITE), serta PP No. 71 Tahun 2019 dan Permenkominfo No. 5 Tahun 2020 tentang Penyelenggara Sistem Elektronik Lingkup Privat (PSE).</p>
+      <p><strong>Nomor pendaftaran PSE:</strong> [nomor pendaftaran PSE akan ditambahkan sebelum publikasi]</p>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span><span>Informasi yang Kami Kumpulkan</span></h2>
+      <p>Pomi dapat mengumpulkan informasi berikut:</p>
+      <ul>
+        <li>Alamat email untuk membuat akun dan masuk</li>
+        <li>Informasi masuk melalui Apple atau Google (OAuth). Saat masuk dengan Google, kami hanya meminta <strong>nama, alamat email, dan foto profil</strong>; kami tidak mengakses data Google lainnya</li>
+        <li>Data kemajuan di aplikasi (sesi fokus dan durasinya, kondisi taman, koin dalam aplikasi)</li>
+        <li>Nama pengguna dan provinsi yang Anda pilih, yang terlihat oleh pengguna lain di peringkat, ruang, dan Perang Wilayah</li>
+        <li>Konten obrolan ruang: pesan, foto, balasan, dan reaksi yang Anda kirim; laporan yang Anda buat; dan pengguna yang Anda blokir</li>
+        <li>Catatan keamanan komunitas: tanggal Anda menyetujui aturan komunitas, laporan tentang akun Anda, durasi dan alasan larangan jika ada, serta catatan pengeluaran dari ruang (rincian di Bagian 8)</li>
+        <li>Data verifikasi pembelian (melalui App Store atau Google Play)</li>
+        <li>Data penggunaan dan teknis: peristiwa di aplikasi (misalnya pembukaan layar, penyelesaian sesi), model perangkat, sistem operasi dan versi aplikasi, laporan kerusakan, token notifikasi, dan pada Android, ID iklan (<strong>hanya untuk analisis</strong>; aplikasi tidak menampilkan iklan)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span><span>Dasar Hukum Pemrosesan</span></h2>
+      <p>Sesuai UU PDP, kami hanya memproses data pribadi berdasarkan salah satu dasar hukum berikut:</p>
+      <ul>
+        <li><strong>Persetujuan yang sah secara eksplisit</strong> dari Anda, misalnya saat Anda mengirim foto ke chat ruang atau memberi izin notifikasi dan akses galeri atau kamera. Anda dapat menarik persetujuan kapan saja. Jika tidak memberikan persetujuan, fitur terkait (misalnya mengirim foto di chat) tidak tersedia, tetapi bagian aplikasi lainnya tetap berfungsi.</li>
+        <li><strong>Pelaksanaan perjanjian</strong>: membuat dan memelihara akun Anda, menyinkronkan kemajuan, menjalankan ruang, peringkat dan chat, serta memverifikasi pembelian dan langganan Pro.</li>
+        <li><strong>Kepentingan sah</strong>: keamanan dan moderasi komunitas, pencegahan penipuan dan manipulasi peringkat, statistik penggunaan, serta laporan kerusakan untuk meningkatkan aplikasi. Kami menilai penggunaan ini wajar dan berdampak kecil terhadap privasi Anda; Anda dapat mengajukan keberatan kapan saja (lihat Bagian 12).</li>
+        <li><strong>Pemenuhan kewajiban hukum</strong>: bila diwajibkan oleh undang-undang atau permintaan dari pihak berwenang.</li>
+      </ul>
+      <p>Data anak diperlakukan sebagai <strong>data pribadi yang bersifat spesifik</strong> dan diproses dengan perlindungan khusus sebagaimana diuraikan di Bagian 10.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span><span>Penggunaan Informasi</span></h2>
+      <p>Informasi yang dikumpulkan hanya digunakan untuk tujuan berikut:</p>
+      <ul>
+        <li>Membuat dan mengelola akun Anda</li>
+        <li>Menyinkronkan kemajuan Anda di antara perangkat</li>
+        <li>Menjalankan ruang grup, peringkat, chat ruang, dan notifikasi</li>
+        <li>Menjaga keamanan komunitas: menyaring konten tidak pantas, meninjau laporan, dan membatasi akun yang melanggar aturan</li>
+        <li>Memverifikasi langganan Pro Anda</li>
+        <li>Meningkatkan kinerja aplikasi dan memperbaiki kesalahan</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span><span>Pembagian Data</span></h2>
+      <p>Data pribadi Anda <strong>tidak pernah dijual atau disewakan</strong> kepada pihak ketiga. Data hanya dibagikan kepada penyedia layanan berikut, sebatas yang diperlukan untuk menyediakan layanan:</p>
+      <ul>
+        <li><strong>Supabase</strong>: penyimpanan data yang aman, autentikasi, dan chat ruang</li>
+        <li><strong>Google Firebase</strong>: statistik penggunaan (Analytics), laporan kerusakan (Crashlytics), dan pengiriman notifikasi (Cloud Messaging)</li>
+        <li><strong>Adapty</strong>: verifikasi status langganan</li>
+        <li><strong>Apple App Store dan Google Play</strong>: transaksi pembelian</li>
+        <li><strong>Telegram</strong>: hanya peringatan "ada laporan baru" kepada administrator Pomi; peringatan ini <strong>tidak berisi</strong> isi pesan, nama pengguna, atau pengenal apa pun</li>
+        <li><strong>Cloudflare</strong>: penyimpanan foto yang dikirim di chat ruang (R2)</li>
+        <li><strong>OpenAI</strong>: pemeriksaan otomatis konten tidak pantas pada foto yang dikirim ke chat ruang (hanya fotonya; tidak ada nama pengguna, akun, atau informasi ruang yang dikirim)</li>
+      </ul>
+      <p>Karena sifat fitur-fitur ini, nama pengguna, statistik fokus, dan pesan chat ruang Anda terlihat oleh pengguna lain yang terlibat. Server penyedia layanan dapat berada di luar negeri; transfer dilakukan melalui koneksi terenkripsi. Data dapat diberikan kepada pihak berwenang apabila diwajibkan oleh hukum.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span>Keamanan Data</span></h2>
+      <p>Seluruh data dikirim melalui koneksi terenkripsi (HTTPS/TLS) dan disimpan di server yang aman. Kata sandi Anda tidak pernah disimpan dalam bentuk teks biasa.</p>
+      <p><strong>Pemberitahuan pelanggaran data:</strong> apabila terjadi kegagalan perlindungan data pribadi, kami akan memberitahukan Anda dan lembaga yang berwenang dalam waktu <strong>3 x 24 jam (72 jam)</strong> sejak kegagalan tersebut diketahui, sesuai UU PDP.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span>Berbagi di Media Sosial</span></h2>
+      <p>Saat Anda menggunakan fitur berbagi di aplikasi:</p>
+      <ul>
+        <li>Konten yang dihasilkan (gambar/teks) diteruskan langsung, melalui menu berbagi perangkat Anda, ke aplikasi media sosial yang Anda pilih (Threads, Instagram, X, TikTok, dan lain-lain). Pomi tidak mengumpulkan atau menyimpan data apa pun di server kami selama proses berbagi ini.</li>
+        <li>Informasi yang mungkin muncul pada tangkapan layar yang dibagikan (nama pengguna, statistik, kode undangan/ruang, dan lain-lain) sepenuhnya berada dalam kendali Anda; kami menyarankan Anda memeriksa konten sebelum membagikannya.</li>
+        <li>Kami dapat menggunakan konten tentang Pomi yang Anda bagikan secara publik di media sosial untuk tujuan promosi; aturan dan lisensinya dijelaskan pada bagian "Konten Pengguna dan Berbagi di Media Sosial" dalam Syarat dan Ketentuan.</li>
+        <li>Platform media sosial pihak ketiga tunduk pada kebijakan privasinya sendiri. Pomi tidak bertanggung jawab atas praktik pemrosesan data pada platform tersebut.</li>
+        <li>Pada gambar aplikasi yang digunakan dalam materi promosi, informasi yang dapat mengidentifikasi Anda (nama pengguna, email, kode ruang/undangan, dan lain-lain) <strong>dikaburkan, dipotong, atau diganti dengan data contoh (demo)</strong>. Dengan demikian, penggunaan ini bukan pemrosesan data pribadi dan tidak memerlukan persetujuan terpisah dari Anda.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span>Chat Ruang dan Keamanan Komunitas</span></h2>
+      <p>Chat ruang hanya terbuka bagi anggota ruang yang Anda ikuti. Untuk menjaga keamanan komunitas, data Anda diproses sebagai berikut:</p>
+      <ul>
+        <li>Pesan, reaksi, dan nama pengguna Anda hanya terlihat oleh anggota ruang tersebut; anggota yang keluar dari ruang tidak dapat lagi melihat riwayat chatnya.</li>
+        <li>Pesan melewati filter kata otomatis di server kami sebelum dikirim; pesan dengan bahasa tidak pantas tidak akan dikirimkan. Isi pesan teks tidak dianalisis dengan kecerdasan buatan. Foto melewati pemeriksaan gambar otomatis sebelum dipublikasikan (lihat butir 8 di bawah). Isi chat tidak digunakan untuk iklan.</li>
+        <li>Saat Anda melaporkan sebuah pesan, salinan pesan tersebut disimpan bersama laporan dan ditinjau oleh <strong>administrator Pomi</strong>. Agar keputusan adil, administrator juga dapat melihat percakapan sebelum dan sesudah pesan tersebut. Identitas pelapor tidak dibagikan kepada pihak yang dilaporkan; pemilik ruang tidak dapat melihat laporan.</li>
+        <li>Kami mencatat tanggal Anda menyetujui aturan komunitas, pengguna yang Anda blokir, keputusan larangan terhadap akun Anda (durasi dan alasan), serta pengeluaran dari ruang oleh pemilik ruang. Alasan larangan ditampilkan kepada Anda di aplikasi.</li>
+        <li>Masa retensi: pesan dan reaksi chat <strong>30 hari</strong>, catatan laporan <strong>90 hari</strong>, catatan pengeluaran dari ruang <strong>2 hari</strong>, catatan tindakan administrator <strong>1 tahun</strong>. Catatan larangan disimpan selama larangan berlaku dan akun Anda masih ada.</li>
+        <li>Saat Anda menghapus akun, pesan, reaksi, dan catatan komunitas Anda ikut dihapus. Salinan pesan dalam laporan tentang Anda dapat disimpan, tanpa tautan ke akun Anda, sampai masa 90 hari berakhir; hal ini diperlukan untuk menyelidiki penyalahgunaan.</li>
+        <li>Peringatan laporan yang dikirim kepada administrator (Telegram) tidak berisi isi pesan, nama pengguna, atau pengenal; peninjauan hanya dilakukan melalui panel administrasi yang berwenang dan dilindungi autentikasi dua langkah.</li>
+        <li>Foto yang Anda kirim di chat dikodekan ulang di perangkat Anda; lokasi (GPS) dan data EXIF lainnya dihapus sebelum mencapai server kami. Sebelum dipublikasikan, foto dikirim ke <strong>OpenAI</strong> (AS) untuk pemeriksaan otomatis konten tidak pantas. Foto yang dinilai tidak pantas tidak disimpan maupun dikirimkan. Pemeriksaan ini hanya digunakan untuk memutuskan apakah foto dipublikasikan; tidak ada tindakan otomatis terhadap akun Anda, dan OpenAI tidak menggunakan data API untuk melatih modelnya. Jika layanan pemeriksaan tidak tersedia, foto dapat dipublikasikan tanpa pemeriksaan tersebut; laporan dan peninjauan administrator tetap berlaku dalam setiap kondisi. Foto dihapus otomatis setelah <strong>7 hari</strong>; foto yang dihapus setelah laporan tetap tidak dapat diakses selama <strong>30 hari</strong> untuk peninjauan, lalu dihapus.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span>Transfer Data Lintas Negara</span></h2>
+      <p>Sebagian penyedia layanan yang tercantum di Bagian 5, seperti Google (Firebase), Adapty, Cloudflare, OpenAI, dan Telegram, dapat memproses data di luar Indonesia, termasuk di Turki dan Amerika Serikat.</p>
+      <p>Transfer tersebut dilakukan sesuai Pasal 56 UU PDP, dengan salah satu mekanisme berikut: (a) negara tujuan memiliki tingkat pelindungan data pribadi yang setara atau memadai; (b) terdapat pelindungan yang memadai dan mengikat bagi penyedia layanan; atau (c) Anda memberikan persetujuan. Transfer dibatasi pada data yang diperlukan untuk setiap tujuan dan dilakukan melalui koneksi terenkripsi.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span>Anak dan Remaja</span></h2>
+      <p>Pomi tidak ditujukan untuk anak di bawah <strong>13 tahun</strong>, dan kami tidak secara sengaja mengumpulkan data pribadi dari anak di bawah usia tersebut. Jika kami mengetahui hal itu, akun dan data terkait akan segera dihapus.</p>
+      <p>Untuk pengguna berusia <strong>13 hingga 17 tahun</strong>, penggunaan Pomi memerlukan persetujuan orang tua atau wali. Pemrosesan data anak dilakukan secara khusus sesuai UU PDP (Pasal 25) dan dengan memperhatikan kepentingan terbaik anak, serta dibatasi pada hal yang diperlukan agar aplikasi berfungsi. Pemrosesan tersebut juga mengikuti perlindungan anak dalam <strong>PP No. 17 Tahun 2025 (PP Tunas)</strong>.</p>
+      <p>Profil taman untuk pengguna di Indonesia bersifat <strong>privat secara default</strong>; hanya pengguna sendiri yang dapat memutuskan untuk menampilkannya. Orang tua atau wali dapat menghubungi kami untuk melihat, memperbaiki, atau menghapus data anak mereka.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">11</span><span>Masa Retensi Data</span></h2>
+      <p>Data Anda disimpan selama akun Anda aktif. Saat Anda menghapus akun, data pribadi Anda dihapus secara permanen dalam waktu <strong>30 hari</strong>; masa retensi untuk chat ruang dan catatan keamanan komunitas dijelaskan di Bagian 8. Permintaan penghapusan diproses dalam jangka waktu yang sama.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">12</span><span>Hak Anda Berdasarkan UU PDP</span></h2>
+      <p>Anda dapat menghapus akun dan data Anda kapan saja melalui pengaturan aplikasi. Penghapusan selesai dalam waktu 30 hari, dengan memperhatikan masa retensi pada Bagian 8.</p>
+      <p>Sesuai UU PDP, Anda berhak untuk:</p>
+      <ul>
+        <li>mendapatkan informasi tentang kejelasan identitas, dasar hukum, tujuan, dan pihak-pihak yang menerima data Anda (Bagian 5);</li>
+        <li><strong>mengakses</strong> data pribadi Anda;</li>
+        <li><strong>memperbaiki</strong> atau melengkapi data yang tidak lengkap, tidak akurat, atau tidak mutakhir;</li>
+        <li><strong>mengakhiri pemrosesan</strong> dan/atau <strong>menghapus</strong> data pribadi Anda;</li>
+        <li><strong>menarik persetujuan</strong> yang telah Anda berikan;</li>
+        <li><strong>mengajukan keberatan</strong> terhadap pemrosesan yang didasarkan pada kepentingan sah, serta terhadap keputusan yang didasarkan semata-mata pada pemrosesan otomatis;</li>
+        <li><strong>menunda atau membatasi</strong> pemrosesan data pribadi Anda secara proporsional;</li>
+        <li><strong>memperoleh dan menggunakan</strong> salinan data pribadi Anda dalam bentuk yang lazim digunakan atau dapat dibaca mesin (<strong>portabilitas</strong>), sejauh didukung oleh sistem;</li>
+        <li><strong>menggugat dan menerima ganti rugi</strong> atas pelanggaran pemrosesan data pribadi Anda, sesuai ketentuan perundang-undangan.</li>
+      </ul>
+      <p><strong>Cara mengajukan permintaan:</strong> kirim email ke alamat di Bagian 13. Kami akan memproses permintaan Anda dalam batas waktu yang ditetapkan UU PDP. Demi keamanan Anda, kami dapat meminta informasi untuk memastikan bahwa akun tersebut milik Anda.</p>
+      <p><strong>Peninjauan keputusan otomatis:</strong> verifikasi otomatis foto di chat dapat mencegah foto dipublikasikan. Jika Anda tidak setuju, mintalah peninjauan ulang melalui saluran yang sama; seseorang akan meninjau kasus Anda. Hal yang sama berlaku untuk banding atas keputusan larangan.</p>
+      <p>Jika Anda merasa hak Anda tidak dipenuhi, Anda dapat mengajukan pengaduan kepada lembaga pengawas pelindungan data pribadi yang ditetapkan pemerintah.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">13</span><span>Pengendali dan Kontak</span></h2>
+      <p><strong>Pengendali Data Pribadi:</strong> Yakup Selim Uçar, Konya, Turki (pengembang Pomi).</p>
+      <p><strong>Saluran permintaan subjek data dan kontak perlindungan data:</strong> <a href="mailto:support@pomifocus.com">support@pomifocus.com</a></p>
+      <p>Jika kami mengubah kebijakan ini secara material, kami akan memperbarui tanggal di bagian atas halaman ini.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Pomi — dikembangkan oleh Yakup Selim Uçar · Konya, Turki</p>
+      <p>
+        <a href="mailto:support@pomifocus.com">support@pomifocus.com</a> ·
+        <a href="https://www.linkedin.com/company/pomifocus" rel="noopener">LinkedIn</a> ·
+        <a href="https://apps.apple.com/app/id6784132034" rel="noopener">App Store</a>
+      </p>
+      <p>Nomor pendaftaran PSE: [nomor pendaftaran PSE akan ditambahkan sebelum publikasi]</p>
+      <div class="links"><a href="terms.html">Syarat dan Ketentuan →</a></div>
+    </footer>
+  </div>
+</body>
+</html>
