@@ -1,3 +1,14 @@
+def source_li(src):
+    doi = source_doi(src)
+    if doi:
+        return f'{src} <a href="https://doi.org/{doi}" rel="noopener">doi:{doi}</a>'
+    url = source_url(src)
+    if url:
+        host = url.split("/")[2].replace("www.", "")
+        return f'{src} <a href="{url}" rel="noopener">{host}</a>'
+    return src
+
+
 # -*- coding: utf-8 -*-
 """Pomi blog üretici.
 
@@ -20,10 +31,13 @@ import json, html, os, re, sys, unicodedata
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(__file__))
 from brand_mark import BRAND_SVG
-import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, landing_content
+import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, landing_content, seo_meta
 
 POSTS = (posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS
          + posts_en.POSTS + posts_pt.POSTS)
+
+# Arama sonucu başlık/açıklama uzunlukları seo_meta.py'den (hedef: title<=60, desc<=160).
+SEO_WARNINGS = seo_meta.apply(POSTS + landing_content.PAGES)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "blog")
@@ -31,6 +45,63 @@ SITE = "https://pomifocus.com/"
 BLOG = SITE + "blog/"
 LOGO = SITE + "assets/pomi-logo-512.png"          # schema logosu (kendi alan adımızda, kalıcı)
 OG_IMAGE = SITE + "assets/og-default.png"         # 1200x630 paylaşım görseli (og:image, twitter:image, BlogPosting.image)
+
+def og_png(slug):
+    """Yazıya özel 1200x630 paylaşım görseli (make_og.py); yoksa ortak görsel."""
+    return SITE + f"assets/og/{slug}.png" if os.path.exists(os.path.join(ROOT, "assets", "og", slug + ".png")) else OG_IMAGE
+
+
+# Rehber yazılarına gerçek uygulama ekranları (assets/screens/*.webp). slug -> [(kaçıncı <h2>, ekran)].
+# Görsel ilgili bölümün ilk paragrafından sonra girer. Ekrandaki sayılar örnek veridir; alt metin iddia kurmaz.
+POST_SCREENS = {
+    "pomi-nasil-kullanilir": [(0, "timer"), (1, "garden"), (3, "map")],
+    "how-to-use-pomi": [(0, "timer"), (1, "garden"), (3, "map")],
+    "como-usar-o-pomi": [(0, "timer"), (1, "garden"), (3, "map")],
+    "pomi-fetih-haritasi-nasil-calisir": [(0, "map")],
+}
+SCREEN_ALT = {
+    "tr": {"timer": "Pomi'nin pomodoro sayacı ekranı: 25:00 geri sayım halkası ve başlat düğmesi",
+           "garden": "Pomi'nin piksel bahçe ekranı: odak seanslarıyla büyüyen bitki koleksiyonu",
+           "map": "Pomi fetih haritası ekranı: Türkiye haritasında şehirlerin haftalık odak sıralaması"},
+    "en": {"timer": "Pomi's Pomodoro timer screen: a 25:00 countdown ring and a start button",
+           "garden": "Pomi's pixel garden screen: a plant collection that grows with focus sessions",
+           "map": "Pomi's conquest map screen: weekly focus ranking of cities on a map of Turkey"},
+    "pt": {"timer": "Tela do timer Pomodoro do Pomi: anel de contagem regressiva de 25:00 e botão de iniciar",
+           "garden": "Tela do jardim de pixels do Pomi: coleção de plantas que cresce com as sessões de foco",
+           "map": "Tela do mapa de conquista do Pomi: ranking semanal de foco dos estados no mapa do Brasil"},
+}
+
+
+def with_screens(p):
+    """Yazı gövdesine POST_SCREENS'teki ekran görüntülerini yerleştirir."""
+    body = p["body"]
+    plan = POST_SCREENS.get(p["slug"])
+    if not plan:
+        return body
+    h2s = [m.start() for m in re.finditer(r"<h2[ >]", body)]
+    inserts = []
+    for idx, screen in plan:
+        if idx >= len(h2s):
+            continue
+        end = body.find("</p>", h2s[idx])
+        if end == -1:
+            continue
+        w, h = (390, 844)
+        fig = (f'\n<figure class="post-screen"><img src="/assets/screens/{screen}-{p["lang"]}.webp" width="{w}" height="{h}" '
+               f'alt="{html.escape(SCREEN_ALT[p["lang"]][screen])}" loading="lazy" decoding="async" /></figure>')
+        inserts.append((end + 4, fig))
+    for pos, fig in sorted(inserts, reverse=True):
+        body = body[:pos] + fig + body[pos:]
+    return body
+
+
+def og_figure(slug, alt):
+    """Yazı içi küçük görsel (WebP, boyutlu, tembel yüklenir); dosya yoksa boş."""
+    if not os.path.exists(os.path.join(ROOT, "assets", "og", slug + ".webp")):
+        return ""
+    return (f'<figure class="post-figure"><img src="/assets/og/{slug}.webp" width="720" height="378" '
+            f'alt="{html.escape(alt)}" loading="lazy" decoding="async" /></figure>\n\n')
+
 IOS = "https://apps.apple.com/tr/app/id6784132034"
 ANDROID = "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi"
 RELATED_MAX = 3
@@ -199,7 +270,66 @@ def footer(lang, base=""):
   </footer>
 """
 
-def head_common(title, desc, url, lang, extra="", base=""):
+# Kaynak -> DOI (Crossref ile başlıkları tek tek doğrulandı, 30-11-2026). Kaynak metni bu önekle
+# başlıyorsa görünür listeye tıklanabilir DOI bağlantısı ve `citation.url` eklenir.
+SOURCE_DOI = {
+    "Dunlosky, J.": "10.1177/1529100612453266",
+    "Roediger, H. L.": "10.1111/j.1467-9280.2006.01693.x",
+    "Cepeda, N. J.": "10.1037/0033-2909.132.3.354",
+    "Rohrer, D. &amp; Taylor": "10.1007/s11251-007-9015-8",
+    "Zajonc, R. B.": "10.1126/science.149.3681.269",
+    "Hamari, J.": "10.1109/HICSS.2014.377",
+    "Deci, E. L. &amp; Ryan": "10.1207/S15327965PLI1104_01",
+    "Deci, E. L., Koestner": "10.1037/0033-2909.125.6.627",
+    "Lally, P.": "10.1002/ejsp.674",
+    "Ariga, A.": "10.1016/j.cognition.2010.12.007",
+    "Ward, A. F.": "10.1086/691462",
+    "Steel, P.": "10.1037/0033-2909.133.1.65",
+    "Sirois, F.": "10.1111/spc3.12011",
+    "Gollwitzer, P. M.": "10.1037/0003-066X.54.7.493",
+    "Ericsson, K. A.": "10.1037/0033-295X.100.3.363",
+    "Wohl, M. J. A.": "10.1016/j.paid.2010.01.029",
+    "Perham, N.": "10.1002/acp.2994",
+    "Mehta, R.": "10.1086/665048",
+    "Söderlund, G.": "10.1111/j.1469-7610.2007.01749.x",
+    "Haapakangas, A.": "10.3813/aaa.918444",
+    "Mark, G.": "10.1145/1357054.1357072",
+    "Thornton, B.": "10.1027/1864-9335/a000216",
+}
+# DOI'si olmayan kitaplar için yazarın/yayıncının resmî sayfası (curl ile 200 doğrulandı, 30-11-2026).
+SOURCE_URL = {
+    "Cirillo, F.": "https://www.francescocirillo.com/",
+    "Newport, C.": "https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/",
+    "Allen, D.": "https://gettingthingsdone.com/",
+}
+
+
+def source_doi(src):
+    for key, doi in SOURCE_DOI.items():
+        if src.startswith(key):
+            return doi
+    return None
+
+
+def source_url(src):
+    """DOI varsa doi.org, yoksa resmî sayfa; ikisi de yoksa None."""
+    doi = source_doi(src)
+    if doi:
+        return "https://doi.org/" + doi
+    for key, url in SOURCE_URL.items():
+        if src.startswith(key):
+            return url
+    return None
+
+
+def source_li(src):
+    doi = source_doi(src)
+    if not doi:
+        return src
+    return f'{src} <a href="https://doi.org/{doi}" rel="noopener">doi:{doi}</a>'
+
+
+def head_common(title, desc, url, lang, extra="", base="", og=None):
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
@@ -215,16 +345,16 @@ def head_common(title, desc, url, lang, extra="", base=""):
   <meta property="og:title" content="{html.escape(title)}" />
   <meta property="og:description" content="{html.escape(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image" content="{og or OG_IMAGE}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="{OG_LOCALE[lang]}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{OG_IMAGE}" />
+  <meta name="twitter:image" content="{og or OG_IMAGE}" />
 {extra}{FAVICON_LINKS}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/pixelify-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="{base}blog.css" />
 """
 
@@ -270,14 +400,14 @@ def post_page(p, all_posts):
          "datePublished": p["date"], "dateModified": p.get("modified", p["date"]),
          "author": {"@id": SITE + "#founder"},
          "publisher": {"@id": SITE + "#organization"},
-         "image": OG_IMAGE,
+         "image": og_png(p["slug"]),
          "isPartOf": {"@id": BLOG + "#blog"},
          "about": {"@id": SITE + "#app"},
          "keywords": p["keywords"],
          "wordCount": p.get("words", 0),
          "articleSection": p["section"]}
     if p.get("sources"):
-        article["citation"] = [{"@type": "CreativeWork", "name": re.sub(r"<[^>]+>", "", s)} for s in p["sources"]]
+        article["citation"] = [dict({"@type": "CreativeWork", "name": re.sub(r"<[^>]+>", "", s)}, **({"url": source_url(s)} if source_url(s) else {})) for s in p["sources"]]
     graph = [person(), article,
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Pomi", "item": SITE},
@@ -303,7 +433,7 @@ def post_page(p, all_posts):
             f'  <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p["faq"]) + "\n</div>\n"
     src_html = ""
     if p.get("sources"):
-        src_html = f'<h2 id="kaynaklar">{t["sources"]}</h2>\n<ol class="sources">\n' + "\n".join(f"  <li>{s}</li>" for s in p["sources"]) + "\n</ol>\n"
+        src_html = f'<h2 id="kaynaklar">{t["sources"]}</h2>\n<ol class="sources">\n' + "\n".join(f"  <li>{source_li(s)}</li>" for s in p["sources"]) + "\n</ol>\n"
 
     rel_html = "".join("    " + card(q, t) + "\n" for q in pick_related(p, all_posts))
     lang_link = " ".join(switch_link(l, f"{sibs[l]['slug']}.html") for l in LANGS if l in sibs)
@@ -336,7 +466,7 @@ def post_page(p, all_posts):
         {p['tldr']}
       </div>
 
-{p['body']}
+{og_figure(p['slug'], p['title'])}{with_screens(p)}
 
 {faq_html}{src_html}
       <section class="cta">
@@ -361,7 +491,7 @@ def post_page(p, all_posts):
 {footer(lang)}</body>
 </html>
 """
-    return head_common(p["title"], p["desc"], url, lang, extra) + "</head>\n" + body
+    return head_common(p["title"], p["desc"], url, lang, extra, og=og_png(p["slug"])) + "</head>\n" + body
 
 def section_id(name):
     """Kategori adından sabit bir #id (ç, ã, é… gibi harfleri sadeleştirir)."""
@@ -584,7 +714,7 @@ def landing_page(p):
         {p['tldr']}
       </div>
 
-{p['body']}
+{og_figure(p['slug'], p['title'])}{with_screens(p)}
 
 {faq_html}
       <section class="cta">
@@ -607,7 +737,7 @@ def landing_page(p):
 {footer(lang, base="../blog/")}</body>
 </html>
 """
-    return head_common(p["title"], p["desc"], url, lang, extra, base="../blog/") + "</head>\n" + body
+    return head_common(p["title"], p["desc"], url, lang, extra, base="../blog/", og=og_png(p["slug"])) + "</head>\n" + body
 
 def validate_landing():
     slugs = {q["slug"] for q in POSTS}
@@ -702,6 +832,8 @@ def validate(all_posts):
         assert 'tldr' in q and q['tldr'].strip() and q['faq'], f"{q['slug']} tldr/faq eksik"
 
 if __name__ == "__main__":
+    for w in SEO_WARNINGS:
+        print("UYARI", w)
     validate(POSTS)
     validate_landing()
     os.makedirs(OUT, exist_ok=True)

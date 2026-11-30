@@ -328,3 +328,9 @@ kbd { font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 0.1re
   .timer-modes button { padding: 0.45rem 0.75rem; font-size: 0.84rem; }
   .timer-main { flex: 1 1 100%; }
 }
+
+/* Yazı içi başlık görseli (make_og.py üretir) */
+.post-figure { margin: 1.6rem 0 1.8rem; }
+.post-figure img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 14px; background: var(--cream); }
+.post-screen { margin: 1.2rem auto 1.6rem; max-width: 240px; }
+.post-screen img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 18px; }

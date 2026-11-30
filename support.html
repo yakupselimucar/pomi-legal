@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-key="support-title">Destek — Pomi</title>
-  <meta name="description" content="Pomi pomodoro uygulaması destek sayfası: abonelik iptali, satın alımı geri yükleme, ilerlemeyi kurtarma, iade ve hesap silme." />
+  <title data-i18n-key="support-title">Pomi Destek: SSS ve İletişim</title>
+  <meta name="description" content="Pomi destek ve SSS: abonelik iptali, satın alımı geri yükleme, ilerleme kurtarma, bildirimler, oda davet kodu, iade ve hesap silme." />
   <link rel="canonical" href="https://pomifocus.com/support.html" />
   <!-- SSS şeması: aşağıdaki görünür soru-cevaplarla birebir aynı kalmalı. -->
   <script type="application/ld+json">
@@ -15,15 +15,19 @@
     "url": "https://pomifocus.com/support.html",
     "name": "Pomi Destek",
     "inLanguage": "tr",
-    "isPartOf": { "@id": "https://pomifocus.com/#website" },
-    "about": { "@id": "https://pomifocus.com/#app" },
+    "isPartOf": {
+      "@id": "https://pomifocus.com/#website"
+    },
+    "about": {
+      "@id": "https://pomifocus.com/#app"
+    },
     "mainEntity": [
       {
         "@type": "Question",
         "name": "Pomi aboneliğimi nasıl iptal ederim?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "iPhone'unda Ayarlar → [Adın] → Abonelikler yolunu izle, Pomi'yi seç ve aboneliği iptal et. İptal, mevcut dönemin sonunda geçerli olur."
+          "text": "iPhone'unda Ayarlar → [Adın] → Abonelikler yolunu izle, Pomi'yi seç ve aboneliği iptal et. Android'de Google Play → Ödemeler ve abonelikler → Abonelikler bölümünden iptal edebilirsin. İptal, mevcut dönemin sonunda geçerli olur."
         }
       },
       {
@@ -57,13 +61,53 @@
           "@type": "Answer",
           "text": "Uygulama içi ayarlardan hesabını ve tüm verilerini silebilirsin. Yardım gerekirse support@pomifocus.com adresinden ulaş."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Pomi hangi cihazlarda çalışır, ücretsiz mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pomi iPhone, iPad ve Android telefonlarda çalışır (iOS 15 ve üzeri). Temel özellikler ücretsizdir ve uygulamada reklam yoktur. Pomi Pro isteğe bağlı bir aboneliktir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Şifremi unuttum ya da doğrulama e-postası gelmedi",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Giriş ekranındaki şifre sıfırlama seçeneğiyle e-posta adresine bir sıfırlama bağlantısı gönderebilirsin. E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak. Hâlâ ulaşmadıysa kayıtlı e-posta adresinle bize yaz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bildirimler gelmiyor, ne yapmalıyım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Önce cihaz ayarlarında Pomi için bildirimlere izin verildiğini kontrol et: iPhone'da Ayarlar → Bildirimler → Pomi, Android'de Ayarlar → Uygulamalar → Pomi → Bildirimler. Pil tasarrufu veya Odak / Rahatsız Etme modu bildirimleri geciktirebilir ya da gizleyebilir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Odaya nasıl katılırım ya da oda kurarım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Odalar davet koduyla açılır: arkadaşından aldığın kodu girerek katılabilir veya kendi odanı kurup kodu paylaşabilirsin. Herkes kendi sayacıyla çalışır; kamera ve mikrofon yoktur, yalnızca oda sohbeti vardır. Oda kurma ve katılma için uygulamada belirtilen koşullar ve plana göre sınırlar geçerlidir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pomi internet olmadan çalışır mı?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet. Sayaç ve bahçen çevrimdışı da çalışır; seansların internete bağlandığında hesabına işlenir. Odalar, sohbet ve haftalık lig için internet bağlantısı gerekir."
+        }
       }
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/pixelify-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
     :root {
       --cream: #FBF4E4; --paper: #FFFFFF; --cherry: #FF5B6E; --mint: #2FB99B;
@@ -160,8 +204,8 @@
   <link rel="stylesheet" href="site-nav.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Pomi" />
-  <meta property="og:title" content="Destek — Pomi" />
-  <meta property="og:description" content="Pomi pomodoro uygulaması destek sayfası: abonelik iptali, satın alımı geri yükleme, ilerlemeyi kurtarma, iade ve hesap silme." />
+  <meta property="og:title" content="Pomi Destek: SSS ve İletişim" />
+  <meta property="og:description" content="Pomi destek ve SSS: abonelik iptali, satın alımı geri yükleme, ilerleme kurtarma, bildirimler, oda davet kodu, iade ve hesap silme." />
   <meta property="og:url" content="https://pomifocus.com/support.html" />
   <meta property="og:image" content="https://pomifocus.com/assets/og-default.png" />
   <meta property="og:image:width" content="1200" />
@@ -213,7 +257,7 @@
 
     <section>
       <h2><span class="num">1</span><span data-i18n-key="support-s1-title">Aboneliğimi nasıl iptal ederim?</span></h2>
-      <p data-i18n-key="support-s1-content">iPhone'unda <strong>Ayarlar → [Adın] → Abonelikler</strong> yolunu izle, Pomi'yi seç ve aboneliği iptal et. İptal, mevcut dönemin sonunda geçerli olur.</p>
+      <p data-i18n-key="support-s1-content">iPhone'unda <strong>Ayarlar → [Adın] → Abonelikler</strong> yolunu izle, Pomi'yi seç ve aboneliği iptal et. Android'de Google Play → <strong>Ödemeler ve abonelikler → Abonelikler</strong> bölümünden iptal edebilirsin. İptal, mevcut dönemin sonunda geçerli olur.</p>
     </section>
 
     <section>
@@ -234,6 +278,31 @@
     <section>
       <h2><span class="num">5</span><span data-i18n-key="support-s5-title">Hesabımı silmek istiyorum</span></h2>
       <p data-i18n-key="support-s5-content">Uygulama içi ayarlardan hesabını ve tüm verilerini silebilirsin. Yardım gerekirse yukarıdaki e-postadan bize ulaş.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span><span data-i18n-key="support-s6-title">Pomi hangi cihazlarda çalışır, ücretsiz mi?</span></h2>
+      <p data-i18n-key="support-s6-content">Pomi iPhone, iPad ve Android telefonlarda çalışır (iOS 15 ve üzeri). Temel özellikler ücretsizdir ve uygulamada reklam yoktur. Pomi Pro isteğe bağlı bir aboneliktir.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span><span data-i18n-key="support-s7-title">Şifremi unuttum ya da doğrulama e-postası gelmedi</span></h2>
+      <p data-i18n-key="support-s7-content">Giriş ekranındaki şifre sıfırlama seçeneğiyle e-posta adresine bir sıfırlama bağlantısı gönderebilirsin. E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak. Hâlâ ulaşmadıysa kayıtlı e-posta adresinle bize yaz.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span><span data-i18n-key="support-s8-title">Bildirimler gelmiyor, ne yapmalıyım?</span></h2>
+      <p data-i18n-key="support-s8-content">Önce cihaz ayarlarında Pomi için bildirimlere izin verildiğini kontrol et: iPhone'da <strong>Ayarlar → Bildirimler → Pomi</strong>, Android'de <strong>Ayarlar → Uygulamalar → Pomi → Bildirimler</strong>. Pil tasarrufu veya Odak / Rahatsız Etme modu bildirimleri geciktirebilir ya da gizleyebilir.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span><span data-i18n-key="support-s9-title">Odaya nasıl katılırım ya da oda kurarım?</span></h2>
+      <p data-i18n-key="support-s9-content">Odalar davet koduyla açılır: arkadaşından aldığın kodu girerek katılabilir veya kendi odanı kurup kodu paylaşabilirsin. Herkes kendi sayacıyla çalışır; kamera ve mikrofon yoktur, yalnızca oda sohbeti vardır. Oda kurma ve katılma için uygulamada belirtilen koşullar ve plana göre sınırlar geçerlidir.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span><span data-i18n-key="support-s10-title">Pomi internet olmadan çalışır mı?</span></h2>
+      <p data-i18n-key="support-s10-content">Evet. Sayaç ve bahçen çevrimdışı da çalışır; seansların internete bağlandığında hesabına işlenir. Odalar, sohbet ve haftalık lig için internet bağlantısı gerekir.</p>
     </section>
 
     <footer>
@@ -261,12 +330,12 @@
         'nav-maker': 'Yapımcı',
         'nav-support': 'Destek',
         'nav-get': 'İndir',
-        'support-title': 'Destek — Pomi',
+        'support-title': 'Pomi Destek: SSS ve İletişim',
         'support-heading': 'Destek',
         'support-subheading': 'Yardıma mı ihtiyacın var?',
         'support-lead': 'Her türlü soru, öneri ve sorun için bize yazabilirsin. Genellikle 48 saat içinde yanıt veriyoruz.',
         'support-s1-title': 'Aboneliğimi nasıl iptal ederim?',
-        'support-s1-content': 'iPhone\'unda <strong>Ayarlar → [Adın] → Abonelikler</strong> yolunu izle, Pomi\'yi seç ve aboneliği iptal et. İptal, mevcut dönemin sonunda geçerli olur.',
+        'support-s1-content': 'iPhone\'unda <strong>Ayarlar → [Adın] → Abonelikler</strong> yolunu izle, Pomi\'yi seç ve aboneliği iptal et. Android\'de Google Play → <strong>Ödemeler ve abonelikler → Abonelikler</strong> bölümünden iptal edebilirsin. İptal, mevcut dönemin sonunda geçerli olur.',
         'support-s2-title': 'Satın alımımı geri yükleyemiyorum',
         'support-s2-content': 'Paywall ekranındaki <strong>"Satın Alımları Geri Yükle"</strong> butonuna dokun. Aynı Apple ID ile giriş yaptığından emin ol. Sorun sürerse bize e-posta gönder.',
         'support-s3-title': 'İlerlemem kayboldu',
@@ -275,6 +344,16 @@
         'support-s4-content': 'İadeler Apple üzerinden yönetilir. <a href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a> adresinden talep oluşturabilirsin.',
         'support-s5-title': 'Hesabımı silmek istiyorum',
         'support-s5-content': 'Uygulama içi ayarlardan hesabını ve tüm verilerini silebilirsin. Yardım gerekirse yukarıdaki e-postadan bize ulaş.',
+        'support-s6-title': 'Pomi hangi cihazlarda çalışır, ücretsiz mi?',
+        'support-s6-content': 'Pomi iPhone, iPad ve Android telefonlarda çalışır (iOS 15 ve üzeri). Temel özellikler ücretsizdir ve uygulamada reklam yoktur. Pomi Pro isteğe bağlı bir aboneliktir.',
+        'support-s7-title': 'Şifremi unuttum ya da doğrulama e-postası gelmedi',
+        'support-s7-content': 'Giriş ekranındaki şifre sıfırlama seçeneğiyle e-posta adresine bir sıfırlama bağlantısı gönderebilirsin. E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak. Hâlâ ulaşmadıysa kayıtlı e-posta adresinle bize yaz.',
+        'support-s8-title': 'Bildirimler gelmiyor, ne yapmalıyım?',
+        'support-s8-content': 'Önce cihaz ayarlarında Pomi için bildirimlere izin verildiğini kontrol et: iPhone\'da <strong>Ayarlar → Bildirimler → Pomi</strong>, Android\'de <strong>Ayarlar → Uygulamalar → Pomi → Bildirimler</strong>. Pil tasarrufu veya Odak / Rahatsız Etme modu bildirimleri geciktirebilir ya da gizleyebilir.',
+        'support-s9-title': 'Odaya nasıl katılırım ya da oda kurarım?',
+        'support-s9-content': 'Odalar davet koduyla açılır: arkadaşından aldığın kodu girerek katılabilir veya kendi odanı kurup kodu paylaşabilirsin. Herkes kendi sayacıyla çalışır; kamera ve mikrofon yoktur, yalnızca oda sohbeti vardır. Oda kurma ve katılma için uygulamada belirtilen koşullar ve plana göre sınırlar geçerlidir.',
+        'support-s10-title': 'Pomi internet olmadan çalışır mı?',
+        'support-s10-content': 'Evet. Sayaç ve bahçen çevrimdışı da çalışır; seansların internete bağlandığında hesabına işlenir. Odalar, sohbet ve haftalık lig için internet bağlantısı gerekir.',
         'copyright': '© 2026 Pomi — Yakup Selim Uçar tarafından geliştirildi · Konya, Türkiye',
         'privacy-footer': 'Gizlilik',
         'terms-footer': 'Şartlar',
@@ -288,12 +367,12 @@
         'nav-maker': 'Maker',
         'nav-support': 'Support',
         'nav-get': 'Get the app',
-        'support-title': 'Support — Pomi',
+        'support-title': 'Pomi Support: FAQ and Contact',
         'support-heading': 'Support',
         'support-subheading': 'Need help?',
         'support-lead': 'You can reach us for any questions, suggestions, or issues. We typically respond within 48 hours.',
         'support-s1-title': 'How do I cancel my subscription?',
-        'support-s1-content': 'On your iPhone, go to <strong>Settings → [Your Name] → Subscriptions</strong>, select Pomi, and cancel the subscription. Cancellation takes effect at the end of the current period.',
+        'support-s1-content': 'On your iPhone, go to <strong>Settings → [Your Name] → Subscriptions</strong>, select Pomi, and cancel the subscription. On Android, open Google Play → <strong>Payments &amp; subscriptions → Subscriptions</strong>. Cancellation takes effect at the end of the current period.',
         'support-s2-title': 'I can\'t restore my purchase',
         'support-s2-content': 'Tap the <strong>"Restore Purchases"</strong> button on the paywall screen. Make sure you\'re signed in with the same Apple ID. If the issue persists, send us an email.',
         'support-s3-title': 'My progress was lost',
@@ -302,6 +381,16 @@
         'support-s4-content': 'Refunds are managed through Apple. You can request a refund at <a href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a>.',
         'support-s5-title': 'I want to delete my account',
         'support-s5-content': 'You can delete your account and all your data from the app settings. If you need help, reach out to us using the email above.',
+        'support-s6-title': 'Which devices does Pomi run on, and is it free?',
+        'support-s6-content': 'Pomi runs on iPhone, iPad and Android phones (iOS 15 or later). The core features are free and the app has no ads. Pomi Pro is an optional subscription.',
+        'support-s7-title': 'I forgot my password or the verification email didn\'t arrive',
+        'support-s7-content': 'Use the password reset option on the sign-in screen to get a reset link by email. If the email doesn\'t arrive within a few minutes, check your spam folder. Still nothing? Write to us from your registered email address.',
+        'support-s8-title': 'Notifications aren\'t arriving, what should I do?',
+        'support-s8-content': 'First check that notifications are allowed for Pomi in your device settings: on iPhone, <strong>Settings → Notifications → Pomi</strong>; on Android, <strong>Settings → Apps → Pomi → Notifications</strong>. Battery saver or Focus / Do Not Disturb modes can delay or hide notifications.',
+        'support-s9-title': 'How do I join or create a room?',
+        'support-s9-content': 'Rooms open with an invite code: enter the code a friend shared to join, or create your own room and share its code. Everyone runs their own timer; there is no camera or microphone, only room chat. The conditions shown in the app and plan-based limits apply to creating and joining rooms.',
+        'support-s10-title': 'Does Pomi work offline?',
+        'support-s10-content': 'Yes. The timer and your garden also work offline, and your sessions are saved to your account once you are back online. Rooms, chat and the weekly league need an internet connection.',
         'copyright': '© 2026 Pomi — developed by Yakup Selim Uçar · Konya, Türkiye',
         'privacy-footer': 'Privacy',
         'terms-footer': 'Terms',
@@ -315,7 +404,7 @@
         'nav-maker': 'Criador',
         'nav-support': 'Suporte',
         'nav-get': 'Baixar o app',
-        'support-title': 'Suporte — Pomi',
+        'support-title': 'Suporte do Pomi: FAQ e contato',
         'support-heading': 'Suporte',
         'support-subheading': 'Precisa de ajuda?',
         'support-lead': 'Você pode falar com a gente para qualquer dúvida, sugestão ou problema. Costumamos responder em até 48 horas.',
@@ -329,6 +418,16 @@
         'support-s4-content': 'Os reembolsos são gerenciados pela Apple. Você pode fazer o pedido em <a href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a>.',
         'support-s5-title': 'Quero excluir minha conta',
         'support-s5-content': 'Você pode excluir sua conta e todos os seus dados nas configurações do app. Se precisar de ajuda, fale com a gente pelo e-mail acima.',
+        'support-s6-title': 'Em quais dispositivos o Pomi funciona e é gratuito?',
+        'support-s6-content': 'O Pomi funciona em iPhone, iPad e celulares Android (iOS 15 ou superior). Os recursos principais são gratuitos e o app não tem anúncios. O Pomi Pro é uma assinatura opcional.',
+        'support-s7-title': 'Esqueci minha senha ou o e-mail de verificação não chegou',
+        'support-s7-content': 'Use a opção de redefinir senha na tela de login para receber um link por e-mail. Se o e-mail não chegar em alguns minutos, olhe a pasta de spam. Ainda nada? Escreva para a gente do seu e-mail cadastrado.',
+        'support-s8-title': 'As notificações não chegam, o que fazer?',
+        'support-s8-content': 'Primeiro confira se as notificações do Pomi estão permitidas nos ajustes do aparelho: no iPhone, <strong>Ajustes → Notificações → Pomi</strong>; no Android, <strong>Configurações → Apps → Pomi → Notificações</strong>. A economia de bateria e os modos Foco / Não Perturbe podem atrasar ou esconder notificações.',
+        'support-s9-title': 'Como entro ou crio uma sala?',
+        'support-s9-content': 'As salas abrem com um código de convite: digite o código que um amigo compartilhou para entrar, ou crie sua própria sala e compartilhe o código. Cada um roda o seu próprio timer; não há câmera nem microfone, só o chat da sala. Valem as condições mostradas no app e os limites do seu plano para criar e entrar em salas.',
+        'support-s10-title': 'O Pomi funciona sem internet?',
+        'support-s10-content': 'Sim. O timer e o seu jardim também funcionam offline, e as suas sessões são salvas na conta quando você voltar a ter internet. Salas, chat e a liga semanal precisam de conexão.',
         'copyright': '© 2026 Pomi — desenvolvido por Yakup Selim Uçar · Konya, Turquia',
         'privacy-footer': 'Privacidade',
         'terms-footer': 'Termos',
