@@ -1,8 +1,8 @@
 {
  "de": {
   "name": "Deutsch",
-  "title": "Pomi: Gemeinsam fokussieren",
-  "desc": "Pomodoro-Timer: Pixel-Garten züchten und dein Bundesland an die Spitze bringen",
+  "title": "Pomi: Kostenloser Pomodoro-Timer zum gemeinsamen Lernen",
+  "desc": "Kostenlose Pomodoro-App ohne Werbung: 25 Minuten Fokus, Pixel-Garten, Lernräume mit Freunden und die Bundesländer-Liga. Für iPhone und Android.",
   "h1": "Pomi: Gemeinsam fokussieren",
   "lead": "Pomi ist eine Pomodoro-App im Retro-Pixel-Stil, die Konzentration zum Spiel macht. Jede Lerneinheit lässt deinen Garten wachsen und bringt dein Bundesland auf der Karte voran.",
   "sections": [
@@ -66,6 +66,22 @@
    [
     "Welche Regionen treten in Deutschland an?",
     "Alle 16 Bundesländer. Du wählst dein Bundesland selbst, Pomi erfasst keinen Standort."
+   ],
+   [
+    "Was bedeutet der Name Pomi?",
+    "Pomi ist eine selbst erfundene, niedliche Kurzform von Pomodoro."
+   ],
+   [
+    "Was ist die Pomodoro-Technik?",
+    "Du arbeitest 25 Minuten konzentriert an einer Aufgabe und machst dann 5 Minuten Pause. Nach vier Runden folgt eine längere Pause."
+   ],
+   [
+    "Kann ich mit Freunden ohne Videoanruf lernen?",
+    "Ja. Du erstellst einen Raum und teilst den 6-stelligen Code. Alle sind im selben Raum, jeder mit dem eigenen Timer, ohne Kamera und Mikrofon."
+   ],
+   [
+    "Ist Pomi eine kostenlose Alternative zu Forest?",
+    "Pomi ist eine eigene, kostenlose App ohne Werbung: Jede abgeschlossene Einheit pflanzt etwas in deinem Pixel-Garten."
    ]
   ],
   "cta": "Ohne Werbung. Funktioniert offline und synchronisiert später. Bereit? Dein Bundesland wartet.",
@@ -86,8 +102,8 @@
  },
  "es": {
   "name": "Español",
-  "title": "Pomi: Estudia y Concéntrate",
-  "desc": "Temporizador Pomodoro: cultiva un jardín pixel y lleva tu región a la cima",
+  "title": "Pomi: Temporizador Pomodoro gratis para estudiar juntos",
+  "desc": "App Pomodoro gratis y sin anuncios: 25 minutos de concentración, un jardín pixel, salas para estudiar con amigos y ligas por región. iPhone y Android.",
   "h1": "Pomi: Estudia y Concéntrate",
   "lead": "Pomi es una app Pomodoro en pixel art que convierte la concentración en un juego. Cada sesión de estudio hace crecer tu jardín y hace avanzar tu región en el mapa.",
   "sections": [
@@ -151,6 +167,22 @@
    [
     "¿Qué regiones compiten?",
     "Cada país tiene su liga: Ecuador compite con 24 provincias y Guatemala con 22 departamentos."
+   ],
+   [
+    "¿Qué significa el nombre Pomi?",
+    "Pomi es una forma cariñosa de Pomodoro que inventamos nosotros."
+   ],
+   [
+    "¿Qué es la técnica Pomodoro?",
+    "Trabajas 25 minutos en una sola tarea y descansas 5. Cada cuatro rondas haces un descanso más largo."
+   ],
+   [
+    "¿Puedo estudiar con amigos sin videollamada?",
+    "Sí. Creas una sala y compartes el código de 6 caracteres. Todos están en la misma sala, cada uno con su propio temporizador, sin cámara ni micrófono."
+   ],
+   [
+    "¿Pomi es una alternativa gratuita a Forest?",
+    "Pomi es una app independiente, gratuita y sin anuncios: cada sesión completada planta algo en tu jardín pixel."
    ]
   ],
   "cta": "Sin anuncios. Funciona sin conexión y sincroniza después. ¿Listo? Tu región te espera.",
@@ -167,8 +199,8 @@
  },
  "fr": {
   "name": "Français",
-  "title": "Pomi : Réviser et se focaliser",
-  "desc": "Minuteur Pomodoro : cultivez un jardin pixel et menez votre région au sommet",
+  "title": "Pomi : minuteur Pomodoro gratuit pour réviser ensemble",
+  "desc": "Application Pomodoro gratuite et sans publicité : 25 minutes de concentration, un jardin en pixels, des salles entre amis et des ligues par région.",
   "h1": "Pomi : Réviser et se focaliser",
   "lead": "Pomi est une application Pomodoro en pixel art qui transforme la concentration en jeu. Chaque séance fait pousser votre jardin et avancer votre région sur la carte.",
   "sections": [
@@ -232,6 +264,22 @@
    [
     "Quelles régions s'affrontent ?",
     "Chaque pays a sa ligue : au Canada, les 13 provinces et territoires ; au Maroc, les 12 régions."
+   ],
+   [
+    "Que signifie le nom Pomi ?",
+    "Pomi est un petit nom affectueux de Pomodoro, que nous avons inventé."
+   ],
+   [
+    "Qu'est-ce que la technique Pomodoro ?",
+    "Tu travailles 25 minutes sur une seule tâche, puis tu fais 5 minutes de pause. Après quatre cycles, la pause est plus longue."
+   ],
+   [
+    "Peut-on réviser avec des amis sans appel vidéo ?",
+    "Oui. Crée une salle et partage le code à 6 caractères. Tout le monde est dans la même salle, chacun avec son propre minuteur, sans caméra ni micro."
+   ],
+   [
+    "Pomi est-elle une alternative gratuite à Forest ?",
+    "Pomi est une application indépendante, gratuite et sans publicité : chaque session terminée plante quelque chose dans ton jardin en pixels."
    ]
   ],
   "cta": "Sans publicité. Fonctionne hors ligne puis se synchronise. Prêt ? Votre région vous attend.",
@@ -256,8 +304,8 @@
  },
  "it": {
   "name": "Italiano",
-  "title": "Pomi: Studia e Concentrati",
-  "desc": "Timer Pomodoro: coltiva un giardino pixel e porta la tua regione in cima",
+  "title": "Pomi: timer Pomodoro gratis per studiare insieme",
+  "desc": "App Pomodoro gratuita e senza pubblicità: 25 minuti di concentrazione, un giardino in pixel, stanze con gli amici e leghe regionali. iPhone e Android.",
   "h1": "Pomi: Studia e Concentrati",
   "lead": "Pomi è un'app Pomodoro in pixel art che trasforma la concentrazione in un gioco. Ogni sessione di studio fa crescere il tuo giardino e fa avanzare la tua regione sulla mappa.",
   "sections": [
@@ -321,6 +369,22 @@
    [
     "Quali regioni si sfidano in Italia?",
     "Tutte le 20 regioni. La regione la scegli tu, Pomi non traccia la tua posizione."
+   ],
+   [
+    "Cosa significa il nome Pomi?",
+    "Pomi è un vezzeggiativo di Pomodoro che abbiamo inventato noi."
+   ],
+   [
+    "Che cos'è la tecnica del pomodoro?",
+    "Lavori 25 minuti su un solo compito e fai 5 minuti di pausa. Dopo quattro cicli la pausa è più lunga."
+   ],
+   [
+    "Posso studiare con gli amici senza videochiamata?",
+    "Sì. Crei una stanza e condividi il codice di 6 caratteri. Siete nella stessa stanza, ognuno con il proprio timer, senza fotocamera né microfono."
+   ],
+   [
+    "Quanti pomodori si possono fare in un giorno?",
+    "Per iniziare 3 o 4; con l'esperienza da 8 a 12. Dodici pomodori sono circa 5 ore di concentrazione netta."
    ]
   ],
   "cta": "Niente pubblicità. Funziona offline e si sincronizza dopo. Pronto? La tua regione ti aspetta.",
@@ -337,8 +401,8 @@
  },
  "id": {
   "name": "Bahasa Indonesia",
-  "title": "Pomi: Belajar Bareng & Fokus",
-  "desc": "Timer Pomodoro: tanam kebun piksel, belajar bareng, majukan provinsimu",
+  "title": "Pomi: Timer Pomodoro Gratis untuk Belajar Bareng",
+  "desc": "Aplikasi Pomodoro gratis tanpa iklan: fokus 25 menit, kebun piksel, ruang belajar bareng teman, dan liga antarwilayah. Untuk iPhone dan Android.",
   "h1": "Pomi: Belajar Bareng & Fokus",
   "lead": "Pomi adalah aplikasi Pomodoro bergaya piksel yang mengubah fokus menjadi permainan. Setiap sesi belajar menumbuhkan kebunmu dan memajukan provinsimu di peta.",
   "sections": [
@@ -402,6 +466,22 @@
    [
     "Wilayah mana yang bersaing di Indonesia?",
     "38 provinsi. Kamu memilih provinsimu sendiri; Pomi tidak melacak lokasimu."
+   ],
+   [
+    "Apa arti nama Pomi?",
+    "Pomi adalah versi imut dari kata Pomodoro yang kami ciptakan sendiri."
+   ],
+   [
+    "Apa itu teknik Pomodoro?",
+    "Kamu fokus 25 menit pada satu tugas, lalu istirahat 5 menit. Setelah empat putaran, ambil istirahat yang lebih panjang."
+   ],
+   [
+    "Bisakah belajar bareng teman tanpa video call?",
+    "Bisa. Buat ruang lalu bagikan kode 6 karakter. Semua berada di ruang yang sama, masing-masing dengan timernya sendiri, tanpa kamera dan mikrofon."
+   ],
+   [
+    "Apakah Pomi alternatif gratis untuk Forest?",
+    "Pomi adalah aplikasi tersendiri yang gratis dan tanpa iklan: setiap sesi yang selesai menanam sesuatu di kebun pikselmu."
    ]
   ],
   "cta": "Tanpa iklan. Bisa dipakai offline lalu sinkron. Siap? Provinsimu menunggu.",
@@ -418,8 +498,8 @@
  },
  "ar": {
   "name": "العربية",
-  "title": "Pomi: ادرس وركّز معًا",
-  "desc": "مؤقت بومودورو: ازرع حديقة بكسل وارفع منطقتك إلى الصدارة",
+  "title": "Pomi: مؤقّت بومودورو مجاني للدراسة مع الأصدقاء",
+  "desc": "تطبيق بومودورو مجاني وبلا إعلانات: تركيز لمدة 25 دقيقة، وحديقة بكسلية، وغرف دراسة مع الأصدقاء، ودوريات بين المناطق. على iPhone وAndroid.",
   "h1": "Pomi: ادرس وركّز معًا",
   "lead": "Pomi تطبيق بومودورو بأسلوب البكسل يحوّل التركيز إلى لعبة. كل جلسة دراسة تنمّي حديقتك وتتقدّم بمنطقتك على الخريطة.",
   "sections": [
@@ -483,6 +563,22 @@
    [
     "ما المناطق المتنافسة في المغرب؟",
     "12 جهة. تختار جهتك بنفسك، وPomi لا يتتبّع موقعك."
+   ],
+   [
+    "ما معنى اسم Pomi؟",
+    "‏Pomi اسم لطيف ابتكرناه من كلمة بومودورو (Pomodoro)."
+   ],
+   [
+    "ما هي تقنية بومودورو؟",
+    "تعمل 25 دقيقة على مهمة واحدة ثم تستريح 5 دقائق. وبعد أربع جولات تأخذ استراحة أطول."
+   ],
+   [
+    "هل يمكنني الدراسة مع أصدقائي دون مكالمة فيديو؟",
+    "نعم. أنشئ غرفة وشارك الرمز المكوّن من 6 خانات. يكون الجميع في الغرفة نفسها، ولكل واحد مؤقّته الخاص، دون كاميرا أو ميكروفون."
+   ],
+   [
+    "هل يوجد تطبيق بومودورو مجاني بلا إعلانات؟",
+    "نعم. Pomi مجاني وبلا إعلانات، واشتراك Pomi Pro اختياري."
    ]
   ],
   "cta": "بلا إعلانات. يعمل دون اتصال ثم يزامن. جاهز؟ منطقتك في انتظارك.",
@@ -499,8 +595,8 @@
  },
  "sq": {
   "name": "Shqip",
-  "title": "Pomi: Mëso dhe Përqendrohu",
-  "desc": "Kohëmatës Pomodoro: rrit një kopsht piksel dhe çoje qarkun tënd në krye",
+  "title": "Pomi: Kohëmatës Pomodoro falas për të mësuar bashkë",
+  "desc": "Aplikacion Pomodoro falas dhe pa reklama: 25 minuta përqendrim, kopsht me piksela, dhoma studimi me shokët dhe liga mes rajoneve. iPhone dhe Android.",
   "h1": "Pomi: Mëso dhe Përqendrohu",
   "lead": "Pomi është një aplikacion Pomodoro me stil piksel që e kthen përqendrimin në lojë. Çdo seancë mësimi rrit kopshtin tënd dhe e çon qarkun tënd përpara në hartë.",
   "sections": [
@@ -564,6 +660,22 @@
    [
     "Cilat rajone garojnë në Shqipëri?",
     "12 qarqet. Qarkun e zgjedh vetë; Pomi nuk ndjek vendndodhjen."
+   ],
+   [
+    "Çfarë do të thotë emri Pomi?",
+    "Pomi është një formë përkëdhelëse e fjalës Pomodoro, të cilën e shpikëm vetë."
+   ],
+   [
+    "Çfarë është teknika Pomodoro?",
+    "Punon 25 minuta për një detyrë të vetme dhe bën 5 minuta pushim. Pas katër raundeve vjen një pushim më i gjatë."
+   ],
+   [
+    "A mund të mësoj me shokët pa video-thirrje?",
+    "Po. Krijon një dhomë dhe ndan kodin me 6 karaktere. Të gjithë janë në të njëjtën dhomë, secili me kohëmatësin e vet, pa kamerë dhe mikrofon."
+   ],
+   [
+    "A është Pomi alternativë falas ndaj Forest?",
+    "Pomi është aplikacion më vete, falas dhe pa reklama: çdo seancë e përfunduar mbjell diçka në kopshtin tënd me piksela."
    ]
   ],
   "cta": "Pa reklama. Punon pa internet dhe sinkronizohet më vonë. Gati? Qarku yt po pret.",

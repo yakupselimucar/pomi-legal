@@ -257,7 +257,7 @@ POSTS.append(dict(
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
   slug="how-many-pomodoros-a-day", lang="en", pair="gunde-kac-pomodoro-yapmali",
-  section="Guide", date=D, date_human=DH, rfc822=RFC, read=6, words=1050,
+  section="Guide", date=D, modified="2026-12-09", date_human=DH, rfc822=RFC, read=6, words=1050,
   related=["what-is-the-pomodoro-technique", "pomodoro-vs-flowtime-vs-52-17", "evidence-based-study-techniques"],
   title="How Many Pomodoros a Day? Realistic Targets and the Mistake Everyone Makes",
   short="How many pomodoros a day",
@@ -307,6 +307,7 @@ POSTS.append(dict(
 """,
   faq=[
     ("How many pomodoros should I do a day?", "Three to four for beginners, eight to twelve for experienced users. Twelve pomodoros is about 5 hours of net focus, which is close to the daily ceiling for deep work."),
+    ("Is 4 pomodoros a full day?", "Not a full workday, but a solid study block: 4 pomodoros are 100 minutes of net focus, about 2 hours with breaks. For a beginner or a student who also attends classes, it is a realistic daily target."),
     ("How many hours is 8 pomodoros?", "About 4.5 hours including breaks. The net focus time is 8 × 25 = 200 minutes, or 3 hours and 20 minutes."),
     ("Is it possible to do 16 pomodoros a day?", "Possible for short periods, not sustainable. Sixteen pomodoros with breaks is 9 hours. Outside exceptions like exam week, more than 12 usually causes a productivity drop the next day."),
     ("How many hours should I study a day?", "For a student attending classes, 2 to 2.5 hours of net focus outside class (4 to 6 pomodoros) is enough. For full-time exam preparation, 4 to 6 hours of net focus is the upper limit, with the rest of the time going to review and lighter work."),

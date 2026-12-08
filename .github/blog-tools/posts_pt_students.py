@@ -15,7 +15,7 @@ POSTS = []
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
   slug="melhores-sons-para-estudar-e-focar", lang="pt", pair="odaklanmak-icin-en-iyi-sesler",
-  section="Guia", date=D, date_human=DH, rfc822=RFC, read=6, words=1150,
+  section="Guia", date=D, modified="2026-12-09", date_human=DH, rfc822=RFC, read=6, words=1150,
   related=["melhores-apps-de-foco-para-estudantes", "o-que-e-a-tecnica-pomodoro", "como-usar-o-pomi"],
   title="Os melhores sons para estudar e focar: chuva, cafeteria, ruído branco e música comparados",
   short="Melhores sons para estudar",

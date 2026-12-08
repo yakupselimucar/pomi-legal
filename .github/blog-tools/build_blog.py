@@ -492,7 +492,7 @@ def post_page(p, all_posts):
       </section>
     </article>
   </main>
-{footer(lang)}</body>
+{footer(lang)}<script src="/assets/lang-menu.js" defer></script></body>
 </html>
 """
     return head_common(p["title"], p["desc"], url, lang, extra, og=og_png(p["slug"])) + "</head>\n" + body
@@ -543,7 +543,7 @@ def index_page(lang, all_posts):
       </div>
     </section>
 {groups}  </main>
-{footer(lang)}</body>
+{footer(lang)}<script src="/assets/lang-menu.js" defer></script></body>
 </html>
 """
     return head_common(t["blog_title"], t["blog_desc"], url, lang, extra) + "</head>\n" + body
@@ -571,7 +571,7 @@ def feed(all_posts):
 </rss>
 """
 
-STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23"), ("about.html", "2026-10-22"), ("support.html", "2026-10-22"), ("privacy.html", "2026-10-22"), ("terms.html", "2026-10-22")]
+STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23"), ("about.html", "2026-12-09"), ("support.html", "2026-10-22"), ("privacy.html", "2026-10-22"), ("terms.html", "2026-10-22")]
 # Elle yazılmış, dizine açık hukuki sayfalar (noindex olanlar bilerek yok: indir, oda, dogrula, sifre, arkadas)
 STATIC_PAGES += [("pt/privacidade.html", "2026-11-03"), ("pt/termos.html", "2026-11-03"), ("pt/pais.html", "2026-11-03")]
 STATIC_PAGES += [(f"{l}/{n}.html", "2026-11-26") for l in ("de", "id", "sq", "es", "fr", "ar") for n in ("privacy", "terms")]
@@ -741,7 +741,7 @@ def landing_page(p):
       </section>
     </article>
   </main>
-{footer(lang, base="../blog/")}</body>
+{footer(lang, base="../blog/")}<script src="/assets/lang-menu.js" defer></script></body>
 </html>
 """
     return head_common(p["title"], p["desc"], url, lang, extra, base="../blog/", og=og_png(p["slug"])) + "</head>\n" + body

@@ -22,7 +22,7 @@ META = {
         "Pomodoro mu, 52/17 mi, Flowtime mı? Dürüst Karşılaştırma",
         "Pomodoro, 52/17, Flowtime, 90 dakikalık ultradiyen blok ve zaman bloklama: her tekniğin kökeni, artıları, eksileri ve hangi iş türüne uyduğu."),
     "gunde-kac-pomodoro-yapmali": (
-        "Günde Kaç Pomodoro Yapmalı? Gerçekçi Hedefler",
+        "Günde Kaç Pomodoro Yapılmalı? Gerçekçi Hedefler",
         "Günde kaç pomodoro yapılmalı? Öğrenci, çalışan ve uzaktan çalışanlar için gerçekçi hedefler, kademeli artırma planı ve tükenmişlik işaretleri."),
     "pomodoro-molasinda-ne-yapmali": (
         "Pomodoro Molasında Ne Yapmalı? 12 Mola Önerisi",
@@ -110,7 +110,7 @@ META = {
         "Como parar de procrastinar: 7 métodos que funcionam",
         "Por que procrastinamos e como parar? A raiz emocional, a regra dos 2 minutos, intenções de implementação, Pomodoro e estudar junto, para Enem e concursos."),
     "melhores-sons-para-estudar-e-focar": (
-        "Os melhores sons para estudar e focar, comparados",
+        "Qual o melhor ruído para estudar? Sons comparados",
         "Os melhores sons para estudar: chuva, cafeteria, ruído branco, rosa e marrom, música instrumental e lo-fi comparados. Qual som combina com qual tarefa."),
     "como-parar-de-olhar-o-celular-enquanto-estuda": (
         "Como parar de olhar o celular enquanto estuda: 9 jeitos",
@@ -136,7 +136,7 @@ META = {
     "pomodoro-timer": (None,
         "Free online Pomodoro timer: 25 minutes of focus, 5-minute breaks, a long break every 4 sessions. No sign-up or ads; chime and brown noise built in."),
     "online-kutuphane": (None,
-        "Online kütüphane: Pomi'de arkadaşlarınla aynı odada, herkes kendi Pomodoro sayacıyla birlikte çalışır. Kamera ve mikrofon gerekmez. Ücretsiz."),
+        "Online (sanal) kütüphane: Pomi'de arkadaşlarınla aynı odada, herkes kendi Pomodoro sayacıyla birlikte çalışır. Kamera ve mikrofon gerekmez. Ücretsiz."),
     "timer-pomodoro": (
         "Timer Pomodoro Online Grátis: Sem Anúncios | Pomi",
         "Timer Pomodoro online e gratuito: 25 minutos de foco, 5 de pausa e pausa longa a cada 4 sessões. Sem cadastro e sem anúncios; com aviso sonoro e ruído marrom."),

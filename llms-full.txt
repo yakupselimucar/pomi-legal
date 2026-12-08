@@ -809,7 +809,7 @@ Evet. Pomi'de çalışma ve mola sürelerini ayarlardan değiştirebilirsin. Sea
 
 ---
 
-# Günde Kaç Pomodoro Yapmalı? Gerçekçi Hedefler
+# Günde Kaç Pomodoro Yapılmalı? Gerçekçi Hedefler
 
 URL: https://pomifocus.com/blog/gunde-kac-pomodoro-yapmali.html
 Language: tr
@@ -2391,6 +2391,9 @@ A daily target makes one bad day feel like failure. A weekly target is more forg
 **How many pomodoros should I do a day?**
 Three to four for beginners, eight to twelve for experienced users. Twelve pomodoros is about 5 hours of net focus, which is close to the daily ceiling for deep work.
 
+**Is 4 pomodoros a full day?**
+Not a full workday, but a solid study block: 4 pomodoros are 100 minutes of net focus, about 2 hours with breaks. For a beginner or a student who also attends classes, it is a realistic daily target.
+
 **How many hours is 8 pomodoros?**
 About 4.5 hours including breaks. The net focus time is 8 × 25 = 200 minutes, or 3 hours and 20 minutes.
 
@@ -3627,7 +3630,7 @@ Sozinha, não; a grande maioria dos estudantes procrastina com frequência. Se e
 
 ---
 
-# Os melhores sons para estudar e focar, comparados
+# Qual o melhor ruído para estudar? Sons comparados
 
 URL: https://pomifocus.com/blog/melhores-sons-para-estudar-e-focar.html
 Language: pt

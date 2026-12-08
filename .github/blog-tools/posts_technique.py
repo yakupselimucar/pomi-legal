@@ -116,7 +116,7 @@ POSTS.append(dict(
 # ─────────────────────────────────────────────────────────────────
 POSTS.append(dict(
   slug="gunde-kac-pomodoro-yapmali", lang="tr", pair="how-many-pomodoros-a-day",
-  section="Rehber", date=D, date_human=DH, rfc822=RFC, read=6, words=1100,
+  section="Rehber", date=D, modified="2026-12-09", date_human=DH, rfc822=RFC, read=6, words=1100,
   related=["pomodoro-teknigi-nedir", "pomodoro-molasinda-ne-yapmali", "sinava-hazirlanirken-pomodoro"],
   title="Günde Kaç Pomodoro Yapmalı? Gerçekçi Hedefler ve Sık Yapılan Hata",
   short="Günde kaç pomodoro",

@@ -152,7 +152,7 @@ PAGES.append(dict(
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
   slug="pomodoro-timer", lang="en", pair="pomodoro-sayaci", nav="timer",
-  modified="2026-10-23", modified_human="October 23, 2026",
+  modified="2026-12-09", modified_human="December 9, 2026",
   title="Free Online Pomodoro Timer: No Ads, No Sign-up | Pomi",
   desc="A free online Pomodoro timer: 25 minutes of focus, 5-minute breaks and a long break every 4 sessions. No sign-up, no ads; chime, notifications and brown noise built in.",
   short="Pomodoro timer",
@@ -227,7 +227,7 @@ PAGES.append(dict(
     ("Does the timer stop if I close the tab?", "Yes, closing the tab stops the timer. As long as the tab stays open, time stays accurate even while you work in another tab. If you want a timer that keeps running when the app is closed, you can install Pomi on your phone."),
     ("Why is a Pomodoro 25 minutes?", "Francesco Cirillo chose 25 minutes as long enough to make real progress and earn a break, yet short enough to keep full attention. It is not a scientific limit; if 15 or 50 minutes suits you better, change it in Settings."),
     ("After how many Pomodoros do you take a long break?", "In the classic method you take a 15 to 30-minute long break after four Pomodoros. This timer uses 4 by default, and you can change it in Settings."),
-    ("Is there a Pomodoro app for my phone?", "Pomi is a free Pomodoro app for iPhone and Android. Every completed session grows a plant in your pixel garden, you can study with friends in live rooms and compete for your city on a conquest map. It has no ads."),
+    ("Is there a Pomodoro app without ads for iPhone and Android?", "Yes. Pomi is a free Pomodoro app for iPhone and Android. Every completed session grows a plant in your pixel garden, you can study with friends in live rooms and compete for your city on a conquest map. It has no ads."),
   ],
   cta_h="Keep your sessions on your phone",
   cta_p="In Pomi every 25 minutes grows a plant in your garden, and the timer keeps running when the app is closed. Free and ad-free on iPhone, iPad and Android.",
@@ -239,8 +239,8 @@ PAGES.append(dict(
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
   slug="online-kutuphane", lang="tr", pair="study-together", nav="",
-  modified="2026-10-23", modified_human="23 Ekim 2026",
-  title="Online Kütüphane: Arkadaşlarınla Birlikte Ders Çalış | Pomi",
+  modified="2026-12-09", modified_human="9 Aralık 2026",
+  title="Online Kütüphane ve Sanal Kütüphanede Ders Çalışma | Pomi",
   desc="Online kütüphane ve online ders çalışma: Pomi'de arkadaşlarınla aynı odada, herkes kendi Pomodoro sayacıyla birlikte çalışır. Kamera ve mikrofon gerekmez. Ücretsiz.",
   short="Online kütüphane",
   kicker="Birlikte çalış · Online ders çalışma",
@@ -294,6 +294,7 @@ PAGES.append(dict(
 <p>Pomi odaları iPhone ve Android uygulamasında çalışır. Bilgisayar başındaysan bu sayfadaki <a href="../pomodoro-sayaci/">online Pomodoro sayacını</a> kullanabilirsin; ancak web sayacı odaya bağlanmaz, seanslarını kaydetmez. Arkadaşlarınla aynı odada görünmek için telefonda Pomi'yi aç, çalışmayı bilgisayarda sürdür.</p>""",
   faq=[
     ("Online kütüphane nedir?", "Online kütüphane, insanların aynı saatte, birbirinin çalıştığını bilerek ama konuşmadan ders çalıştığı sanal ortamdır. YouTube study with me yayınları, Discord sunucuları, kameralı görüntülü görüşmeler ve Pomi gibi uygulamalardaki odalar bu amaçla kullanılır."),
+    ("Sanal kütüphanede ders çalışma nasıl yapılır?", "Bir çalışma süresi belirle, arkadaşlarınla aynı sanal odaya gir ve herkes kendi Pomodoro sayacını başlatsın. Pomi'de bunun için oda açıp 6 haneli davet kodunu paylaşman yeterli; kamera ve mikrofon gerekmez."),
     ("Pomi'de online kütüphane ücretsiz mi?", "Evet. Pomi ücretsiz indirilir ve oda kurup arkadaşlarınla birlikte çalışmak için ödeme gerekmez. Reklam yoktur; isteğe bağlı bir Pomi Pro aboneliği vardır."),
     ("Birlikte ders çalışırken kamera ya da mikrofon açmam gerekiyor mu?", "Hayır. Pomi odalarında kamera ya da mikrofon gerekmez; odada kimlerin çalıştığını görürsün, herkes kendi sayacıyla sessizce çalışır. İstersen molada oda sohbetinden yazışabilirsin."),
     ("Pomi odalarında ortak bir sayaç var mı?", "Hayır. Herkes aynı odada ama kendi Pomodoro sayacıyla çalışır. Biri mola verdiğinde ya da seansı bitirdiğinde diğerlerinin seansı devam eder."),
@@ -470,7 +471,7 @@ PAGES.append(dict(
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
   slug="estudar-junto", lang="pt", pair="online-kutuphane", nav="",
-  modified="2026-11-03", modified_human="3 de novembro de 2026",
+  modified="2026-12-09", modified_human="9 de dezembro de 2026",
   title="Estudar Junto Online: Biblioteca Virtual com Amigos | Pomi",
   desc="Estudar junto online em uma biblioteca virtual: nas salas do Pomi, você e os seus amigos trabalham na mesma sala, cada um no seu timer Pomodoro. Sem câmera e sem microfone. Grátis.",
   short="Estudar junto",
@@ -525,6 +526,7 @@ PAGES.append(dict(
 <p>As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o <a href="../timer-pomodoro/">timer Pomodoro online</a> deste site, mas o timer web não entra em uma sala nem salva as suas sessões. Para aparecer na sala com os seus amigos, abra o Pomi no celular e continue trabalhando no computador.</p>""",
   faq=[
     ("O que é uma biblioteca virtual?", "Uma biblioteca virtual é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. Transmissões study with me no YouTube, servidores do Discord, chamadas de vídeo e salas em apps como o Pomi são usados para isso."),
+    ("Como estudar junto com um amigo à distância sem chamada de vídeo?", "Crie uma sala no Pomi e envie o código de 6 caracteres para o seu amigo. Vocês aparecem na mesma sala e cada um usa o seu próprio timer Pomodoro, sem câmera nem microfone; nas pausas, dá para conversar pelo chat."),
     ("Estudar junto no Pomi é gratuito?", "É. O Pomi é gratuito para baixar, e criar uma sala para estudar com amigos não exige pagamento. Não há anúncios; existe uma assinatura opcional do Pomi Pro."),
     ("Preciso ligar a câmera ou o microfone?", "Não. As salas do Pomi não precisam de câmera nem de microfone; você vê quem está trabalhando na sala e cada um trabalha em silêncio no seu timer. Nas pausas, dá para trocar mensagens no chat da sala."),
     ("Existe timer compartilhado nas salas do Pomi?", "Não. Todo mundo está na mesma sala, mas cada um no seu próprio timer Pomodoro. Quando alguém faz uma pausa ou termina uma sessão, os outros continuam."),
