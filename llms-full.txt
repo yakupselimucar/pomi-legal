@@ -4696,3 +4696,177 @@ Não. Cada pessoa usa o próprio timer; o salão só mostra quem está focando o
 
 **Excluir uma etiqueta apaga meu tempo de estudo?**
 Não. As sessões e o tempo de foco continuam salvos, apenas sem etiqueta.
+
+
+---
+
+# Pomi Ülke Ligleri: Hangi Ülkelerde Fetih Haritası Var?
+
+URL: https://pomifocus.com/blog/pomi-hangi-ulkelerde-lig-var.html
+Language: tr
+Published: 2026-12-09
+Section: Pomi
+
+Pomi'de 12 ülkenin fetih haritası ligi var: Türkiye, Brezilya, ABD, Almanya ve diğerleri. Bölge sayıları ve kurallar.
+
+**Kısa cevap:** Kısa cevap: Pomi 1.6.0 ile 12 ülkenin ayrı ligi var. Her ülkenin kendi haritası ve sıralaması bulunur; Türkiye ligi 81 ille devam eder.
+
+## Hangi ülkeler var?
+
+| Ülke | Yarışan bölgeler
+
+| Türkiye | 81 il
+
+| Brezilya | 27 eyalet (DF dahil)
+
+| ABD | 51 bölge (50 eyalet + DC)
+
+| Kanada | 13 eyalet ve bölge
+
+| Birleşik Krallık | 12 bölge
+
+| Almanya | 16 eyalet
+
+| İtalya | 20 bölge
+
+| Endonezya | 38 il
+
+| Arnavutluk | 12 il
+
+| Fas | 12 bölge
+
+| Ekvador | 24 il
+
+| Guatemala | 22 departman
+
+## Lig nasıl işler?
+
+Bölgeni kendin seçersin; Pomi konumunu takip etmez. Odak dakikaların bölgenin kişi başı ortalamasına katkı verir ve her pazartesi yeni sezon başlar. Ayrıntılar fetih haritası yazısında.
+
+## Ülke ligi nasıl değiştirilir?
+
+Ayarlar'daki “Bölgem” bölümünden taşınabilirsin. Başka ülkeye geçmek harita, sıralama ve sezonu değiştirir; sezon bitene kadar tekrar değiştiremezsin.
+
+## Sık sorulan sorular
+
+**Pomi'de kaç ülkenin ligi var?**
+Pomi 1.6.0 ile 12 ülkenin kendi fetih haritası ligi var.
+
+**Yurtdışında yaşıyorsam Türkiye liginde kalabilir miyim?**
+Evet. Ligi bölge seçimin belirler; Pomi konumunu takip etmez.
+
+
+---
+
+# Pomi Country Leagues: Which Countries Have a Study Map?
+
+URL: https://pomifocus.com/blog/pomi-country-leagues.html
+Language: en
+Published: 2026-12-09
+Section: Pomi
+
+Pomi has study map leagues in 12 countries, including the US, UK, Canada, Germany and Italy. Regions and rules.
+
+**Short answer:** Short answer: as of Pomi 1.6.0, 12 countries have their own league. In each one, regions compete on a pixel map using the time people spend focusing.
+
+## Which countries are included?
+
+| Country | Competing regions
+
+| Turkey | 81 provinces
+
+| Brazil | 27 states (incl. DF)
+
+| United States | 51 regions (50 states + DC)
+
+| Canada | 13 provinces and territories
+
+| United Kingdom | 12 regions
+
+| Germany | 16 states
+
+| Italy | 20 regions
+
+| Indonesia | 38 provinces
+
+| Albania | 12 counties
+
+| Morocco | 12 regions
+
+| Ecuador | 24 provinces
+
+| Guatemala | 22 departments
+
+## How does a league work?
+
+You pick your region yourself; Pomi doesn't track your location. Your focus minutes count toward your region's average per person, so smaller regions can win. A new season starts every Monday.
+
+## Can you switch countries?
+
+Yes, from “My region” in Settings. Moving to another country changes your map, ranking and season, and you can't switch again until the season ends.
+
+## Frequently asked questions
+
+**How many countries have a Pomi league?**
+Twelve countries have their own league as of Pomi 1.6.0.
+
+**Does Pomi use my location?**
+No. You choose your region yourself and Pomi does not track your location.
+
+
+---
+
+# Ligas do Pomi: quais países têm mapa de conquista?
+
+URL: https://pomifocus.com/blog/ligas-do-pomi-por-pais.html
+Language: pt
+Published: 2026-12-09
+Section: Pomi
+
+O Pomi tem ligas em 12 países. O Brasil disputa com 27 estados. Veja a lista de países, regiões e regras.
+
+**Resposta rápida:** Resposta curta: a partir do Pomi 1.6.0, 12 países têm liga própria. No Brasil, os 27 estados disputam o mapa com o tempo de foco de cada um.
+
+## Quais países participam?
+
+| País | Regiões na disputa
+
+| Turquia | 81 províncias
+
+| Brasil | 27 estados (com o DF)
+
+| Estados Unidos | 51 regiões (50 estados + DC)
+
+| Canadá | 13 províncias e territórios
+
+| Reino Unido | 12 regiões
+
+| Alemanha | 16 estados
+
+| Itália | 20 regiões
+
+| Indonésia | 38 províncias
+
+| Albânia | 12 condados
+
+| Marrocos | 12 regiões
+
+| Equador | 24 províncias
+
+| Guatemala | 22 departamentos
+
+## Como funciona a liga?
+
+Você escolhe o seu estado; o Pomi não rastreia a sua localização. Seus minutos de foco contam para a média por pessoa, então estados pequenos também podem vencer. Toda segunda-feira começa uma temporada.
+
+## Dá para trocar de país?
+
+Sim, em “Minha região”, nos Ajustes. Mudar de país troca o mapa, o ranking e a temporada, e só dá para mudar de novo quando a temporada acabar.
+
+## Perguntas frequentes
+
+**Quantos países têm liga no Pomi?**
+Doze países têm liga própria a partir do Pomi 1.6.0.
+
+**O Pomi usa a minha localização?**
+Não. Você escolhe a sua região e o Pomi não rastreia a localização.

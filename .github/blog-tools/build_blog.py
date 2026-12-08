@@ -31,10 +31,10 @@ import json, html, os, re, sys, unicodedata
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(__file__))
 from brand_mark import BRAND_SVG
-import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, posts_changelog, landing_content, seo_meta
+import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, posts_changelog, posts_countries, landing_content, seo_meta
 
 POSTS = (posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS
-         + posts_en.POSTS + posts_pt.POSTS + posts_changelog.POSTS)
+         + posts_en.POSTS + posts_pt.POSTS + posts_changelog.POSTS + posts_countries.POSTS)
 
 # Arama sonucu başlık/açıklama uzunlukları seo_meta.py'den (hedef: title<=60, desc<=160).
 SEO_WARNINGS = seo_meta.apply(POSTS + landing_content.PAGES)
@@ -575,6 +575,9 @@ STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23")
 # Elle yazılmış, dizine açık hukuki sayfalar (noindex olanlar bilerek yok: indir, oda, dogrula, sifre, arkadas)
 STATIC_PAGES += [("pt/privacidade.html", "2026-11-03"), ("pt/termos.html", "2026-11-03"), ("pt/pais.html", "2026-11-03")]
 STATIC_PAGES += [(f"{l}/{n}.html", "2026-11-26") for l in ("de", "id", "sq", "es", "fr", "ar") for n in ("privacy", "terms")]
+STATIC_PAGES += [(p, "2026-12-08") for p in ("it/privacy.html", "it/terms.html", "en-ca/privacy.html",
+                                             "fr-ca/privacy.html", "fr-ca/terms.html", "de/impressum.html")]
+STATIC_PAGES += [(f"{l}/", "2026-12-09") for l in ("de", "es", "fr", "it", "id", "ar", "sq")]
 STATIC_PAGES += [(q["slug"] + "/", q["modified"]) for q in landing_content.PAGES]
 
 def sitemap(all_posts):

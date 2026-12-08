@@ -1,0 +1,581 @@
+{
+ "de": {
+  "name": "Deutsch",
+  "title": "Pomi: Gemeinsam fokussieren",
+  "desc": "Pomodoro-Timer: Pixel-Garten züchten und dein Bundesland an die Spitze bringen",
+  "h1": "Pomi: Gemeinsam fokussieren",
+  "lead": "Pomi ist eine Pomodoro-App im Retro-Pixel-Stil, die Konzentration zum Spiel macht. Jede Lerneinheit lässt deinen Garten wachsen und bringt dein Bundesland auf der Karte voran.",
+  "sections": [
+   [
+    "POMODORO-TIMER",
+    [
+     "Klassisch 25/5 oder mit deinen eigenen Zeiten",
+     "Vollbild-Fokusszenen für den Schreibtisch",
+     "Der Timer läuft weiter, wenn du die App schließt, und meldet sich am Ende",
+     "Umgebungsgeräusche für mehr Konzentration"
+    ]
+   ],
+   [
+    "BUNDESLÄNDER-DUELL",
+    [
+     "Alle 16 Bundesländer treten in der Deutschland-Liga an",
+     "Jede Fokusminute erobert Gebiet auf der Pixelkarte",
+     "Faire Regeln: Gewertet wird der Durchschnitt pro Person, so können auch kleine Länder gewinnen",
+     "Jeden Montag startet eine neue Saison mit Münzen und Abzeichen",
+     "Du wählst dein Bundesland selbst; Pomi erfasst keinen Standort"
+    ]
+   ],
+   [
+    "DEIN GARTEN",
+    [
+     "Jede abgeschlossene Einheit pflanzt etwas Neues",
+     "Kaufe mit Münzen neue Arten und vervollständige deine Sammlung"
+    ]
+   ],
+   [
+    "GEMEINSAM LERNEN",
+    [
+     "Tritt Live-Räumen bei und sieh, wer gerade fokussiert",
+     "Füge Freunde per Code oder Link hinzu und stupst euch an"
+    ]
+   ],
+   [
+    "AUFGABEN UND STATISTIK",
+    [
+     "Plane deinen Tag, hake Aufgaben ab und halte deine Serie",
+     "Fokusstunden pro Tag, Woche und Monat"
+    ]
+   ],
+   [
+    "POMI PRO (OPTIONAL)",
+    [
+     "Ausführliche Auswertungen, dunkles Design, besondere Klänge, legendäre Pflanzen, Widgets, unbegrenzte Aufgaben und mehr Räume"
+    ]
+   ]
+  ],
+  "faq_title": "Häufige Fragen",
+  "faq": [
+   [
+    "Ist Pomi kostenlos?",
+    "Ja. Pomi ist kostenlos und ohne Werbung. Pomi Pro ist optional."
+   ],
+   [
+    "Gibt es Pomi auf Deutsch?",
+    "Ja. Die App ist auf Deutsch und läuft auf iPhone, iPad und Android."
+   ],
+   [
+    "Welche Regionen treten in Deutschland an?",
+    "Alle 16 Bundesländer. Du wählst dein Bundesland selbst, Pomi erfasst keinen Standort."
+   ]
+  ],
+  "cta": "Ohne Werbung. Funktioniert offline und synchronisiert später. Bereit? Dein Bundesland wartet.",
+  "legal": [
+   [
+    "Datenschutz",
+    "/de/privacy.html"
+   ],
+   [
+    "Nutzungsbedingungen",
+    "/de/terms.html"
+   ],
+   [
+    "Impressum",
+    "/de/impressum.html"
+   ]
+  ]
+ },
+ "es": {
+  "name": "Español",
+  "title": "Pomi: Estudia y Concéntrate",
+  "desc": "Temporizador Pomodoro: cultiva un jardín pixel y lleva tu región a la cima",
+  "h1": "Pomi: Estudia y Concéntrate",
+  "lead": "Pomi es una app Pomodoro en pixel art que convierte la concentración en un juego. Cada sesión de estudio hace crecer tu jardín y hace avanzar tu región en el mapa.",
+  "sections": [
+   [
+    "TEMPORIZADOR POMODORO",
+    [
+     "El clásico 25/5 o las duraciones que prefieras",
+     "Escenas a pantalla completa para tu escritorio",
+     "El temporizador sigue aunque cierres la app y te avisa al terminar",
+     "Sonidos ambientales para mantener la concentración"
+    ]
+   ],
+   [
+    "GUERRA DE REGIONES",
+    [
+     "Cada país tiene su liga: Ecuador por provincias, Guatemala por departamentos",
+     "Cada minuto de enfoque conquista territorio en el mapa",
+     "Reglas justas: cuenta el promedio por persona, así también ganan las regiones pequeñas",
+     "Cada lunes empieza una temporada, con monedas e insignias",
+     "Tú eliges tu región; Pomi no rastrea tu ubicación"
+    ]
+   ],
+   [
+    "TU JARDÍN",
+    [
+     "Cada sesión completada planta algo nuevo",
+     "Usa tus monedas para nuevas especies y completa la colección"
+    ]
+   ],
+   [
+    "ESTUDIAR JUNTOS",
+    [
+     "Entra en salas en vivo y mira quién se está concentrando",
+     "Agrega amigos con un código o enlace y anímense"
+    ]
+   ],
+   [
+    "TAREAS Y ESTADÍSTICAS",
+    [
+     "Planifica tu día, marca tareas y mantén tu racha",
+     "Horas de enfoque por día, semana y mes"
+    ]
+   ],
+   [
+    "POMI PRO (OPCIONAL)",
+    [
+     "Análisis detallados, tema oscuro, sonidos especiales, plantas legendarias, widgets, tareas ilimitadas y más salas"
+    ]
+   ]
+  ],
+  "faq_title": "Preguntas frecuentes",
+  "faq": [
+   [
+    "¿Pomi es gratis?",
+    "Sí. Pomi es gratis y sin anuncios. Pomi Pro es opcional."
+   ],
+   [
+    "¿Pomi está en español?",
+    "Sí. La app está en español y funciona en iPhone, iPad y Android."
+   ],
+   [
+    "¿Qué regiones compiten?",
+    "Cada país tiene su liga: Ecuador compite con 24 provincias y Guatemala con 22 departamentos."
+   ]
+  ],
+  "cta": "Sin anuncios. Funciona sin conexión y sincroniza después. ¿Listo? Tu región te espera.",
+  "legal": [
+   [
+    "Privacidad",
+    "/es/privacy.html"
+   ],
+   [
+    "Términos",
+    "/es/terms.html"
+   ]
+  ]
+ },
+ "fr": {
+  "name": "Français",
+  "title": "Pomi : Réviser et se focaliser",
+  "desc": "Minuteur Pomodoro : cultivez un jardin pixel et menez votre région au sommet",
+  "h1": "Pomi : Réviser et se focaliser",
+  "lead": "Pomi est une application Pomodoro en pixel art qui transforme la concentration en jeu. Chaque séance fait pousser votre jardin et avancer votre région sur la carte.",
+  "sections": [
+   [
+    "MINUTEUR POMODORO",
+    [
+     "Le classique 25/5 ou vos propres durées",
+     "Scènes en plein écran pour votre bureau",
+     "Le minuteur continue quand vous fermez l'appli et vous prévient à la fin",
+     "Sons d'ambiance pour rester concentré"
+    ]
+   ],
+   [
+    "GUERRE DES RÉGIONS",
+    [
+     "Chaque pays a sa ligue et sa carte : 13 provinces et territoires au Canada, 12 régions au Maroc",
+     "Chaque minute de concentration conquiert du terrain sur la carte",
+     "Règle équitable : on compte la moyenne par personne, les petites régions peuvent gagner",
+     "Une saison démarre chaque lundi, avec pièces et badges",
+     "Vous choisissez votre région ; Pomi ne suit pas votre position"
+    ]
+   ],
+   [
+    "VOTRE JARDIN",
+    [
+     "Chaque séance terminée plante quelque chose de nouveau",
+     "Dépensez vos pièces pour de nouvelles espèces et complétez la collection"
+    ]
+   ],
+   [
+    "RÉVISER ENSEMBLE",
+    [
+     "Rejoignez des salles en direct et voyez qui se concentre",
+     "Ajoutez des amis par code ou lien et motivez-vous"
+    ]
+   ],
+   [
+    "TÂCHES ET STATISTIQUES",
+    [
+     "Planifiez la journée, cochez vos tâches et gardez votre série",
+     "Heures de concentration par jour, semaine et mois"
+    ]
+   ],
+   [
+    "POMI PRO (FACULTATIF)",
+    [
+     "Analyses détaillées, thème sombre, sons spéciaux, plantes légendaires, widgets, tâches illimitées et plus de salles"
+    ]
+   ]
+  ],
+  "faq_title": "Questions fréquentes",
+  "faq": [
+   [
+    "Pomi est-il gratuit ?",
+    "Oui. Pomi est gratuit et sans publicité. Pomi Pro est facultatif."
+   ],
+   [
+    "Pomi existe-t-il en français ?",
+    "Oui. L'application est en français et fonctionne sur iPhone, iPad et Android."
+   ],
+   [
+    "Quelles régions s'affrontent ?",
+    "Chaque pays a sa ligue : au Canada, les 13 provinces et territoires ; au Maroc, les 12 régions."
+   ]
+  ],
+  "cta": "Sans publicité. Fonctionne hors ligne puis se synchronise. Prêt ? Votre région vous attend.",
+  "legal": [
+   [
+    "Confidentialité",
+    "/fr/privacy.html"
+   ],
+   [
+    "Conditions",
+    "/fr/terms.html"
+   ],
+   [
+    "Confidentialité (Canada)",
+    "/fr-ca/privacy.html"
+   ],
+   [
+    "Conditions (Canada)",
+    "/fr-ca/terms.html"
+   ]
+  ]
+ },
+ "it": {
+  "name": "Italiano",
+  "title": "Pomi: Studia e Concentrati",
+  "desc": "Timer Pomodoro: coltiva un giardino pixel e porta la tua regione in cima",
+  "h1": "Pomi: Studia e Concentrati",
+  "lead": "Pomi è un'app Pomodoro in pixel art che trasforma la concentrazione in un gioco. Ogni sessione di studio fa crescere il tuo giardino e fa avanzare la tua regione sulla mappa.",
+  "sections": [
+   [
+    "TIMER POMODORO",
+    [
+     "Il classico 25/5 o le durate che preferisci",
+     "Scene a schermo intero per la scrivania",
+     "Il timer continua anche se chiudi l'app e ti avvisa alla fine",
+     "Suoni ambientali per restare concentrato"
+    ]
+   ],
+   [
+    "GUERRA DELLE REGIONI",
+    [
+     "Le 20 regioni italiane si sfidano nella lega Italia",
+     "Ogni minuto di concentrazione conquista territorio sulla mappa",
+     "Regole eque: conta la media per persona, così vincono anche le regioni piccole",
+     "Ogni lunedì parte una nuova stagione, con monete e badge",
+     "La regione la scegli tu; Pomi non traccia la tua posizione"
+    ]
+   ],
+   [
+    "IL TUO GIARDINO",
+    [
+     "Ogni sessione completata pianta qualcosa di nuovo",
+     "Spendi le monete per nuove specie e completa la collezione"
+    ]
+   ],
+   [
+    "STUDIARE INSIEME",
+    [
+     "Entra nelle stanze dal vivo e guarda chi si sta concentrando",
+     "Aggiungi amici con un codice o un link e spronatevi a vicenda"
+    ]
+   ],
+   [
+    "ATTIVITÀ E STATISTICHE",
+    [
+     "Organizza la giornata, spunta le attività e mantieni la serie",
+     "Ore di concentrazione per giorno, settimana e mese"
+    ]
+   ],
+   [
+    "POMI PRO (FACOLTATIVO)",
+    [
+     "Analisi approfondite, tema scuro, suoni speciali, piante leggendarie, widget, attività illimitate e più stanze"
+    ]
+   ]
+  ],
+  "faq_title": "Domande frequenti",
+  "faq": [
+   [
+    "Pomi è gratis?",
+    "Sì. Pomi è gratis e senza pubblicità. Pomi Pro è facoltativo."
+   ],
+   [
+    "Pomi è in italiano?",
+    "Sì. L'app è in italiano e funziona su iPhone, iPad e Android."
+   ],
+   [
+    "Quali regioni si sfidano in Italia?",
+    "Tutte le 20 regioni. La regione la scegli tu, Pomi non traccia la tua posizione."
+   ]
+  ],
+  "cta": "Niente pubblicità. Funziona offline e si sincronizza dopo. Pronto? La tua regione ti aspetta.",
+  "legal": [
+   [
+    "Privacy",
+    "/it/privacy.html"
+   ],
+   [
+    "Termini",
+    "/it/terms.html"
+   ]
+  ]
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "title": "Pomi: Belajar Bareng & Fokus",
+  "desc": "Timer Pomodoro: tanam kebun piksel, belajar bareng, majukan provinsimu",
+  "h1": "Pomi: Belajar Bareng & Fokus",
+  "lead": "Pomi adalah aplikasi Pomodoro bergaya piksel yang mengubah fokus menjadi permainan. Setiap sesi belajar menumbuhkan kebunmu dan memajukan provinsimu di peta.",
+  "sections": [
+   [
+    "TIMER POMODORO",
+    [
+     "Pola klasik 25/5 atau durasi pilihanmu",
+     "Tampilan fokus layar penuh untuk meja belajar",
+     "Timer tetap berjalan saat aplikasi ditutup dan memberi tahu saat selesai",
+     "Suara suasana untuk menjaga konsentrasi"
+    ]
+   ],
+   [
+    "PERANG WILAYAH",
+    [
+     "38 provinsi bersaing di liga Indonesia",
+     "Setiap menit fokus merebut wilayah di peta",
+     "Aturan adil: yang dihitung rata-rata per orang, jadi provinsi kecil pun bisa menang",
+     "Musim baru tiap Senin, dengan koin dan lencana",
+     "Provinsi kamu pilih sendiri; Pomi tidak melacak lokasimu"
+    ]
+   ],
+   [
+    "KEBUNMU",
+    [
+     "Setiap sesi selesai menanam sesuatu yang baru",
+     "Gunakan koin untuk spesies baru dan lengkapi koleksi"
+    ]
+   ],
+   [
+    "BELAJAR BARENG",
+    [
+     "Gabung ruang langsung dan lihat siapa yang sedang fokus",
+     "Tambah teman lewat kode atau tautan dan saling menyemangati"
+    ]
+   ],
+   [
+    "TUGAS DAN STATISTIK",
+    [
+     "Rencanakan harimu, centang tugas, dan jaga rentetanmu",
+     "Jam fokus per hari, minggu, dan bulan"
+    ]
+   ],
+   [
+    "POMI PRO (OPSIONAL)",
+    [
+     "Analisis mendalam, tema gelap, suara spesial, tanaman legendaris, widget, tugas tanpa batas, dan lebih banyak ruang"
+    ]
+   ]
+  ],
+  "faq_title": "Pertanyaan umum",
+  "faq": [
+   [
+    "Apakah Pomi gratis?",
+    "Ya. Pomi gratis dan tanpa iklan. Pomi Pro bersifat opsional."
+   ],
+   [
+    "Apakah Pomi tersedia dalam Bahasa Indonesia?",
+    "Ya. Aplikasinya berbahasa Indonesia dan berjalan di iPhone, iPad, dan Android."
+   ],
+   [
+    "Wilayah mana yang bersaing di Indonesia?",
+    "38 provinsi. Kamu memilih provinsimu sendiri; Pomi tidak melacak lokasimu."
+   ]
+  ],
+  "cta": "Tanpa iklan. Bisa dipakai offline lalu sinkron. Siap? Provinsimu menunggu.",
+  "legal": [
+   [
+    "Privasi",
+    "/id/privacy.html"
+   ],
+   [
+    "Ketentuan",
+    "/id/terms.html"
+   ]
+  ]
+ },
+ "ar": {
+  "name": "العربية",
+  "title": "Pomi: ادرس وركّز معًا",
+  "desc": "مؤقت بومودورو: ازرع حديقة بكسل وارفع منطقتك إلى الصدارة",
+  "h1": "Pomi: ادرس وركّز معًا",
+  "lead": "Pomi تطبيق بومودورو بأسلوب البكسل يحوّل التركيز إلى لعبة. كل جلسة دراسة تنمّي حديقتك وتتقدّم بمنطقتك على الخريطة.",
+  "sections": [
+   [
+    "مؤقت بومودورو",
+    [
+     "الطريقة الكلاسيكية 25/5 أو المدد التي تناسبك",
+     "مشاهد تركيز بملء الشاشة لمكتبك",
+     "يستمر المؤقت عند إغلاق التطبيق وينبّهك عند الانتهاء",
+     "أصوات محيطة تساعدك على التركيز"
+    ]
+   ],
+   [
+    "حرب المناطق",
+    [
+     "لكل بلد دوريه وخريطته؛ في المغرب تتنافس 12 جهة",
+     "كل دقيقة تركيز تكسب أرضًا على الخريطة",
+     "قاعدة عادلة: يُحتسب متوسط الفرد، فتستطيع المناطق الصغيرة الفوز",
+     "موسم جديد كل يوم اثنين مع عملات وشارات",
+     "أنت تختار منطقتك، وPomi لا يتتبّع موقعك"
+    ]
+   ],
+   [
+    "حديقتك",
+    [
+     "كل جلسة مكتملة تزرع شيئًا جديدًا",
+     "استخدم العملات لأنواع جديدة وأكمل مجموعتك"
+    ]
+   ],
+   [
+    "ادرسوا معًا",
+    [
+     "انضم إلى الغرف المباشرة وشاهد من يركّز الآن",
+     "أضف أصدقاءك برمز أو رابط وشجّعوا بعضكم"
+    ]
+   ],
+   [
+    "المهام والإحصاءات",
+    [
+     "خطّط يومك وأنجز مهامك وحافظ على سلسلتك",
+     "ساعات التركيز حسب اليوم والأسبوع والشهر"
+    ]
+   ],
+   [
+    "POMI PRO (اختياري)",
+    [
+     "تحليلات مفصّلة، ومظهر داكن، وأصوات خاصة، ونباتات أسطورية، وأدوات الشاشة الرئيسية، ومهام بلا حدود، وغرف أكثر"
+    ]
+   ]
+  ],
+  "faq_title": "الأسئلة الشائعة",
+  "faq": [
+   [
+    "هل تطبيق Pomi مجاني؟",
+    "نعم. Pomi مجاني وبلا إعلانات، وPomi Pro اختياري."
+   ],
+   [
+    "هل يتوفر Pomi بالعربية؟",
+    "نعم. التطبيق متوفر بالعربية على iPhone وiPad وAndroid."
+   ],
+   [
+    "ما المناطق المتنافسة في المغرب؟",
+    "12 جهة. تختار جهتك بنفسك، وPomi لا يتتبّع موقعك."
+   ]
+  ],
+  "cta": "بلا إعلانات. يعمل دون اتصال ثم يزامن. جاهز؟ منطقتك في انتظارك.",
+  "legal": [
+   [
+    "الخصوصية",
+    "/ar/privacy.html"
+   ],
+   [
+    "الشروط",
+    "/ar/terms.html"
+   ]
+  ]
+ },
+ "sq": {
+  "name": "Shqip",
+  "title": "Pomi: Mëso dhe Përqendrohu",
+  "desc": "Kohëmatës Pomodoro: rrit një kopsht piksel dhe çoje qarkun tënd në krye",
+  "h1": "Pomi: Mëso dhe Përqendrohu",
+  "lead": "Pomi është një aplikacion Pomodoro me stil piksel që e kthen përqendrimin në lojë. Çdo seancë mësimi rrit kopshtin tënd dhe e çon qarkun tënd përpara në hartë.",
+  "sections": [
+   [
+    "KOHËMATËSI POMODORO",
+    [
+     "Klasikja 25/5 ose kohëzgjatjet e tua",
+     "Skena në ekran të plotë për tryezën",
+     "Kohëmatësi vazhdon edhe kur e mbyll aplikacionin dhe të njofton në fund",
+     "Tinguj ambienti për përqendrim"
+    ]
+   ],
+   [
+    "LUFTA E QARQEVE",
+    [
+     "12 qarqet garojnë në ligën e Shqipërisë",
+     "Çdo minutë përqendrimi pushton territor në hartë",
+     "Rregull i drejtë: llogaritet mesatarja për person, ndaj fitojnë edhe qarqet e vogla",
+     "Çdo të hënë nis një sezon i ri, me monedha dhe distinktivë",
+     "Qarkun e zgjedh vetë; Pomi nuk ndjek vendndodhjen"
+    ]
+   ],
+   [
+    "KOPSHTI YT",
+    [
+     "Çdo seancë e përfunduar mbjell diçka të re",
+     "Përdor monedhat për lloje të reja dhe plotëso koleksionin"
+    ]
+   ],
+   [
+    "MËSONI BASHKË",
+    [
+     "Hyr në dhoma të drejtpërdrejta dhe shiko kush po përqendrohet",
+     "Shto miq me kod ose lidhje"
+    ]
+   ],
+   [
+    "DETYRAT DHE STATISTIKAT",
+    [
+     "Planifiko ditën, shëno detyrat dhe ruaj serinë",
+     "Orët e përqendrimit sipas ditës, javës dhe muajit"
+    ]
+   ],
+   [
+    "POMI PRO (SIPAS DËSHIRËS)",
+    [
+     "Analiza të detajuara, temë e errët, tinguj të veçantë, bimë legjendare, widget-e, detyra pa kufi dhe më shumë dhoma"
+    ]
+   ]
+  ],
+  "faq_title": "Pyetje të shpeshta",
+  "faq": [
+   [
+    "A është Pomi falas?",
+    "Po. Pomi është falas dhe pa reklama. Pomi Pro është sipas dëshirës."
+   ],
+   [
+    "A është Pomi në shqip?",
+    "Po. Aplikacioni është në shqip dhe punon në iPhone, iPad dhe Android."
+   ],
+   [
+    "Cilat rajone garojnë në Shqipëri?",
+    "12 qarqet. Qarkun e zgjedh vetë; Pomi nuk ndjek vendndodhjen."
+   ]
+  ],
+  "cta": "Pa reklama. Punon pa internet dhe sinkronizohet më vonë. Gati? Qarku yt po pret.",
+  "legal": [
+   [
+    "Privatësia",
+    "/sq/privacy.html"
+   ],
+   [
+    "Kushtet",
+    "/sq/terms.html"
+   ]
+  ]
+ }
+}

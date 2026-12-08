@@ -18,6 +18,8 @@ import os
 import re
 import sys
 
+import build_countries
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://pomifocus.com/"
 ENTRY = re.compile(r"""(?:'([\w-]+)'|([A-Za-z_]\w*))\s*:\s*'((?:[^'\\]|\\.)*)'""")
@@ -45,13 +47,6 @@ def read_dict(html, lang):
 
 def esc_attr(s):
     return s.replace("&", "&amp;").replace('"', "&quot;")
-
-
-def alternates():
-    return (f'  <link rel="alternate" hreflang="tr" href="{SITE}" />\n'
-            f'  <link rel="alternate" hreflang="en" href="{SITE}en/" />\n'
-            f'  <link rel="alternate" hreflang="pt-BR" href="{SITE}pt/" />\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{SITE}" />')
 
 
 def build(lang):
@@ -124,7 +119,7 @@ def build(lang):
          f'  <meta property="og:locale:alternate" content="{others[1]}" />')
     html = re.sub(r'  <link rel="alternate" hreflang="[^\n]*\n', '', html)   # ana sayfanın alternates'ı
     sub1('<link rel="canonical" href="https://pomifocus.com/" />',
-         f'<link rel="canonical" href="{url}" />\n' + alternates())
+         f'<link rel="canonical" href="{url}" />\n' + build_countries.alternates())
 
     # 3) JSON-LD: sayfa adı/açıklaması/dili
     sub1(f'"name": "{TR_TITLE_JS}",', f'"name": "{d["title"]}",')

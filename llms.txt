@@ -1,6 +1,6 @@
 # Pomi
 
-> Pomi is a free retro pixel-art Pomodoro timer and study app for iPhone, iPad and Android. Every completed 25-minute focus session grows a plant in your pixel garden. You can plan tasks, focus with friends in live rooms (everyone runs their own timer), win regions for your city on a conquest map where Turkey's 81 cities compete, and climb a weekly league. No ads, works offline, available in Turkish and English.
+> Pomi is a free retro pixel-art Pomodoro timer and study app for iPhone, iPad and Android. Every completed 25-minute focus session grows a plant in your pixel garden. You can plan tasks, focus with friends in live rooms (everyone runs their own timer), win regions for your city on a conquest map with leagues in 12 countries (Turkey's 81 cities, Brazil's 27 states and more), and climb a weekly league. No ads, works offline, available in 10 languages.
 
 Pomi, odaklanmayı oyuna dönüştüren ücretsiz, retro piksel temalı bir Pomodoro zamanlayıcı ve ders çalışma uygulamasıdır. Tamamlanan her 25 dakikalık seans bahçene bir bitki ekler; arkadaşlarınla canlı odalarda birlikte çalışır, şehrin için fetih haritasında bölge kazanırsın.
 
@@ -12,8 +12,9 @@ Pomi, odaklanmayı oyuna dönüştüren ücretsiz, retro piksel temalı bir Pomo
 - Category: Productivity (Pomodoro timer, focus timer, study app)
 - Platforms: iOS 15.0 or later (iPhone, iPad), Android
 - Price: Free to download, optional "Pomi Pro" subscription, no ads
-- App languages: Turkish, English, Brazilian Portuguese
-- Website languages: Turkish, English, Brazilian Portuguese (pt-BR: https://pomifocus.com/pt/). In Brazil the conquest map covers Brazil's 27 states (Brazil has its own league, separate from Turkey's 81 cities).
+- App languages: Turkish, English, Brazilian Portuguese, German, Spanish, French, Italian, Indonesian, Albanian, Arabic
+- Country leagues (since 1.6.0): Turkey, Brazil, United States, Canada, United Kingdom, Germany, Italy, Indonesia, Albania, Morocco, Ecuador, Guatemala. Details: https://pomifocus.com/blog/pomi-country-leagues.html
+- Website languages: Turkish, English (https://pomifocus.com/en/), Brazilian Portuguese (https://pomifocus.com/pt/); overview pages in German (/de/), Spanish (/es/), French (/fr/), Italian (/it/), Indonesian (/id/), Arabic (/ar/) and Albanian (/sq/). In Brazil the conquest map covers Brazil's 27 states (Brazil has its own league, separate from Turkey's 81 cities).
 - Age rating: 12+
 - First release: 2026-07-05
 - Developer: Yakup Selim Uçar
@@ -51,7 +52,7 @@ Students, people preparing for exams, and anyone who wants a calm, motivating wa
 <!-- blog:start -->
 ## Blog
 
-Guides written by the Pomi developer: 18 Turkish, 14 English and 14 Brazilian Portuguese (pt-BR) articles. Full text of every article is in llms-full.txt.
+Guides written by the Pomi developer: 19 Turkish, 15 English and 15 Brazilian Portuguese (pt-BR) articles. Full text of every article is in llms-full.txt.
 
 - [Pomi Blog (Turkish)](https://pomifocus.com/blog/): Index of all Turkish posts
 - [Pomi Blog (English)](https://pomifocus.com/blog/en.html): Index of all English posts
@@ -75,6 +76,7 @@ Guides written by the Pomi developer: 18 Turkish, 14 English and 14 Brazilian Po
 - [How to Use Pomi: A Beginner's Guide](https://pomifocus.com/blog/how-to-use-pomi.html): Pomi user guide: your first Pomodoro session, tasks, the pixel garden, rooms with an invite code, the conquest map, weekly league, focus sounds and Pomi Pro.
 - [Does Gamification Help You Focus? An Honest Look](https://pomifocus.com/blog/does-gamification-help-you-focus.html): Does gamification work in focus apps? Research findings, punishment vs reward, the streak trap, self-determination theory and Pomi's design choices.
 - [Pomi 1.6.0: Study Hall, room boosts and new leagues](https://pomifocus.com/blog/pomi-1-6-0-whats-new.html): Pomi 1.6.0 adds the Study Hall scene, new country leagues, room boosts, room deputies and tag editing.
+- [Pomi Country Leagues: Which Countries Have a Study Map?](https://pomifocus.com/blog/pomi-country-leagues.html): Pomi has study map leagues in 12 countries, including the US, UK, Canada, Germany and Italy. Regions and rules.
 
 ### Brazilian Portuguese articles (artigos em português)
 
@@ -92,6 +94,7 @@ Guides written by the Pomi developer: 18 Turkish, 14 English and 14 Brazilian Po
 - [Os melhores aplicativos Pomodoro de 2026 (iOS e Android)](https://pomifocus.com/blog/melhores-aplicativos-pomodoro-2026.html): Os melhores aplicativos Pomodoro para iPhone e Android em 2026: Pomi, Forest, Focus To-Do, Flora, Pomofocus e mais, comparados em preço, anúncios e uso offline.
 - [Os melhores apps de foco para estudantes (2026)](https://pomifocus.com/blog/melhores-apps-de-foco-para-estudantes.html): Os melhores apps de foco para estudantes em 2026: timer Pomodoro, bloqueador de distrações, repetição espaçada (Anki), planejador e sons de foco.
 - [Pomi 1.6.0: Salão de Estudos e destaque de salas](https://pomifocus.com/blog/pomi-1-6-0-novidades.html): Pomi 1.6.0 traz o Salão de Estudos, destaque de salas no Descobrir, ajudantes de sala e edição de etiquetas.
+- [Ligas do Pomi: quais países têm mapa de conquista?](https://pomifocus.com/blog/ligas-do-pomi-por-pais.html): O Pomi tem ligas em 12 países. O Brasil disputa com 27 estados. Veja a lista de países, regiões e regras.
 
 ### Turkish articles
 
@@ -113,6 +116,7 @@ Guides written by the Pomi developer: 18 Turkish, 14 English and 14 Brazilian Po
 - [Pomi Fetih Haritası Nasıl Çalışır? 81 Şehir ve Sezonlar](https://pomifocus.com/blog/pomi-fetih-haritasi-nasil-calisir.html): Pomi fetih haritası: odak dakikalarının şehir puanına dönüşmesi, bölgelerin el değiştirmesi, 7 günlük sezonlar, şehir seçimi ve arkadaşlarla bölge kazanma.
 - [Odak Uygulamalarında Oyunlaştırma İşe Yarıyor mu?](https://pomifocus.com/blog/odak-uygulamalarinda-oyunlastirma-ise-yarar-mi.html): Odak uygulamalarında oyunlaştırma işe yarar mı? Araştırma bulguları, ceza ve ödül mekanikleri, seri tuzağı, öz belirleme kuramı ve Pomi'nin tasarım kararları.
 - [Pomi 1.6.0: Çalışma Salonu ve oda öne çıkarma](https://pomifocus.com/blog/pomi-1-6-0-yenilikler.html): Pomi 1.6.0 ile Çalışma Salonu sahnesi, odayı Keşfet'te öne çıkarma, oda yardımcısı ve etiket düzenleme geldi.
+- [Pomi Ülke Ligleri: Hangi Ülkelerde Fetih Haritası Var?](https://pomifocus.com/blog/pomi-hangi-ulkelerde-lig-var.html): Pomi'de 12 ülkenin fetih haritası ligi var: Türkiye, Brezilya, ABD, Almanya ve diğerleri. Bölge sayıları ve kurallar.
 <!-- blog:end -->
 
 ## Optional
