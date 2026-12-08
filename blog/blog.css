@@ -228,7 +228,7 @@ td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
 footer.site { border-top: 1px solid var(--line-soft); margin-top: clamp(3rem, 7vw, 5rem); padding: 2.2rem 0 2.8rem; }
 footer.site .wrap { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; justify-content: space-between; font-size: 0.88rem; color: var(--ink-soft); }
 footer.site .fl { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-footer.site a { text-decoration: none; }
+footer.site a { text-decoration: none; display: inline-block; min-height: 24px; line-height: 24px; }
 footer.site a:hover { color: var(--ink); }
 
 @media (max-width: 1180px) {
