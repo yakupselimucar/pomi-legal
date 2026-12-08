@@ -4535,3 +4535,164 @@ Música com letra reduz a compreensão de leitura. Música instrumental ou sons 
 
 **Dá para estudar junto com amigos à distância?**
 Dá. No Pomi, você cria uma sala e compartilha um código de convite de 6 caracteres; todos estão na mesma sala, mas cada um no seu timer. Não precisa de câmera nem de microfone.
+
+
+---
+
+# Pomi 1.6.0: Çalışma Salonu ve oda öne çıkarma
+
+URL: https://pomifocus.com/blog/pomi-1-6-0-yenilikler.html
+Language: tr
+Published: 2026-12-08
+Section: Sürüm notları
+
+Pomi 1.6.0 ile Çalışma Salonu sahnesi, odayı Keşfet'te öne çıkarma, oda yardımcısı ve etiket düzenleme geldi.
+
+**Kısa cevap:** Kısa cevap: Pomi 1.6.0 ile yeni Çalışma Salonu sahnesi geldi: şu an uygulamada çalışanların Pomi'lerini masalarında görüyorsun. Ayrıca herkese açık odanı Keşfet'te öne çıkarabiliyor, odana yardımcı atayabiliyor ve etiketlerini düzenleyip silebiliyorsun.
+
+## Çalışma Salonu nedir?
+
+Tam ekran sayacın yeni varsayılan sahnesi. Uygulamada şu an çalışan herkesin Pomi'si kendi masasında oturuyor (en fazla 100 kişi), odalarındaki kişiler en üstte. Kimin odakta, kimin molada olduğunu görüyorsun; herkes kendi sayacıyla çalışıyor. Akşam deneme çözmek için masaya oturduğunda yalnız olmadığını bilmek işe yarıyor.
+
+Salon ücretsiz. Telefonda hem yatay hem dikey kullanabilirsin. Başka bir sahne açılıyorsa Ayarlar'daki “Odak sahnesi” bölümünden Çalışma Salonu'nu seç.
+
+## Odanı Keşfet'te nasıl öne çıkarırsın?
+
+Herkese açık odanın içindeki “Öne çıkar” düğmesine dokun; oda 1 saat boyunca Keşfet'te öne çıkar. Her odanın günde 3 hakkı var. Yeni açılan odalara verilen hediye öne çıkarma bu haktan düşmüyor. Dolu ve özel odalar öne çıkarılamıyor.
+
+## Odaya yardımcı nasıl atanır?
+
+Oda kurucusuysan bir üyeyi “Yardımcı yap” seçeneğiyle yetkilendirebilirsin. Yardımcılar sohbette mesaj kaldırıp sabitleyebiliyor ve odayı öne çıkarabiliyor. Üye çıkaramıyor, odayı silemiyor. Bir odada en fazla 3 yardımcı olabilir.
+
+## Etiket nasıl düzenlenir ya da silinir?
+
+Etiket listesindeki düzenleme düğmesine dokun. Bir etiketin adını değiştirirsen (örneğin “Mat” yerine “AYT Matematik”) geçmiş seanslar da yeni adı alır. Sildiğinde seansların ve sürelerin kalır, yalnızca etiketsiz olurlar. Yanlışlıkla sildiysen “Geri al” ile geri getirebilirsin.
+
+## Diğer iyileştirmeler
+
+- Uzun etiket listesinde artık kaydırma çubuğu var ve altta daha fazla etiket olduğu belli oluyor.
+
+- Dar ekranlarda Arkadaşlar başlığı düzeltildi.
+
+- Fetih haritasına yeni ülke ligleri ve uygulamaya yeni diller eklendi. Türkiye ligi 81 ille devam ediyor.
+
+## Nasıl güncellenir?
+
+App Store veya Google Play sayfasından Pomi'yi güncellemen yeterli.
+
+## Sık sorulan sorular
+
+**Çalışma Salonu ücretli mi?**
+Hayır. Pomi 1.6.0'daki Çalışma Salonu sahnesi ücretsiz ve varsayılan odak sahnesidir.
+
+**Salonda herkesle aynı sayacı mı kullanıyorum?**
+Hayır. Herkes kendi sayacıyla çalışır; salon yalnızca kimlerin odakta ya da molada olduğunu gösterir.
+
+**Etiketi silersem çalışma sürem silinir mi?**
+Hayır. Pomi'de etiket silindiğinde seanslar ve odak süreleri korunur, yalnızca etiketsiz görünür.
+
+
+---
+
+# Pomi 1.6.0: Study Hall, room boosts and new leagues
+
+URL: https://pomifocus.com/blog/pomi-1-6-0-whats-new.html
+Language: en
+Published: 2026-12-08
+Section: Release notes
+
+Pomi 1.6.0 adds the Study Hall scene, new country leagues, room boosts, room deputies and tag editing.
+
+**Short answer:** Short answer: Pomi 1.6.0 adds Study Hall, a focus scene where you can see people working in the app right now, and new country leagues including the US, Canada, the UK and Italy. Room owners can also boost public rooms and appoint deputies, and you can now rename or delete tags.
+
+## What is Study Hall?
+
+It's the new default scene for the full-screen timer. Everyone working in Pomi right now has their own desk, up to 100 people, with members of your rooms at the top. You can tell who is focusing and who is on a break, while each person runs their own timer. It's good company for a late night before finals.
+
+Study Hall is free and works in portrait or landscape on phones. If you see a different scene, pick Study Hall under “Focus scene” in Settings.
+
+## Which countries have new leagues?
+
+You can now compete for your region in the United States, Canada, the United Kingdom, Italy, Germany, Indonesia, Albania, Ecuador, Morocco and Guatemala. Pick your region and your focus minutes count toward its weekly average. The app also speaks German, Spanish, French, Italian, Indonesian, Albanian and Arabic.
+
+Already on another map? You can move from “My region” in Settings. Moving to another country changes your map, ranking and season, and you can't switch again until the season ends.
+
+## How do you boost a study room?
+
+Open your public room and tap “Boost”. It gets featured in Discover for one hour. Each room has three boosts a day, and the gift boost for a new room doesn't use one of them. Full and private rooms can't be boosted.
+
+## How do room deputies work?
+
+As the owner, you can make up to three members deputies with “Make deputy”. They can remove and pin chat messages and boost the room. They can't remove members or delete the room.
+
+## How do you rename or delete a tag?
+
+Tap the edit button in the tag list. Renaming a tag updates your past sessions too. Deleting one keeps the sessions and their time, just without a tag, and “Undo” brings it back if you tapped by mistake.
+
+## How to update
+
+Update Pomi from the App Store or Google Play.
+
+## Frequently asked questions
+
+**Is Study Hall free?**
+Yes. Study Hall is a free scene and the default full-screen focus scene in Pomi 1.6.0.
+
+**Do I share a timer with the people in Study Hall?**
+No. Everyone runs their own timer. Study Hall shows who is focusing or taking a break.
+
+**Will deleting a tag delete my study time?**
+No. Your sessions and focus time stay; they are simply left untagged.
+
+
+---
+
+# Pomi 1.6.0: Salão de Estudos e destaque de salas
+
+URL: https://pomifocus.com/blog/pomi-1-6-0-novidades.html
+Language: pt
+Published: 2026-12-08
+Section: Notas de versão
+
+Pomi 1.6.0 traz o Salão de Estudos, destaque de salas no Descobrir, ajudantes de sala e edição de etiquetas.
+
+**Resposta rápida:** Resposta curta: o Pomi 1.6.0 traz o Salão de Estudos, um cenário em que você vê quem está estudando no app agora. Também dá para destacar sua sala pública no Descobrir, escolher ajudantes e renomear ou excluir etiquetas.
+
+## O que é o Salão de Estudos?
+
+É o novo cenário padrão do timer em tela cheia. Quem está usando o Pomi naquele momento aparece na própria mesa (até 100 pessoas), e o pessoal das suas salas fica no topo. Você vê quem está focando e quem fez uma pausa, e cada um segue o seu próprio timer. Ajuda bastante naquela noite de simulado em que bate a vontade de largar tudo.
+
+O salão é gratuito e funciona no celular em pé ou deitado. Se aparecer outro cenário, escolha o Salão de Estudos em “Cenário de foco”, nos Ajustes.
+
+## Como destacar uma sala de estudos?
+
+Entre na sua sala pública e toque em “Destacar”. Ela fica em destaque no Descobrir por 1 hora. Cada sala pode fazer isso 3 vezes por dia, e o destaque de presente das salas novas não entra nessa conta. Salas cheias ou privadas não podem ser destacadas.
+
+## Como funcionam os ajudantes da sala?
+
+Quem criou a sala pode tornar até 3 membros ajudantes. Eles removem e fixam mensagens no chat e também destacam a sala. Não podem tirar membros nem apagar a sala. É uma mão e tanto em grupo grande de cursinho ou concurso.
+
+## Como renomear ou excluir uma etiqueta?
+
+Toque no botão de edição na lista de etiquetas. Ao renomear (de “Mat” para “Matemática Enem”, por exemplo), as sessões antigas ganham o nome novo. Ao excluir, as sessões e o tempo continuam salvos, só ficam sem etiqueta. Apagou sem querer? Toque em “Desfazer”.
+
+## Outras melhorias
+
+- A lista de etiquetas ganhou barra de rolagem e mostra quando há mais opções abaixo.
+
+- O mapa ganhou ligas de outros países. A liga do Brasil continua com os 27 estados.
+
+## Como atualizar
+
+É só atualizar o Pomi na App Store ou no Google Play.
+
+## Perguntas frequentes
+
+**O Salão de Estudos é pago?**
+Não. Ele é gratuito e é o cenário de foco padrão no Pomi 1.6.0.
+
+**No salão, todo mundo usa o mesmo timer?**
+Não. Cada pessoa usa o próprio timer; o salão só mostra quem está focando ou em pausa.
+
+**Excluir uma etiqueta apaga meu tempo de estudo?**
+Não. As sessões e o tempo de foco continuam salvos, apenas sem etiqueta.
