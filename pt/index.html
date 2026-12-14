@@ -540,7 +540,7 @@
     }
     .warmap svg { width: 100%; height: auto; display: block; }
     /* Brezilya silüeti kareye yakın: geniş sütunda dev bir kare olmasın */
-    .warmap[data-country="BR"] { max-width: 480px; margin-inline: auto; }
+    .warmap.warmap--tall { max-width: 480px; margin-inline: auto; }
     .viz-map { width: 100%; padding: 0 24px; }
     .viz-map--sq { width: auto; height: 100%; padding: 6px 0; }
     .viz-map--sq svg { height: 100%; width: auto; }
@@ -1015,6 +1015,11 @@
       </span>
     </div>
     <div class="wrap"><p><a href="/de/" hreflang="de" lang="de">Deutsch</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/it/" hreflang="it" lang="it">Italiano</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/ar/" hreflang="ar" lang="ar">العربية</a> · <a href="/sq/" hreflang="sq" lang="sq">Shqip</a></p></div>
+    <div class="wrap">
+      <a href="https://www.saashub.com/pomi?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=pomi&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener">
+        <img src="/assets/saashub-approved.png" alt="Pomi on SaaSHub" width="150" height="50" loading="lazy">
+      </a>
+    </div>
   </footer>
 
   <script>
@@ -1718,6 +1723,9 @@
     /* Dil tespiti: ?lang= (reklam/mağaza bağlantıları) > kayıtlı tercih > tarayıcı dili.
        Tarayıcıda Portekizce varsa pt, aksi hâlde eski davranış (tr). */
     const SUPPORTED_LANGS = ['tr', 'en', 'pt'];
+    /* de/es/fr… sayfaları (build_locales.py) kendi sözlüğünü sayfaya gömer. */
+    const PAGE_DICT = window.POMI_PAGE_DICT;
+    if (PAGE_DICT) SUPPORTED_LANGS.push(window.POMI_PAGE_LANG);
     function detectLang() {
       let fromUrl = '', stored = '';
       try { fromUrl = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { /* eski tarayıcı */ }
@@ -1732,6 +1740,7 @@
 
     let lang = detectLang();
     const MAP_ARIA = { tr: 'Pomi fetih haritası', en: 'Pomi conquest map', pt: 'Mapa de conquista do Pomi' };
+    if (PAGE_DICT) MAP_ARIA[window.POMI_PAGE_LANG] = PAGE_DICT.mapAria;
 
     const SEA_W = '#BEE1F2', LAND_W = '#E4EFC8';
     const WP = { cherry: '#FF5B6E', mint: '#2FB99B', sky: '#4FA3E3', grape: '#9B6DD6', sun: '#FFC23D', peach: '#F58E6F', ink: '#27223D' };
@@ -1780,7 +1789,9 @@
         live: [[23.23, 25.78, 3], [24.1, 26.5, 1], [28.03, 25.93, 3], [28.9, 26.6, 1], [26.82, 22.44, 3], [27.7, 23.1, 1], [29.2, 16.74, 2], [30.1, 17.4, 1], [20.74, 28.0, 2], [21.6, 28.7, 1], [18.67, 32.65, 2], [19.6, 33.4, 1], [33.19, 13.17, 2], [34.1, 13.9, 1], [31.38, 10.34, 1], [32.3, 11.0, 1], [19.56, 9.48, 1], [20.5, 10.2, 1], [9.67, 9.28, 1], [10.6, 10.0, 1], [22.29, 19.94, 1], [23.2, 20.6, 1]]
       }
     };
-    const warMapCountry = l => (l === 'pt' ? 'BR' : 'TR');
+    /* de/es/fr… sayfaları kendi ülkesinin haritasını gömer. */
+    if (window.POMI_PAGE_MAP) WAR_MAPS[window.POMI_PAGE_LANG] = window.POMI_PAGE_MAP;
+    const warMapCountry = l => (WAR_MAPS[l] ? l : l === 'pt' ? 'BR' : 'TR');
 
     let WAR_CITIES, ME_W, COLS_W, ROWS_W, WAR_SEA, LIVE_DOTS, LAND_CELLS, OWNER_MAP;
     let warMapCode = '';
@@ -1884,6 +1895,7 @@
     /* Savunucu sayısı (bin): tr "31.2B", en "31.2K", pt "31,2 mil" */
     function fmtDefenders(v) {
       if (lang === 'pt') return v.replace('.', ',') + ' mil';
+      if (PAGE_DICT && lang === window.POMI_PAGE_LANG) return Number(v).toLocaleString(lang) + 'K';
       return v + (lang === 'tr' ? 'B' : 'K');
     }
 
@@ -1896,6 +1908,7 @@
       function paint() {
         if (!WAR_CITIES.some(c => c[0] === selected)) selected = ME_W;   // dil → ülke değişince
         host.dataset.country = warMapCode;
+        host.classList.toggle('warmap--tall', COLS_W / ROWS_W < 1.5);
         host.innerHTML = warMapSVG({ selected, live: !reduceMotion });
         const city = WAR_CITIES.find(c => c[0] === selected);
         info.innerHTML = `<span class="swatch" style="background:${city[1]}"></span>` +
@@ -1919,8 +1932,8 @@
         return `<div style="display:flex;align-items:flex-end;gap:0">${picks.map(p => plantSVG(p, 58, 'ripe', '2 2 20 20')).join('')}</div>`;
       },
       map() {
-        const square = COLS_W / ROWS_W < 1.5;   // BR kareye yakın: kartın 108px yüksekliğine sığdır
-        return `<div class="${square ? 'viz-map viz-map--sq' : 'viz-map'}">${warMapSVG({ cell: square ? 2.7 : 4.2, markers: false, labels: false, live: false })}</div>`;
+        const square = COLS_W / ROWS_W < 1.5;   // kareye yakın ya da uzun: kartın 108px yüksekliğine sığdır
+        return `<div class="${square ? 'viz-map viz-map--sq' : 'viz-map'}">${warMapSVG({ cell: square ? Math.min(2.7, 108 / ROWS_W) : Math.min(4.2, 210 / COLS_W), markers: false, labels: false, live: false })}</div>`;
       },
       league() {
         const hs = [26, 44, 62, 36];
@@ -2213,6 +2226,11 @@
         }
       }
     };
+
+    if (PAGE_DICT) {
+      translations[window.POMI_PAGE_LANG] = PAGE_DICT;
+      STORE[window.POMI_PAGE_LANG] = window.POMI_PAGE_STORE;
+    }
 
     const t = key => translations[lang][key] || '';
     const NUMBER_LOCALE = { tr: 'tr-TR', en: 'en-US', pt: 'pt-BR' };

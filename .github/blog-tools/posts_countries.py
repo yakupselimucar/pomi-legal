@@ -20,7 +20,8 @@ LEAGUES = [
 
 def table(head, name, unit):
     rows = "".join(f"<tr><td>{r[name]}</td><td>{r[0]} {r[unit]}</td></tr>" for r in LEAGUES)
-    return f"<table><thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead><tbody>{rows}</tbody></table>"
+    return (f'<div class="table-wrap"><table style="min-width:0">'
+            f"<thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead><tbody>{rows}</tbody></table></div>")
 
 
 COMMON = dict(date="2026-12-09", rfc822="Wed, 09 Dec 2026 10:00:00 +0300", read=2, words=300)

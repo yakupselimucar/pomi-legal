@@ -93,7 +93,7 @@
     html[lang="tr"] [data-l="en"], html[lang="tr"] [data-l="pt"],
     html[lang^="pt"] [data-l="tr"], html[lang^="pt"] [data-l="en"] { display: none !important; }
 
-    .maker-hero { position: relative; padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.5rem; }
+    .maker-hero { position: relative; overflow-x: clip; padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.5rem; }
     .maker-hero::before {
       content: ""; position: absolute; inset: -40% -10% 10%; z-index: -1; pointer-events: none;
       background:
@@ -301,7 +301,8 @@
         <a href="https://apps.apple.com/tr/app/id6784132034" data-href-pt="https://apps.apple.com/br/app/id6784132034?l=pt-BR" rel="noopener">App Store</a>
       </span>
     </div>
-  </footer>
+    <div style="width:100%;text-align:center;margin-top:1rem"><a href="https://www.saashub.com/pomi?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=pomi&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener"><img src="/assets/saashub-approved.png" alt="Pomi on SaaSHub" width="150" height="50" loading="lazy" style="display:inline-block"></a></div>
+</footer>
 
   <script>
     const TITLES = {
