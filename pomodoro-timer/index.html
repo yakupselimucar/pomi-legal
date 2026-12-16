@@ -242,6 +242,15 @@
           <button type="button" class="btn btn-ghost" id="timerReset">Reset</button>
           <button type="button" class="btn btn-ghost" id="timerSkip">Skip</button>
         </div>
+        <div class="timer-upsell" id="timerUpsell" role="status" hidden>
+          <strong id="timerUpsellTitle" data-title="You finished {m} minutes!"></strong>
+          <p>This session was not saved. Make the next one grow a plant in your garden: start it in the Pomi app.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_timer_done%26utm_campaign%3Den" data-store="android" rel="noopener">Google Play</a>
+          </div>
+          <button type="button" id="timerUpsellClose">Not now</button>
+        </div>
         <div class="timer-garden">
           <span class="timer-garden-label"><span id="timerCount">0</span> sessions today</span>
           <div class="timer-plants" id="timerPlants" aria-hidden="true"></div>

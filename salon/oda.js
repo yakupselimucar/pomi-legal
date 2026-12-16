@@ -359,6 +359,7 @@ export class Oda extends Salon {
     this.oda = oda;
     this.chars = chars;
     chars.onchange = () => { this.dirty = true; };   // şapka atlası gelince yeniden çiz
+    this.hasBoard = hooks?.board !== false;   // canlı sitede not panosu yalnız süs
     this.text = hooks?.text ?? { min: 'dk', empty: 'İlk notu sen bırak', poster: ['ODAK', 'ZAMANI'] };
     this.clusters = 0;
     this.seatOf = new Map();     // user_id → koltuk (yer sabitliği)
@@ -616,7 +617,7 @@ export class Oda extends Salon {
     this._hits = []; this._labels = []; this._zzz = [];
     this._shell(room);
     for (const [name, gx, gy, zz] of room.wall) {
-      if (name === 'pano' && room.board?.gx === gx) this._board(room.board); else this._thing(name, gx, gy, zz);
+      if (this.hasBoard && name === 'pano' && room.board?.gx === gx) this._board(room.board); else this._thing(name, gx, gy, zz);
     }
     // Halılar zemindir: bütün eşyalardan önce serilir.
     for (const [name, gx, gy, flip, scale] of room.rugs) this._thing(name, gx, gy, 0, scale, flip);
@@ -856,7 +857,7 @@ export class Oda extends Salon {
     });
     if (!shown.length) {
       ctx.fillStyle = 'rgba(70,40,20,0.55)'; ctx.font = '600 2.4px "DM Sans", system-ui, sans-serif';
-      ctx.textAlign = 'center'; ctx.fillText(this.text.empty, W / 2, H / 2);
+      ctx.textAlign = 'center'; ctx.fillText(this.text.empty ?? '', W / 2, H / 2);
     }
     ctx.restore();
 

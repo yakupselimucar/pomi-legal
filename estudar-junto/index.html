@@ -77,7 +77,7 @@
           "name": "As pessoas no Salão Pomi desta página são reais?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login não veem os apelidos."
+            "text": "Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login veem nomes aleatórios no lugar dos apelidos reais."
           }
         },
         {
@@ -227,8 +227,7 @@
         </div>
         <div class="salon-actions">
           <button type="button" class="salon-btn" id="salon-find" hidden>Me encontrar</button>
-          <button type="button" class="salon-btn" id="salon-open-board">Mural</button>
-          <button type="button" class="salon-btn" id="salon-login">Entrar para ver os nomes</button>
+          <button type="button" class="salon-btn" id="salon-login">Entrar para ver os nomes reais</button>
         </div>
       </div>
       <div class="salon-frame">
@@ -239,29 +238,29 @@
           <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="Aproximar">+</button>
           <button type="button" class="salon-btn" id="salon-fit">Ajustar</button>
         </div>
+        <div class="salon-cta" id="salon-cta" role="status" hidden>
+          <p>Para que todos vejam você aqui, inicie a sessão no app Pomi.</p>
+          <div class="salon-cta-links">
+            <a class="salon-btn" href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">App Store</a>
+            <a class="salon-btn" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Google Play</a>
+            <a class="salon-cta-alt" id="salon-cta-timer" href="#timer">ou teste o timer abaixo</a>
+          </div>
+          <button type="button" class="salon-cta-close" id="salon-cta-close" aria-label="Fechar">×</button>
+        </div>
       </div>
+      <p class="salon-note" id="salon-alias">Os nomes exibidos são aleatórios.</p>
       <p class="salon-note">Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
-      <dialog class="cork" id="salon-board" aria-labelledby="board-title">
-        <div class="cork-head"><h2 id="board-title">Mural</h2><button type="button" class="salon-btn" id="board-close">Fechar</button></div>
-        <div class="cork-surface" tabindex="0" aria-label="Recados, com rolagem"><ul id="salon-notes" class="notes" aria-live="polite"></ul></div>
+      <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
+        <div class="dialog-head"><h2 id="login-title">Entrar</h2><button type="button" class="salon-btn" id="login-close">Fechar</button></div>
         <form id="login-form">
-          <p class="hint">Entre com sua conta Pomi para deixar um recado e ver os apelidos.</p>
+          <p class="hint">Entre com sua conta Pomi para ver os nomes reais de quem está no salão.</p>
           <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com o Google</span></button>
           <p class="or">ou com e-mail</p>
           <input id="login-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required />
           <input id="login-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required />
           <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">Entrar</button></div>
           <p class="hint">Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.</p>
-        </form>
-        <form id="note-form" autocomplete="off" hidden>
-          <textarea id="note-text" maxlength="60" rows="2" placeholder="Deixe um recado no mural (até 60 caracteres)" aria-label="Seu recado"></textarea>
-          <div class="row">
-            <div class="swatches" role="radiogroup" aria-label="Cor do recado" id="note-swatches"></div>
-            <span class="hint" id="note-count">0/60</span>
-            <button type="submit" class="salon-btn">Fixar no mural</button>
-          </div>
-          <p class="hint" id="note-hint" role="status">Os recados ficam visíveis para todos com seu nome de usuário. Recados impróprios podem ser denunciados.</p>
         </form>
       </dialog>
     </section>
@@ -280,6 +279,15 @@
           <button type="button" class="btn btn-primary timer-main" id="timerToggle">Iniciar</button>
           <button type="button" class="btn btn-ghost" id="timerReset">Zerar</button>
           <button type="button" class="btn btn-ghost" id="timerSkip">Pular</button>
+        </div>
+        <div class="timer-upsell" id="timerUpsell" role="status" hidden>
+          <strong id="timerUpsellTitle" data-title="Você completou {m} minutos!"></strong>
+          <p>Esta sessão não foi salva. Faça a próxima virar uma planta no seu jardim: comece no app Pomi.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_timer_done%26utm_campaign%3Dpt" data-store="android" rel="noopener">Google Play</a>
+          </div>
+          <button type="button" id="timerUpsellClose">Agora não</button>
         </div>
         <div class="timer-garden">
           <span class="timer-garden-label"><span id="timerCount">0</span> sessões hoje</span>
@@ -336,7 +344,7 @@
 
 <h2 id="salao">Estudando sem companhia? O Salão Pomi</h2>
 <p>Se você não tem quem convidar, entre no <strong>salão de estudos</strong>. O Salão de Estudos do app mostra nas mesas os Pomis de quem está trabalhando agora (até 100); você vê quem está em foco e quem está em pausa, e cada um continua no próprio timer. É gratuito.</p>
-<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais, e os apelidos não aparecem sem login. Quando você inicia o timer aqui, seu Pomi se senta, mas só você vê; para aparecer no salão dos outros, inicie a sessão no app.</p>
+<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais; sem login, aparecem nomes aleatórios no lugar dos apelidos. Quando você inicia o timer aqui, seu Pomi se senta, mas só você vê; para aparecer no salão dos outros, inicie a sessão no app.</p>
 
 <h2 id="compare">Formas de estudar junto online, comparadas</h2>
 <div class="table-wrap"><table>
@@ -365,7 +373,7 @@
 
 <h2 id="faq">Perguntas frequentes</h2>
 <div class="faq">
-  <details><summary>As pessoas no Salão Pomi desta página são reais?</summary><p>Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login não veem os apelidos.</p></details>
+  <details><summary>As pessoas no Salão Pomi desta página são reais?</summary><p>Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login veem nomes aleatórios no lugar dos apelidos reais.</p></details>
   <details><summary>O que é uma biblioteca virtual?</summary><p>Uma biblioteca virtual é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. Transmissões study with me no YouTube, servidores do Discord, chamadas de vídeo e salas em apps como o Pomi são usados para isso.</p></details>
   <details><summary>Como estudar junto com um amigo à distância sem chamada de vídeo?</summary><p>Crie uma sala no Pomi e envie o código de 6 caracteres para o seu amigo. Vocês aparecem na mesma sala e cada um usa o seu próprio timer Pomodoro, sem câmera nem microfone; nas pausas, dá para conversar pelo chat.</p></details>
   <details><summary>Estudar junto no Pomi é gratuito?</summary><p>É. O Pomi é gratuito para baixar, e criar uma sala para estudar com amigos não exige pagamento. Não há anúncios; existe uma assinatura opcional do Pomi Pro.</p></details>

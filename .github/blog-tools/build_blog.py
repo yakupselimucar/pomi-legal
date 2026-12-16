@@ -592,6 +592,27 @@ def sitemap(all_posts):
 # Neden blog betiğinde: üst bar, alt bilgi, şema ve sitemap aynı kaynaktan
 # gelsin; sayfa eklemek landing_content.py'ye bir blok yazmak kadar kolay olsun.
 
+# Web seansı bitince: uygulamaya yönlendirme ({m} = biten dakika).
+TIMER_UPSELL = {
+    "tr": dict(title="{m} dakikayı tamamladın!", text="Bu seans kaydolmadı. Sıradaki seansın bahçene bir bitki olsun: Pomi uygulamasından başlat.", close="Şimdi değil"),
+    "en": dict(title="You finished {m} minutes!", text="This session was not saved. Make the next one grow a plant in your garden: start it in the Pomi app.", close="Not now"),
+    "pt": dict(title="Você completou {m} minutos!", text="Esta sessão não foi salva. Faça a próxima virar uma planta no seu jardim: comece no app Pomi.", close="Agora não"),
+}
+
+def timer_upsell(lang):
+    u = TIMER_UPSELL[lang]
+    ios, android = STORES[lang]
+    android = html.escape(android + "&referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_timer_done%26utm_campaign%3D" + lang)
+    return f"""<div class="timer-upsell" id="timerUpsell" role="status" hidden>
+          <strong id="timerUpsellTitle" data-title="{u['title']}"></strong>
+          <p>{u['text']}</p>
+          <div class="stores">
+            <a class="store" href="{ios}" data-store="ios" rel="noopener">App Store</a>
+            <a class="store" href="{android}" data-store="android" rel="noopener">Google Play</a>
+          </div>
+          <button type="button" id="timerUpsellClose">{u['close']}</button>
+        </div>"""
+
 def timer_widget(lang):
     """Tarayıcıda çalışan Pomodoro sayacı. Mantık /assets/timer.js'te; metinler buradan."""
     u = landing_content.TIMER_UI[lang]
@@ -614,6 +635,7 @@ def timer_widget(lang):
           <button type="button" class="btn btn-ghost" id="timerReset">{u['reset']}</button>
           <button type="button" class="btn btn-ghost" id="timerSkip">{u['skip']}</button>
         </div>
+        {timer_upsell(lang)}
         <div class="timer-garden">
           <span class="timer-garden-label"><span id="timerCount">0</span> {u['today']}</span>
           <div class="timer-plants" id="timerPlants" aria-hidden="true"></div>
@@ -649,40 +671,37 @@ def timer_widget(lang):
 # Canlı web salonunun sabit metinleri; çalışma anındaki metinler salon/strings.js'te.
 SALON_UI = {
     "tr": dict(
-        title="Pomi Salonu", live="canlı", find="Beni bul", board="Not panosu", signin="Giriş yap, isimleri gör",
+        title="Pomi Salonu", live="canlı", find="Beni bul", signin="Giriş yap, gerçek adları gör",
         canvas="Pomi Salonu: o anda çalışan Pomi'lerin kütüphane masalarında, kafede ve dinlenme köşesinde oturduğu oda. Sayılar salonun üstünde yazar.",
         loading="Salon yükleniyor…", retry="Tekrar dene", view="Salon görünümü", out="Uzaklaştır", into="Yakınlaştır", fit="Sığdır",
         note='Aşağıdaki <a href="#timer">sayacı</a> başlatınca düz Pomi\'n masaya oturur (yalnız sen görürsün). Başkalarının salonunda görünmek, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
-        noscript="Canlı salon için JavaScript gerekir.", close="Kapat", notes="Notlar, kaydırılabilir",
-        lead="Not bırakmak ve takma adları görmek için Pomi hesabınla giriş yap.", google="Google ile devam et", or_="ya da e-posta ile",
+        noscript="Canlı salon için JavaScript gerekir.", close="Kapat",
+        lead="Salondakilerin gerçek adlarını görmek için Pomi hesabınla giriş yap.", google="Google ile devam et", or_="ya da e-posta ile",
         email="E-posta", password="Şifre", submit="Giriş yap",
         consent='Giriş yaparak <a href="/terms.html">Kullanım Şartları</a>\'nı ve <a href="/privacy.html">Gizlilik Politikası</a>\'nı kabul edersin. Google hesabınla daha önce Pomi\'ye girmediysen yeni bir Pomi hesabı açılır.',
-        note_ph="Panoya bir not bırak (en çok 60 karakter)", note_label="Notun", color="Not rengi", pin="Panoya iğnele",
-        visible="Notlar herkese, takma adınla görünür. Uygunsuz notlar şikâyet edilebilir.",
+        login="Giriş yap", alias="Görünen adlar rastgeledir.", cta="Burada herkesin seni görmesi için seansı Pomi uygulamasından başlat.", cta_alt="ya da aşağıdaki sayacı dene",
     ),
     "en": dict(
-        title="Pomi Study Hall", live="live", find="Find me", board="Notice board", signin="Sign in to see names",
+        title="Pomi Study Hall", live="live", find="Find me", signin="Sign in to see real names",
         canvas="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall.",
         loading="Loading the study hall…", retry="Try again", view="Hall view", out="Zoom out", into="Zoom in", fit="Fit",
         note='Start the <a href="#timer">timer</a> below and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people\'s halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app:',
-        noscript="The live study hall needs JavaScript.", close="Close", notes="Notes, scrollable",
-        lead="Sign in with your Pomi account to leave a note and see nicknames.", google="Continue with Google", or_="or with email",
+        noscript="The live study hall needs JavaScript.", close="Close",
+        lead="Sign in with your Pomi account to see the real names of people in the hall.", google="Continue with Google", or_="or with email",
         email="Email", password="Password", submit="Sign in",
         consent='By signing in you accept the <a href="/terms.html">Terms of Use</a> and <a href="/privacy.html">Privacy Policy</a>. If you have never used Pomi with this Google account, a new Pomi account is created.',
-        note_ph="Leave a note on the board (up to 60 characters)", note_label="Your note", color="Note colour", pin="Pin to board",
-        visible="Notes are visible to everyone with your username. Inappropriate notes can be reported.",
+        login="Sign in", alias="The names shown are random.", cta="To be seen by everyone here, start your session in the Pomi app.", cta_alt="or try the timer below",
     ),
     "pt": dict(
-        title="Salão Pomi", live="ao vivo", find="Me encontrar", board="Mural", signin="Entrar para ver os nomes",
+        title="Salão Pomi", live="ao vivo", find="Me encontrar", signin="Entrar para ver os nomes reais",
         canvas="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão.",
         loading="Carregando o salão…", retry="Tentar de novo", view="Visão do salão", out="Afastar", into="Aproximar", fit="Ajustar",
         note='Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app:',
-        noscript="O salão ao vivo precisa de JavaScript.", close="Fechar", notes="Recados, com rolagem",
-        lead="Entre com sua conta Pomi para deixar um recado e ver os apelidos.", google="Continuar com o Google", or_="ou com e-mail",
+        noscript="O salão ao vivo precisa de JavaScript.", close="Fechar",
+        lead="Entre com sua conta Pomi para ver os nomes reais de quem está no salão.", google="Continuar com o Google", or_="ou com e-mail",
         email="E-mail", password="Senha", submit="Entrar",
         consent='Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.',
-        note_ph="Deixe um recado no mural (até 60 caracteres)", note_label="Seu recado", color="Cor do recado", pin="Fixar no mural",
-        visible="Os recados ficam visíveis para todos com seu nome de usuário. Recados impróprios podem ser denunciados.",
+        login="Entrar", alias="Os nomes exibidos são aleatórios.", cta="Para que todos vejam você aqui, inicie a sessão no app Pomi.", cta_alt="ou teste o timer abaixo",
     ),
 }
 GOOGLE_G = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
@@ -704,7 +723,6 @@ def salon_widget(lang):
         </div>
         <div class="salon-actions">
           <button type="button" class="salon-btn" id="salon-find" hidden>{u['find']}</button>
-          <button type="button" class="salon-btn" id="salon-open-board">{u['board']}</button>
           <button type="button" class="salon-btn" id="salon-login">{u['signin']}</button>
         </div>
       </div>
@@ -716,12 +734,21 @@ def salon_widget(lang):
           <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="{u['into']}">+</button>
           <button type="button" class="salon-btn" id="salon-fit">{u['fit']}</button>
         </div>
+        <div class="salon-cta" id="salon-cta" role="status" hidden>
+          <p>{u['cta']}</p>
+          <div class="salon-cta-links">
+            <a class="salon-btn" href="{ios}" data-store="ios" rel="noopener">App Store</a>
+            <a class="salon-btn" href="{android}" data-store="android" rel="noopener">Google Play</a>
+            <a class="salon-cta-alt" id="salon-cta-timer" href="#timer">{u['cta_alt']}</a>
+          </div>
+          <button type="button" class="salon-cta-close" id="salon-cta-close" aria-label="{u['close']}">×</button>
+        </div>
       </div>
+      <p class="salon-note" id="salon-alias">{u['alias']}</p>
       <p class="salon-note">{u['note']} <a href="{ios}" data-store="ios" rel="noopener">iPhone</a> · <a href="{android}" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">{u['noscript']}</p></noscript>
-      <dialog class="cork" id="salon-board" aria-labelledby="board-title">
-        <div class="cork-head"><h2 id="board-title">{u['board']}</h2><button type="button" class="salon-btn" id="board-close">{u['close']}</button></div>
-        <div class="cork-surface" tabindex="0" aria-label="{u['notes']}"><ul id="salon-notes" class="notes" aria-live="polite"></ul></div>
+      <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
+        <div class="dialog-head"><h2 id="login-title">{u['login']}</h2><button type="button" class="salon-btn" id="login-close">{u['close']}</button></div>
         <form id="login-form">
           <p class="hint">{u['lead']}</p>
           <button type="button" class="google" id="login-google">{GOOGLE_G}<span>{u['google']}</span></button>
@@ -730,15 +757,6 @@ def salon_widget(lang):
           <input id="login-pass" type="password" autocomplete="current-password" placeholder="{u['password']}" aria-label="{u['password']}" required />
           <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">{u['submit']}</button></div>
           <p class="hint">{u['consent']}</p>
-        </form>
-        <form id="note-form" autocomplete="off" hidden>
-          <textarea id="note-text" maxlength="60" rows="2" placeholder="{u['note_ph']}" aria-label="{u['note_label']}"></textarea>
-          <div class="row">
-            <div class="swatches" role="radiogroup" aria-label="{u['color']}" id="note-swatches"></div>
-            <span class="hint" id="note-count">0/60</span>
-            <button type="submit" class="salon-btn">{u['pin']}</button>
-          </div>
-          <p class="hint" id="note-hint" role="status">{u['visible']}</p>
         </form>
       </dialog>
     </section>

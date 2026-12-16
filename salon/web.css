@@ -30,40 +30,30 @@
 .salon-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 .salon-note a { color: var(--ink); font-weight: 600; }
 
-/* Not panosu: mantar pano */
-.cork { width: min(780px, calc(100% - 24px)); height: min(680px, calc(100dvh - 24px)); max-width: none; max-height: none; margin: auto; padding: 14px; border: 0; border-radius: 18px; color: var(--ink);
-  background: linear-gradient(145deg, #BE8149, #8E5A30); box-shadow: 0 0 0 3px #6B4333, 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #DDB07A; }
-.cork[open] { display: flex; flex-direction: column; overflow-y: auto; }
-.cork::backdrop { background: rgba(39, 34, 61, 0.65); }
-.cork form { flex: none; }
-.cork-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.cork-head h2 { margin: 0; font-size: 1.4rem; color: #FFF3DC; text-shadow: 0 2px 0 #6B4333; }
-.cork-surface { flex: 1; min-height: 120px; overflow-y: auto; padding: 18px 16px 22px; border-radius: 10px; background-color: #C8935C;
-  background-image: radial-gradient(rgba(110, 70, 36, 0.35) 1px, transparent 1.4px), radial-gradient(rgba(255, 228, 176, 0.35) 1px, transparent 1.4px);
-  background-size: 11px 13px, 17px 15px; background-position: 0 0, 6px 5px; box-shadow: inset 0 0 16px rgba(70, 40, 20, 0.55); }
-.salon .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 16px; }
-.salon .notes li { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 112px; margin: 0; padding: 20px 12px 12px; background: var(--note, #fff); color: #3A2F45; box-shadow: 2px 4px 0 rgba(70, 40, 20, 0.35); transform: rotate(var(--tilt, 0deg)); font-size: 0.88rem; line-height: 1.3; }
-.salon .notes li::before { content: ''; position: absolute; top: 6px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #E8455B; box-shadow: 1px 2px 0 rgba(70, 40, 20, 0.45); }
-.notes b { display: block; }
-.notes span { flex: 1; overflow-wrap: anywhere; }
-.salon .notes button { align-self: flex-end; padding: 4px 8px; font-size: 0.75rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); }
-.salon .notes li.empty { grid-column: 1 / -1; min-height: 0; padding: 16px; background: none; box-shadow: none; color: #2B1B0E; text-align: center; transform: none; font-weight: 600; }
-.salon .notes li.empty::before { display: none; }
-.cork form { display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #FFF8E6; box-shadow: inset 0 0 0 2px #DDB07A; }
-.cork input, .cork textarea { font: 500 16px 'DM Sans', system-ui, sans-serif; width: 100%; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); background: #fff; resize: none; }
+/* Giriş penceresi */
+.salon-dialog { width: min(380px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 18px; border: 2px solid var(--ink); border-radius: 18px; background: #FFF8E6; color: var(--ink); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); overflow-y: auto; }
+.salon-dialog::backdrop { background: rgba(39, 34, 61, 0.65); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.dialog-head h2 { margin: 0; font-size: 1.25rem; }
+.salon-dialog form { display: grid; gap: 8px; }
+.salon-dialog input { font: 500 16px 'DM Sans', system-ui, sans-serif; width: 100%; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); background: #fff; }
+.salon-dialog .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.salon-dialog .hint { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+.salon-dialog .hint a { color: var(--ink); }
+.salon-dialog .or { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 .salon .google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
 .google svg { width: 18px; height: 18px; }
-.cork .or { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
-.cork .hint a { color: var(--ink); }
-.cork .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.cork .hint { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
-.swatches { display: flex; gap: 6px; }
-.swatches button { width: 30px; height: 30px; padding: 0; border: 2px solid var(--ink); border-radius: 8px; }
-.swatches button[aria-checked="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Salonda dokununca açılan indirme kartı */
+.salon-cta { position: absolute; left: 10px; right: 10px; top: 10px; max-width: 440px; margin: 0 auto; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #FDFAF2; box-shadow: 3px 3px 0 var(--ink); }
+.salon-cta p { margin: 0 44px 10px 0; font-size: 0.92rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.salon-cta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.salon-cta-links a.salon-btn { display: inline-flex; align-items: center; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.salon-cta-links .salon-cta-alt { font-size: 0.82rem; color: var(--ink-soft); }
+.salon .salon-cta-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; font-size: 1.3rem; color: var(--ink); }
 
 @media (max-width: 600px) {
   .salon-frame { height: 62vh; }
-  .cork .cork-surface { padding: 14px 10px; }
 }
 
 /* Yatay telefon: salon ekrana sığsın, not panosu kendi içinde kaysın. */

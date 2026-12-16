@@ -2,7 +2,7 @@
 //
 // Veri: girişsiz ziyaretçi 30 sn önbellekli `salon-web` Edge Function'ından, girişli
 // kullanıcı doğrudan `salon_web` RPC'sinden okur. Oturumsuz yanıtta takma ad ve
-// kullanıcı kimliği yoktur. Web sayacını başlatan ziyaretçinin Pomi'si YALNIZ kendi
+// kullanıcı kimliği yoktur; gerçek kişiler rastgele adlarla gösterilir. Web sayacını başlatan ziyaretçinin Pomi'si YALNIZ kendi
 // ekranında masaya oturur. supabase-js yalnız giriş gerektiğinde indirilir.
 
 import { Oda, loadOda } from './oda.js';
@@ -15,8 +15,6 @@ const SB = { url: 'https://ndkewpwpojjhqbeqtzth.supabase.co', key: 'sb_publishab
 const SB_JS = { src: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js', integrity: 'sha384-iLddHTLokph6Omwoyid4XKxHaWa6w41BnoEj0q5oOrzmYPpHIKt1wyjReA7s//pP' };
 const AUTH_KEY = 'pomi-salon-auth';
 const REFRESH = 45000;
-const NOTE = { max: 60, keep: 30 };
-const NOTE_COLORS = ['#FFE27A', '#8FD3F4', '#FF9EBB', '#A8E6A1', '#FFFFFF', '#FFC27A'];
 
 const $ = (id) => document.getElementById(id);
 const root = $('salon');
@@ -41,8 +39,9 @@ function client() {
         session = next;
         if (!changed) return;
         showAuth();
+        if (next && dialog.open) dialog.close();
         // Supabase geri çağrısının içinden yeni istek atmak kilitlenir; sıraya al.
-        setTimeout(() => { refresh(); loadNotes(); }, 0);
+        setTimeout(refresh, 0);
       });
       resolve(sb);
     };
@@ -96,10 +95,17 @@ function localMe() {
   return { user_id: 'web-me', username: T.you, me: true, pomicon: '', state: t.state, ends_at: t.endsAt ? new Date(t.endsAt).toISOString() : null };
 }
 
+/** Girişsiz ziyaretçiye gösterilen rastgele ad: anahtardan türer, yenilemede değişmez. */
+function alias(key) {
+  const h = parseInt(key.slice(0, 8), 16);
+  const name = T.names[h % T.names.length];
+  return (h >>> 12) % 3 ? name : `${name}${10 + ((h >>> 16) % 90)}`;
+}
+
 function toPerson(r) {
   return {
     user_id: r.key,
-    username: r.me ? T.you : (r.username ?? 'Pomi'),
+    username: r.me ? T.you : (r.username ?? alias(r.key)),
     me: r.me,
     state: r.state,
     ends_at: r.ends_at,
@@ -171,101 +177,31 @@ function schedule() {
   timer = setInterval(refresh, REFRESH);
 }
 
-// ── not panosu ───────────────────────────────────────────────────────────
+// ── giriş ────────────────────────────────────────────────────────────────
 const LOGIN_ERRORS = ['invalid_credentials', 'email_not_confirmed', 'over_request_rate_limit'];
 /** Sunucu hata kodunu arayüz diline çevirir; bilinmeyen hata ham metinle gösterilmez. */
-function errorText(err, codes = Object.keys(T.errors)) {
-  if (!err) return '';
+function errorText(err) {
   if (err.name === 'TypeError' || /fetch|network/i.test(err.message ?? '')) return T.offline;
-  if (codes !== LOGIN_ERRORS && /permission denied/i.test(err.message ?? '')) return T.errors.giris_gerekli;   // oturum yokken PostgREST bu mesajı verir
-  // Uzun kod önce: `yasakli_ifade`, `yasakli` sanılmasın.
-  const key = [...codes].sort((a, b) => b.length - a.length)
-    .find((k) => err.code === k || err.error_code === k || (err.message ?? '').includes(k));
-  return (key && (T.errors[key] ?? T.loginErrors[key])) || T.failed;
+  const key = LOGIN_ERRORS.find((k) => err.code === k || err.error_code === k || (err.message ?? '').includes(k));
+  return T.loginErrors[key] ?? T.failed;
 }
 
-const dialog = $('salon-board');
-const noteText = $('note-text'), noteHint = $('note-hint');
-const noteForm = $('note-form'), loginForm = $('login-form');
-let noteColor = 0, notes = [], sending = false;
+const dialog = $('salon-dialog');
+const loginForm = $('login-form');
 
-/** uuid → kararlı sayı: not eğimi ve sahne çizimi `id` ile deterministik kalır. */
-function numericId(uuid) {
-  let h = 2166136261;
-  for (const ch of String(uuid)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return (h >>> 0) % 100000;
-}
-
-async function loadNotes() {
-  let data;
-  try {
-    if (session) {
-      const res = await sb.rpc('salon_notes_recent', { p_limit: NOTE.keep });
-      if (res.error) throw res.error;
-      data = res.data;
-    } else data = await rest('salon_notes_recent', { p_limit: NOTE.keep });
-  } catch (error) {
-    noteHint.textContent = errorText(error);
-    return;
-  }
-  // Sunucu en yeniyi başa verir; sahne ve liste "en yeni sonda" bekler.
-  notes = data.map((n) => ({ uuid: n.id, id: numericId(n.id), user: n.username, text: n.body, color: NOTE_COLORS[n.color] ?? NOTE_COLORS[0], mine: n.mine })).reverse();
-  renderNotes();
-}
-
-function renderNotes() {
-  scene?.setNotes(notes);
-  const list = $('salon-notes');
-  if (!notes.length) {
-    const empty = document.createElement('li');
-    empty.className = 'empty'; empty.textContent = T.emptyBoard;
-    list.replaceChildren(empty);
-    return;
-  }
-  list.replaceChildren(...[...notes].reverse().map((n) => {
-    const li = document.createElement('li');
-    li.style.setProperty('--note', n.color);
-    li.style.setProperty('--tilt', `${(((n.id * 37) % 9) - 4) * 0.55}deg`);
-    const body = document.createElement('span');
-    const who = document.createElement('b'); who.textContent = n.user;
-    body.append(who, document.createTextNode(n.text));   // textContent: not içeriği HTML sayılmaz
-    li.append(body);
-    if (session) {
-      const act = document.createElement('button');
-      act.type = 'button';
-      act.textContent = n.mine ? T.remove : T.report;
-      act.setAttribute('aria-label', n.mine ? T.removeMine : T.reportOf(n.user));
-      act.addEventListener('click', () => (n.mine ? removeNote(n) : reportNote(n)));
-      li.append(act);
-    }
-    return li;
-  }));
-}
-
-async function removeNote(n) {
-  const { error } = await sb.rpc('salon_note_delete', { p_id: n.uuid });
-  if (error) { noteHint.textContent = errorText(error); return; }
-  noteHint.textContent = T.removed;
-  await loadNotes();
-}
-
-async function reportNote(n) {
-  const { error } = await sb.rpc('salon_note_report', { p_id: n.uuid, p_reason: '' });
-  noteHint.textContent = error ? errorText(error) : T.reported;
-  if (!error) await loadNotes();
-}
-
-function openBoard() {
+function openLogin() {
   if (!dialog.open) dialog.showModal();
-  loadNotes();
 }
 
 function showAuth() {
-  const on = !!session;
-  loginForm.hidden = on; noteForm.hidden = !on;
-  $('salon-login').textContent = on ? T.signOut : T.signIn;
-  if (scene) { scene.showNames = on; scene.dirty = true; }
-  renderNotes();
+  $('salon-login').textContent = session ? T.signOut : T.signIn;
+  $('salon-alias').hidden = !!session;
+}
+
+// ── indirme çağrısı ──────────────────────────────────────────────────────
+/** Ziyaretçi bir Pomi'ye ya da boş masaya dokunduğunda: en istekli olduğu an. */
+function showCta(on) {
+  $('salon-cta').hidden = !on;
 }
 
 function bindUi() {
@@ -274,10 +210,11 @@ function bindUi() {
   $('salon-fit').addEventListener('click', () => scene.fit());
   $('salon-find').addEventListener('click', () => scene.focusOn((localMe() ?? rows.map(toPerson).find((p) => p.me))?.user_id));
   $('salon-retry').addEventListener('click', () => { status(T.loading); refresh(); });
-  $('salon-open-board').addEventListener('click', openBoard);
-  $('salon-login').addEventListener('click', () => (session ? sb.auth.signOut() : openBoard()));
-  $('board-close').addEventListener('click', () => dialog.close());
+  $('salon-login').addEventListener('click', () => (session ? sb.auth.signOut() : openLogin()));
+  $('login-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // arka plana tıklama
+  $('salon-cta-close').addEventListener('click', () => showCta(false));
+  $('salon-cta-timer').addEventListener('click', () => showCta(false));
 
   const hint = $('login-hint');
   loginForm.addEventListener('submit', async (e) => {
@@ -285,10 +222,10 @@ function bindUi() {
     hint.textContent = T.signingIn;
     try {
       const { error } = await (await client()).auth.signInWithPassword({ email: $('login-email').value.trim(), password: $('login-pass').value });
-      hint.textContent = error ? errorText(error, LOGIN_ERRORS) : '';
+      hint.textContent = error ? errorText(error) : '';
       if (!error) { $('login-pass').value = ''; track('login_email'); }
     } catch (error) {
-      hint.textContent = errorText(error, LOGIN_ERRORS);
+      hint.textContent = errorText(error);
     }
   });
   $('login-google').addEventListener('click', async () => {
@@ -296,50 +233,21 @@ function bindUi() {
     try {
       // Aynı sayfaya döner; dönüşte `?code=` ile oturum açılır (PKCE).
       const { error } = await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-      if (error) hint.textContent = errorText(error, LOGIN_ERRORS);
+      if (error) hint.textContent = errorText(error);
     } catch (error) {
-      hint.textContent = errorText(error, LOGIN_ERRORS);
+      hint.textContent = errorText(error);
     }
   });
-  root.addEventListener('click', (e) => {
+  // Sayaç sonundaki çağrı salonun dışındadır; onun tıklamaları da sayılsın.
+  document.addEventListener('click', (e) => {
     const link = e.target.closest('[data-store]');
     if (link) track(link.dataset.store);
   });
-
-  const swatches = $('note-swatches');
-  NOTE_COLORS.forEach((hex, i) => {
-    const name = T.colors[i];
-    const b = document.createElement('button');
-    b.type = 'button'; b.style.background = hex;
-    b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name); b.setAttribute('aria-checked', String(i === noteColor));
-    b.addEventListener('click', () => {
-      noteColor = i;
-      for (const o of swatches.children) o.setAttribute('aria-checked', String(o === b));
-    });
-    swatches.append(b);
-  });
-
-  noteText.addEventListener('input', () => { $('note-count').textContent = `${noteText.value.length}/${NOTE.max}`; });
-  noteForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const text = noteText.value.replace(/\s+/g, ' ').trim().slice(0, NOTE.max);
-    if (!text) { noteHint.textContent = T.emptyNote; return; }
-    sending = true; noteHint.textContent = T.pinning;
-    const { error } = await sb.rpc('salon_note_post', { p_body: text, p_color: noteColor });
-    sending = false;
-    if (error) { noteHint.textContent = errorText(error); return; }   // metin silinmez; düzeltip yeniden dener
-    noteText.value = '';
-    $('note-count').textContent = `0/${NOTE.max}`;
-    noteHint.textContent = T.pinned;
-    await loadNotes();
-  });
 }
 
-/** Canvas'a sığmayan kullanım: boş masaya dokununca sayaca götür. */
+/** Salonda bir kişiye ya da boş masaya dokunma. Kendi Pomi'ne dokunmak çağrı açmaz. */
 function select(target) {
-  if (target?.board) openBoard();
-  else if (target?.empty && !localMe()) $('timer')?.scrollIntoView({ behavior: scene.reduced ? 'auto' : 'smooth', block: 'center' });
+  showCta(!!target && !target.person?.me);
 }
 
 async function start() {
@@ -355,7 +263,8 @@ async function start() {
     status(T.loadFailed);
     return;
   }
-  scene = new Oda(canvas, bodies, oda, chars, { onSelect: select, embedded: true, text: T.scene });
+  scene = new Oda(canvas, bodies, oda, chars, { onSelect: select, embedded: true, board: false, text: T.scene });
+  scene.showNames = true;
   bindUi();
   showAuth();
 
@@ -371,7 +280,7 @@ async function start() {
     } catch { /* oturumsuz devam */ }
     showAuth();
   }
-  if (failed) { openBoard(); $('login-hint').textContent = T.failed; history.replaceState(null, '', location.pathname); }
+  if (failed) { openLogin(); $('login-hint').textContent = T.failed; history.replaceState(null, '', location.pathname); }
 
   document.addEventListener('pomi-timer', () => {
     if (window.pomiTimer?.state === 'focus') track('timer');
@@ -386,7 +295,6 @@ async function start() {
   }).observe(root);
 
   await refresh();
-  loadNotes();
   schedule();
 }
 

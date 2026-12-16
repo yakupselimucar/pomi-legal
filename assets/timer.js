@@ -154,13 +154,24 @@
 
   function finish() {
     const wasFocus = mode === 'focus';
+    const minutes = settings.focus;
     if (wasFocus) { completed += 1; saveCount(); renderGarden(); }
     if (settings.chime) chime();
     if (settings.notify) notify(wasFocus ? T.notifyFocus : T.notifyBreak);
     setMode(nextMode(), true);
     setState(wasFocus ? T.doneFocus : T.doneBreak);
+    if (wasFocus) upsell(minutes);
     if (settings.auto) start();
   }
+
+  /* Biten odak seansının ardından uygulama çağrısı; sayacı engellemez, kapatılabilir. */
+  function upsell(minutes) {
+    const box = $('timerUpsell'), title = $('timerUpsellTitle');
+    if (!box || !title) return;
+    title.textContent = title.dataset.title.replace('{m}', minutes);
+    box.hidden = false;
+  }
+  $('timerUpsellClose')?.addEventListener('click', () => { $('timerUpsell').hidden = true; });
 
   function reset() { setMode(mode); }
   function skip() { setMode(nextMode()); }

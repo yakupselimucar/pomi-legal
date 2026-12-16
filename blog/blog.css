@@ -302,6 +302,13 @@ footer.site a:hover { color: var(--ink); }
 .timer-state { color: var(--mode); font-weight: 600; min-height: 1.65em; }
 .timer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.2rem; }
 .timer-main { min-width: 9.5rem; justify-content: center; font-size: 1.05rem; background: var(--mode); }
+.timer-upsell { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 2px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+.timer-upsell[hidden] { display: none; }
+.timer-upsell strong { display: block; font-size: 1.1rem; color: var(--ink); }
+.timer-upsell p { margin: 0.35rem 0 0.8rem; font-size: 0.93rem; color: var(--ink-2); }
+.timer-upsell .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.timer-upsell .store { min-height: 44px; display: inline-flex; align-items: center; padding: 0.5rem 1.1rem; border-radius: 12px; background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none; }
+.timer-upsell button { margin-top: 0.6rem; padding: 0.4rem 0.8rem; border: 0; background: none; font: inherit; font-size: 0.85rem; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
 .timer-garden { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; margin-top: 1.4rem; font-size: 0.9rem; color: var(--ink-soft); }
 .timer-garden-label #timerCount { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 1.05rem; }
 .timer-plants { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 22px; }
