@@ -327,6 +327,19 @@
     .store .st b { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
 
     /* ── Hero ── */
+    /* Yer baştan ayrılır: sayı gelince sayfa zıplamasın. */
+    .salon-strip-slot { min-height: 2.75rem; margin-bottom: 0.9rem; }
+    .salon-strip {
+      visibility: hidden; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem;
+      min-height: 2.75rem; padding: 0.45rem 1rem; border-radius: 1.4rem; background: #fff; border: 1px solid var(--line-soft);
+      color: var(--ink); font-size: 0.9rem; text-decoration: none; box-shadow: 0 12px 26px -22px rgba(39,34,61,0.6);
+    }
+    .salon-strip.is-live { visibility: visible; }
+    .salon-strip:hover { border-color: rgba(39,34,61,0.3); }
+    .salon-strip-dot { width: 8px; height: 8px; border-radius: 50%; background: #E8455B; }
+    .salon-strip-go { font-weight: 700; }
+    .salon-strip-go::after { content: " →"; }
+    [dir="rtl"] .salon-strip-go::after { content: " ←"; }
     .hero {
       position: relative; overflow: hidden;
       padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
@@ -696,6 +709,14 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
+          <!-- Canlı salon duyurusu: sayı gelmezse ya da salon sakinse hiç görünmez. -->
+          <div class="salon-strip-slot">
+            <a class="salon-strip" id="salonStrip" href="/study-together/#salon" data-i18n-href="salonHref">
+              <span class="salon-strip-dot" aria-hidden="true"></span>
+              <span><b id="salonStripCount"></b> <span data-i18n="salonNow">people are focusing right now</span></span>
+              <span class="salon-strip-go"><span data-i18n="salonGo">See the study hall</span></span>
+            </a>
+          </div>
           <p class="kicker" data-i18n="heroKicker">Pomodoro timer app · Study together</p>
           <h1 data-i18n="heroTitle">Focus, and watch<br />your garden <span class="accent">grow</span>.</h1>
           <p class="lead" data-i18n="heroLead">Pomi is a free Pomodoro timer: every 25-minute session you finish plants something new in your garden. Plan your tasks, study together with friends in live rooms, compete for your city, all on one calm screen.</p>
@@ -2051,7 +2072,7 @@
         privacyShort: 'Gizlilik', termsShort: 'Şartlar', supportShort: 'Destek', blogShort: 'Blog', makerShort: 'Yapımcı',
         exploreKicker: 'Hemen dene', exploreTimer: 'Online Pomodoro sayacı', exploreLibrary: 'Online kütüphane: birlikte ders çalış', exploreGuide: 'Pomodoro tekniği nedir?',
         timerShort: 'Pomodoro sayacı', libraryShort: 'Online kütüphane',
-        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', guideHref: '/blog/pomodoro-teknigi-nedir.html', blogHref: '/blog/', privacyHref: '/privacy.html', termsHref: '/terms.html',
+        timerHref: '/pomodoro-sayaci/', libraryHref: '/online-kutuphane/', salonNow: 'kişi şu an çalışıyor', salonGo: 'Salonu gör', salonHref: '/online-kutuphane/#salon', guideHref: '/blog/pomodoro-teknigi-nedir.html', blogHref: '/blog/', privacyHref: '/privacy.html', termsHref: '/terms.html',
         copyright: '© 2026 Pomi (PomiFocus) — Yakup Selim Uçar tarafından geliştirildi · Konya, Türkiye',
         plants: {
           tomato: 'Domates', straw: 'Çilek', cactus: 'Kaktüs', corn: 'Mısır', carrot: 'Havuç',
@@ -2133,7 +2154,7 @@
         privacyShort: 'Privacy', termsShort: 'Terms', supportShort: 'Support', blogShort: 'Blog', makerShort: 'Maker',
         exploreKicker: 'Try it now', exploreTimer: 'Free online Pomodoro timer', exploreLibrary: 'Study together online', exploreGuide: 'What is the Pomodoro Technique?',
         timerShort: 'Pomodoro timer', libraryShort: 'Study together',
-        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', guideHref: '/blog/what-is-the-pomodoro-technique.html', blogHref: '/blog/en.html', privacyHref: '/privacy.html', termsHref: '/terms.html',
+        timerHref: '/pomodoro-timer/', libraryHref: '/study-together/', salonNow: 'people are focusing right now', salonGo: 'See the study hall', salonHref: '/study-together/#salon', guideHref: '/blog/what-is-the-pomodoro-technique.html', blogHref: '/blog/en.html', privacyHref: '/privacy.html', termsHref: '/terms.html',
         copyright: '© 2026 Pomi (PomiFocus) — developed by Yakup Selim Uçar · Konya, Türkiye',
         plants: {
           tomato: 'Tomato', straw: 'Strawberry', cactus: 'Cactus', corn: 'Corn', carrot: 'Carrot',
@@ -2215,7 +2236,7 @@
         privacyShort: 'Privacidade', termsShort: 'Termos', supportShort: 'Suporte', blogShort: 'Blog', makerShort: 'Criador',
         exploreKicker: 'Experimente agora', exploreTimer: 'Timer Pomodoro online grátis', exploreLibrary: 'Estudar junto online', exploreGuide: 'O que é a Técnica Pomodoro?',
         timerShort: 'Timer Pomodoro', libraryShort: 'Estudar junto',
-        timerHref: '/timer-pomodoro/', libraryHref: '/estudar-junto/', guideHref: '/blog/o-que-e-a-tecnica-pomodoro.html', blogHref: '/blog/pt.html', privacyHref: '/pt/privacidade.html', termsHref: '/pt/termos.html',
+        timerHref: '/timer-pomodoro/', libraryHref: '/estudar-junto/', salonNow: 'pessoas estão em foco agora', salonGo: 'Ver o salão', salonHref: '/estudar-junto/#salon', guideHref: '/blog/o-que-e-a-tecnica-pomodoro.html', blogHref: '/blog/pt.html', privacyHref: '/pt/privacidade.html', termsHref: '/pt/termos.html',
         copyright: '© 2026 Pomi (PomiFocus) — desenvolvido por Yakup Selim Uçar · Konya, Turquia',
         plants: {
           tomato: 'Tomate', straw: 'Morango', cactus: 'Cacto', corn: 'Milho', carrot: 'Cenoura',
@@ -2328,5 +2349,21 @@
     }
   </script>
 <script src="/assets/lang-menu.js" defer></script>
+  <script>
+    // Web salonunun 30 sn önbellekli ucu; takma ad ya da kimlik dönmez, yalnız sayı okunur.
+    (function () {
+      var strip = document.getElementById('salonStrip');
+      if (!strip || !window.fetch) return;
+      fetch('https://ndkewpwpojjhqbeqtzth.supabase.co/functions/v1/salon-web')
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          var row = rows.filter(function (x) { return x.state === 'focus'; })[0];
+          if (!row || row.state_total < 3) return;   // sakin saatte "1 kişi" duyurulmaz
+          document.getElementById('salonStripCount').textContent = row.state_total;
+          strip.classList.add('is-live');
+        })
+        .catch(function () { /* duyuru görünmez, sayfa etkilenmez */ });
+    })();
+  </script>
 </body>
 </html>

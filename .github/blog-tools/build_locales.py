@@ -23,6 +23,17 @@ import sys
 import build_countries
 from locale_strings import PLANT_IDS, REGIONS, S, SHOT_EXTRA
 
+# Ana sayfadaki canlı salon duyurusu (salonun kendisi bu dillerde İngilizce sayfada).
+SALON_STRIP = {
+    "de": ("Personen lernen gerade", "Zum Lernraum"),
+    "es": ("personas se están concentrando ahora", "Ver la sala de estudio"),
+    "fr": ("personnes se concentrent en ce moment", "Voir la salle d’étude"),
+    "it": ("persone si stanno concentrando ora", "Vai alla sala studio"),
+    "id": ("orang sedang fokus sekarang", "Lihat ruang belajar"),
+    "ar": ("شخصًا يركّزون الآن", "ادخل قاعة الدراسة"),
+    "sq": ("persona po fokusohen tani", "Shiko sallën e studimit"),
+}
+
 MAPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "maps.json"), encoding="utf-8"))
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -52,7 +63,8 @@ def country_dict(code):
     d["plants"] = dict(zip(PLANT_IDS, plants))
     d["step3p-t"] = d.pop("step3t")
     d.update(title=c["title"], description=c["desc"], mapS1b=REGIONS[code],
-             timerHref="/pomodoro-timer/", libraryHref="/study-together/",
+             timerHref="/pomodoro-timer/", libraryHref="/study-together/", salonHref="/study-together/#salon",
+             salonNow=SALON_STRIP[code][0], salonGo=SALON_STRIP[code][1],
              guideHref="/blog/what-is-the-pomodoro-technique.html", blogHref="/blog/en.html",
              privacyHref=f"/{code}/privacy.html", termsHref=f"/{code}/terms.html")
     # Mağaza görsellerinde Pomicon/canlı kütüphane yok: yerlerine koleksiyon ve sıralama.
