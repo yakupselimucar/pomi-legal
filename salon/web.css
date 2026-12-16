@@ -52,11 +52,37 @@
 .salon-cta-links .salon-cta-alt { font-size: 0.82rem; color: var(--ink-soft); }
 .salon .salon-cta-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; font-size: 1.3rem; color: var(--ink); }
 
-@media (max-width: 600px) {
-  .salon-frame { height: 62vh; }
+/* Sayaç: geniş ekranda salonun sol alt köşesinde küçük kart (izometrik odanın boş köşesi). */
+.salon-stage { position: relative; }
+.salon .timer-dock { position: absolute; left: 10px; bottom: 10px; z-index: 1; width: 264px; max-height: calc(100% - 20px); overflow-y: auto; margin: 0; padding: 10px; text-align: center; border: 2px solid var(--ink); border-radius: 16px; background: #FDFAF2; box-shadow: 3px 3px 0 var(--ink); }
+.salon .timer-dock .timer-modes { display: flex; flex-wrap: nowrap; gap: 2px; padding: 3px; }
+.salon .timer-dock .timer-modes button { flex: 1 1 auto; padding: 0.3rem 0.35rem; font-size: 0.74rem; white-space: nowrap; }
+.salon .timer-dock .timer-clock { margin: 0.35rem 0 0; font-size: 2.9rem; line-height: 1.05; }
+.salon .timer-dock .timer-state { margin: 0 0 0.5rem; font-size: 0.78rem; line-height: 1.35; }
+.salon .timer-dock .timer-actions { flex-wrap: nowrap; gap: 6px; margin: 0; }
+.salon .timer-dock .btn { min-height: 40px; padding: 0.4rem 0.6rem; font-size: 0.95rem; justify-content: center; }
+.salon .timer-dock .timer-main { flex: 1 1 auto; min-width: 0; }
+.salon .timer-dock .timer-icon { flex: 0 0 40px; padding: 0; font-size: 1.05rem; }
+.salon .timer-dock .timer-upsell { margin-top: 10px; padding: 10px; box-shadow: none; }
+.salon .timer-dock .timer-upsell strong { font-size: 0.95rem; }
+.salon .timer-dock .timer-upsell p { font-size: 0.82rem; }
+.salon .timer-dock .timer-upsell .stores { gap: 6px; }
+.salon .timer-dock .timer-upsell .store { min-height: 40px; padding: 0.4rem 0.6rem; font-size: 0.82rem; }
+.salon .timer-dock .timer-settings { margin-top: 8px; padding-top: 6px; }
+.salon .timer-dock .timer-settings summary { font-size: 0.8rem; }
+.salon .timer-dock .timer-garden { margin-top: 8px; gap: 6px; font-size: 0.8rem; }
+.salon .timer-dock .timer-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.6rem; }
+.salon .timer-dock .timer-checks { flex-direction: column; gap: 0.4rem; text-align: left; font-size: 0.82rem; }
+
+/* Telefon: kart salonu kapatmasın; salonun altına bitişik şerit olur. */
+@media (max-width: 700px) {
+  .salon-frame { height: 56vh; border-radius: 20px 20px 0 0; }
+  .salon .timer-dock { position: static; width: auto; max-height: none; border-radius: 0 0 20px 20px; border-width: 0 2px 2px; box-shadow: none; }
+  .salon .timer-dock .timer-modes button { padding: 0.45rem 0.25rem; font-size: 0.78rem; }
 }
 
 /* Yatay telefon: salon ekrana sığsın, not panosu kendi içinde kaysın. */
 @media (orientation: landscape) and (max-height: 500px) {
   .salon-frame { height: 82vh; }
+  .salon .timer-dock .timer-clock { font-size: 2.2rem; }
 }

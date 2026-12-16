@@ -230,6 +230,7 @@
           <button type="button" class="salon-btn" id="salon-login">Entrar para ver os nomes reais</button>
         </div>
       </div>
+      <div class="salon-stage">
       <div class="salon-frame">
         <canvas id="salon-scene" tabindex="0" role="img" aria-label="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão."></canvas>
         <div class="salon-overlay" id="salon-overlay"><p id="salon-status" role="status">Carregando o salão…</p><button type="button" class="salon-btn" id="salon-retry" hidden>Tentar de novo</button></div>
@@ -243,30 +244,12 @@
           <div class="salon-cta-links">
             <a class="salon-btn" href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">App Store</a>
             <a class="salon-btn" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Google Play</a>
-            <a class="salon-cta-alt" id="salon-cta-timer" href="#timer">ou teste o timer abaixo</a>
+            <a class="salon-cta-alt" id="salon-cta-timer" href="#timer">ou teste o timer do salão</a>
           </div>
           <button type="button" class="salon-cta-close" id="salon-cta-close" aria-label="Fechar">×</button>
         </div>
       </div>
-      <p class="salon-note" id="salon-alias">Os nomes exibidos são aleatórios.</p>
-      <p class="salon-note">Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
-      <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
-      <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
-        <div class="dialog-head"><h2 id="login-title">Entrar</h2><button type="button" class="salon-btn" id="login-close">Fechar</button></div>
-        <form id="login-form">
-          <p class="hint">Entre com sua conta Pomi para ver os nomes reais de quem está no salão.</p>
-          <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com o Google</span></button>
-          <p class="or">ou com e-mail</p>
-          <input id="login-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required />
-          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required />
-          <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">Entrar</button></div>
-          <p class="hint">Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.</p>
-        </form>
-      </dialog>
-    </section>
-    <script type="module" src="/salon/web.js"></script>
-    <section class="wrap timer-wrap" aria-labelledby="timer-h">
-      <div class="timer" id="timer" data-mode="focus">
+      <div class="timer timer-dock" id="timer" data-mode="focus">
         <h2 id="timer-h" class="sr-only">Timer Pomodoro</h2>
         <div class="timer-modes" role="group" aria-label="Modo do timer">
           <button type="button" data-mode="focus" aria-pressed="true">Pomodoro</button>
@@ -277,8 +260,8 @@
         <p class="timer-state" id="timerState" aria-live="polite">Comece quando estiver pronto.</p>
         <div class="timer-actions">
           <button type="button" class="btn btn-primary timer-main" id="timerToggle">Iniciar</button>
-          <button type="button" class="btn btn-ghost" id="timerReset">Zerar</button>
-          <button type="button" class="btn btn-ghost" id="timerSkip">Pular</button>
+          <button type="button" class="btn btn-ghost timer-icon" id="timerReset" aria-label="Zerar" title="Zerar">↺</button>
+          <button type="button" class="btn btn-ghost timer-icon" id="timerSkip" aria-label="Pular" title="Pular">⏭︎</button>
         </div>
         <div class="timer-upsell" id="timerUpsell" role="status" hidden>
           <strong id="timerUpsellTitle" data-title="Você completou {m} minutos!"></strong>
@@ -289,12 +272,12 @@
           </div>
           <button type="button" id="timerUpsellClose">Agora não</button>
         </div>
+        <details class="timer-settings">
+          <summary>Configurações</summary>
         <div class="timer-garden">
           <span class="timer-garden-label"><span id="timerCount">0</span> sessões hoje</span>
           <div class="timer-plants" id="timerPlants" aria-hidden="true"></div>
         </div>
-        <details class="timer-settings">
-          <summary>Configurações</summary>
           <div class="timer-grid">
             <label>Foco (min)<input type="number" id="setFocus" min="1" max="180" value="25" inputmode="numeric" /></label>
             <label>Pausa curta (min)<input type="number" id="setShort" min="1" max="60" value="5" inputmode="numeric" /></label>
@@ -314,11 +297,27 @@
             <label><input type="checkbox" id="setNotify" /> Mostrar uma notificação ao terminar</label>
           </div>
         </details>
-        <p class="timer-hint">Atalhos: <kbd>Espaço</kbd> iniciar/pausar · <kbd>R</kbd> zerar. Suas configurações ficam salvas apenas neste navegador.</p>
       </div>
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Pausa curta", "long": "Pausa longa", "start": "Iniciar", "pause": "Pausar", "resume": "Continuar", "ready": "Comece quando estiver pronto.", "focusRun": "Em foco", "shortRun": "Pausa curta", "longRun": "Pausa longa", "paused": "Pausado", "doneFocus": "Sessão concluída. Hora da pausa.", "doneBreak": "A pausa acabou. Pronto para a próxima sessão?", "notifyTitle": "Pomi", "notifyFocus": "25 minutos concluídos. Faça uma pausa curta.", "notifyBreak": "A pausa acabou, hora de focar.", "today": "sessões hoje", "notifyDenied": "O navegador bloqueou as notificações."}</script>
-    </section>
     <script src="/assets/timer.js" defer></script>
+      </div>
+      <p class="salon-note" id="salon-alias">Os nomes exibidos são aleatórios.</p>
+      <p class="salon-note">Inicie o <a href="#timer">timer</a> do salão e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
+      <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
+      <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
+        <div class="dialog-head"><h2 id="login-title">Entrar</h2><button type="button" class="salon-btn" id="login-close">Fechar</button></div>
+        <form id="login-form">
+          <p class="hint">Entre com sua conta Pomi para ver os nomes reais de quem está no salão.</p>
+          <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com o Google</span></button>
+          <p class="or">ou com e-mail</p>
+          <input id="login-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required />
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required />
+          <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">Entrar</button></div>
+          <p class="hint">Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.</p>
+        </form>
+      </dialog>
+    </section>
+    <script type="module" src="/salon/web.js"></script>
 
     <article class="article-body">
       <div class="tldr">

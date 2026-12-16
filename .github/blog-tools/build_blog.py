@@ -613,36 +613,33 @@ def timer_upsell(lang):
           <button type="button" id="timerUpsellClose">{u['close']}</button>
         </div>"""
 
-def timer_widget(lang):
-    """Tarayıcıda çalışan Pomodoro sayacı. Mantık /assets/timer.js'te; metinler buradan."""
+def timer_widget(lang, dock=False):
+    """Tarayıcıda çalışan Pomodoro sayacı. Mantık /assets/timer.js'te; metinler buradan.
+
+    dock=True: salonun içine yerleşen küçük hâli (salon_widget çağırır); kimlikler aynı
+    kaldığı için timer.js iki görünümü de ayrım yapmadan sürer."""
     u = landing_content.TIMER_UI[lang]
     cfg = json.dumps({k: u[k] for k in ("focus", "short", "long", "start", "pause", "resume", "ready",
                                          "focusRun", "shortRun", "longRun", "paused", "doneFocus", "doneBreak",
                                          "notifyTitle", "notifyFocus", "notifyBreak", "today", "notifyDenied")},
                      ensure_ascii=False)
-    return f"""    <section class="wrap timer-wrap" aria-labelledby="timer-h">
-      <div class="timer" id="timer" data-mode="focus">
-        <h2 id="timer-h" class="sr-only">{u['heading']}</h2>
-        <div class="timer-modes" role="group" aria-label="{u['modes']}">
+    script = f"""      <script type="application/json" id="timerText">{cfg}</script>
+"""
+    loader = '    <script src="/assets/timer.js" defer></script>\n'
+    top = f"""        <div class="timer-modes" role="group" aria-label="{u['modes']}">
           <button type="button" data-mode="focus" aria-pressed="true">{u['focus']}</button>
           <button type="button" data-mode="short" aria-pressed="false">{u['short']}</button>
           <button type="button" data-mode="long" aria-pressed="false">{u['long']}</button>
         </div>
         <p class="timer-clock" id="timerClock" role="timer" aria-atomic="true">25:00</p>
         <p class="timer-state" id="timerState" aria-live="polite">{u['ready']}</p>
-        <div class="timer-actions">
-          <button type="button" class="btn btn-primary timer-main" id="timerToggle">{u['start']}</button>
-          <button type="button" class="btn btn-ghost" id="timerReset">{u['reset']}</button>
-          <button type="button" class="btn btn-ghost" id="timerSkip">{u['skip']}</button>
-        </div>
-        {timer_upsell(lang)}
-        <div class="timer-garden">
+"""
+    garden = f"""        <div class="timer-garden">
           <span class="timer-garden-label"><span id="timerCount">0</span> {u['today']}</span>
           <div class="timer-plants" id="timerPlants" aria-hidden="true"></div>
         </div>
-        <details class="timer-settings">
-          <summary>{u['settings']}</summary>
-          <div class="timer-grid">
+"""
+    panel = f"""          <div class="timer-grid">
             <label>{u['focusMin']}<input type="number" id="setFocus" min="1" max="180" value="25" inputmode="numeric" /></label>
             <label>{u['shortMin']}<input type="number" id="setShort" min="1" max="60" value="5" inputmode="numeric" /></label>
             <label>{u['longMin']}<input type="number" id="setLong" min="1" max="90" value="15" inputmode="numeric" /></label>
@@ -660,13 +657,37 @@ def timer_widget(lang):
             <label><input type="checkbox" id="setChime" checked /> {u['chime']}</label>
             <label><input type="checkbox" id="setNotify" /> {u['notify']}</label>
           </div>
-        </details>
+"""
+    if dock:
+        return f"""      <div class="timer timer-dock" id="timer" data-mode="focus">
+        <h2 id="timer-h" class="sr-only">{u['heading']}</h2>
+{top}        <div class="timer-actions">
+          <button type="button" class="btn btn-primary timer-main" id="timerToggle">{u['start']}</button>
+          <button type="button" class="btn btn-ghost timer-icon" id="timerReset" aria-label="{u['reset']}" title="{u['reset']}">↺</button>
+          <button type="button" class="btn btn-ghost timer-icon" id="timerSkip" aria-label="{u['skip']}" title="{u['skip']}">⏭\ufe0e</button>
+        </div>
+        {timer_upsell(lang)}
+        <details class="timer-settings">
+          <summary>{u['settings']}</summary>
+{garden}{panel}        </details>
+      </div>
+{script}""" + loader
+    return f"""    <section class="wrap timer-wrap" aria-labelledby="timer-h">
+      <div class="timer" id="timer" data-mode="focus">
+        <h2 id="timer-h" class="sr-only">{u['heading']}</h2>
+{top}        <div class="timer-actions">
+          <button type="button" class="btn btn-primary timer-main" id="timerToggle">{u['start']}</button>
+          <button type="button" class="btn btn-ghost" id="timerReset">{u['reset']}</button>
+          <button type="button" class="btn btn-ghost" id="timerSkip">{u['skip']}</button>
+        </div>
+        {timer_upsell(lang)}
+{garden}        <details class="timer-settings">
+          <summary>{u['settings']}</summary>
+{panel}        </details>
         <p class="timer-hint">{u['hint']}</p>
       </div>
-      <script type="application/json" id="timerText">{cfg}</script>
-    </section>
-    <script src="/assets/timer.js" defer></script>
-"""
+{script}    </section>
+""" + loader
 
 # Canlı web salonunun sabit metinleri; çalışma anındaki metinler salon/strings.js'te.
 SALON_UI = {
@@ -674,34 +695,34 @@ SALON_UI = {
         title="Pomi Salonu", live="canlı", find="Beni bul", signin="Giriş yap, gerçek adları gör",
         canvas="Pomi Salonu: o anda çalışan Pomi'lerin kütüphane masalarında, kafede ve dinlenme köşesinde oturduğu oda. Sayılar salonun üstünde yazar.",
         loading="Salon yükleniyor…", retry="Tekrar dene", view="Salon görünümü", out="Uzaklaştır", into="Yakınlaştır", fit="Sığdır",
-        note='Aşağıdaki <a href="#timer">sayacı</a> başlatınca düz Pomi\'n masaya oturur (yalnız sen görürsün). Başkalarının salonunda görünmek, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
+        note='Salondaki <a href="#timer">sayacı</a> başlatınca düz Pomi\'n masaya oturur (yalnız sen görürsün). Başkalarının salonunda görünmek, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
         noscript="Canlı salon için JavaScript gerekir.", close="Kapat",
         lead="Salondakilerin gerçek adlarını görmek için Pomi hesabınla giriş yap.", google="Google ile devam et", or_="ya da e-posta ile",
         email="E-posta", password="Şifre", submit="Giriş yap",
         consent='Giriş yaparak <a href="/terms.html">Kullanım Şartları</a>\'nı ve <a href="/privacy.html">Gizlilik Politikası</a>\'nı kabul edersin. Google hesabınla daha önce Pomi\'ye girmediysen yeni bir Pomi hesabı açılır.',
-        login="Giriş yap", alias="Görünen adlar rastgeledir.", cta="Burada herkesin seni görmesi için seansı Pomi uygulamasından başlat.", cta_alt="ya da aşağıdaki sayacı dene",
+        login="Giriş yap", alias="Görünen adlar rastgeledir.", cta="Burada herkesin seni görmesi için seansı Pomi uygulamasından başlat.", cta_alt="ya da salondaki sayacı dene",
     ),
     "en": dict(
         title="Pomi Study Hall", live="live", find="Find me", signin="Sign in to see real names",
         canvas="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall.",
         loading="Loading the study hall…", retry="Try again", view="Hall view", out="Zoom out", into="Zoom in", fit="Fit",
-        note='Start the <a href="#timer">timer</a> below and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people\'s halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app:',
+        note='Start the <a href="#timer">timer</a> in the hall and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people\'s halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app:',
         noscript="The live study hall needs JavaScript.", close="Close",
         lead="Sign in with your Pomi account to see the real names of people in the hall.", google="Continue with Google", or_="or with email",
         email="Email", password="Password", submit="Sign in",
         consent='By signing in you accept the <a href="/terms.html">Terms of Use</a> and <a href="/privacy.html">Privacy Policy</a>. If you have never used Pomi with this Google account, a new Pomi account is created.',
-        login="Sign in", alias="The names shown are random.", cta="To be seen by everyone here, start your session in the Pomi app.", cta_alt="or try the timer below",
+        login="Sign in", alias="The names shown are random.", cta="To be seen by everyone here, start your session in the Pomi app.", cta_alt="or try the timer in the hall",
     ),
     "pt": dict(
         title="Salão Pomi", live="ao vivo", find="Me encontrar", signin="Entrar para ver os nomes reais",
         canvas="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão.",
         loading="Carregando o salão…", retry="Tentar de novo", view="Visão do salão", out="Afastar", into="Aproximar", fit="Ajustar",
-        note='Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app:',
+        note='Inicie o <a href="#timer">timer</a> do salão e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app:',
         noscript="O salão ao vivo precisa de JavaScript.", close="Fechar",
         lead="Entre com sua conta Pomi para ver os nomes reais de quem está no salão.", google="Continuar com o Google", or_="ou com e-mail",
         email="E-mail", password="Senha", submit="Entrar",
         consent='Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.',
-        login="Entrar", alias="Os nomes exibidos são aleatórios.", cta="Para que todos vejam você aqui, inicie a sessão no app Pomi.", cta_alt="ou teste o timer abaixo",
+        login="Entrar", alias="Os nomes exibidos são aleatórios.", cta="Para que todos vejam você aqui, inicie a sessão no app Pomi.", cta_alt="ou teste o timer do salão",
     ),
 }
 GOOGLE_G = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
@@ -726,6 +747,7 @@ def salon_widget(lang):
           <button type="button" class="salon-btn" id="salon-login">{u['signin']}</button>
         </div>
       </div>
+      <div class="salon-stage">
       <div class="salon-frame">
         <canvas id="salon-scene" tabindex="0" role="img" aria-label="{html.escape(u['canvas'])}"></canvas>
         <div class="salon-overlay" id="salon-overlay"><p id="salon-status" role="status">{u['loading']}</p><button type="button" class="salon-btn" id="salon-retry" hidden>{u['retry']}</button></div>
@@ -744,6 +766,7 @@ def salon_widget(lang):
           <button type="button" class="salon-cta-close" id="salon-cta-close" aria-label="{u['close']}">×</button>
         </div>
       </div>
+{timer_widget(lang, dock=True)}      </div>
       <p class="salon-note" id="salon-alias">{u['alias']}</p>
       <p class="salon-note">{u['note']} <a href="{ios}" data-store="ios" rel="noopener">iPhone</a> · <a href="{android}" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">{u['noscript']}</p></noscript>
@@ -835,7 +858,7 @@ def landing_page(p):
       </div>
     </header>
 
-{salon_widget(lang) if p.get("salon") else ""}{timer_widget(lang)}
+{salon_widget(lang) if p.get("salon") else timer_widget(lang)}
     <article class="article-body">
       <div class="tldr">
         <p class="kicker">{t['tldr']}</p>
