@@ -13,12 +13,12 @@
   <meta property="og:title" content="Estudar Junto Online: Biblioteca Virtual | Pomi" />
   <meta property="og:description" content="Estudar junto online em uma biblioteca virtual: nas salas do Pomi, você e amigos trabalham juntos, cada um no seu timer. Sem câmera nem microfone. Grátis." />
   <meta property="og:url" content="https://pomifocus.com/estudar-junto/" />
-  <meta property="og:image" content="https://pomifocus.com/assets/og/estudar-junto.png" />
+  <meta property="og:image" content="https://pomifocus.com/assets/og/salon-pt.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://pomifocus.com/assets/og/estudar-junto.png" />
+  <meta name="twitter:image" content="https://pomifocus.com/assets/og/salon-pt.jpg" />
   <meta property="og:type" content="website" />
   <link rel="alternate" hreflang="tr" href="https://pomifocus.com/online-kutuphane/" />
   <link rel="alternate" hreflang="en" href="https://pomifocus.com/study-together/" />
@@ -35,7 +35,7 @@
       "name": "Estudar Junto Online: Biblioteca Virtual | Pomi",
       "description": "Estudar junto online em uma biblioteca virtual: nas salas do Pomi, você e amigos trabalham juntos, cada um no seu timer. Sem câmera nem microfone. Grátis.",
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": "estudar junto online, sala de estudo online, biblioteca virtual, estudar com amigos online, estudar em grupo online, study with me, estude comigo, body doubling, app para estudar com amigos, pomi, pomifocus",
       "isPartOf": {
         "@id": "https://pomifocus.com/#website"
@@ -72,6 +72,14 @@
       "@type": "FAQPage",
       "@id": "https://pomifocus.com/estudar-junto/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "As pessoas no Salão Pomi desta página são reais?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login não veem os apelidos."
+          }
+        },
         {
           "@type": "Question",
           "name": "O que é uma biblioteca virtual?",
@@ -172,6 +180,7 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="../blog/blog.css" />
+  <link rel="stylesheet" href="/salon/web.css" />
 </head>
 <body>
   <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -206,10 +215,57 @@
         <p class="kicker">Biblioteca virtual · Estudar com amigos</p>
         <h1>Estudar <span class="accent">junto</span> online</h1>
         <p class="lead">Na biblioteca, o que prende você à mesa não é o silêncio, são as pessoas trabalhando ao redor. O Pomi leva essa sensação para o seu celular: entre na mesma sala que os seus amigos e deixe cada um trabalhar no seu timer.</p>
-        <div class="meta"><span>Atualizado em: <time datetime="2026-12-09">9 de dezembro de 2026</time></span><a href="../online-kutuphane/" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){}">Türkçe oku</a> <a href="../study-together/" hreflang="en" lang="en" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){}">Read in English</a></div>
+        <div class="meta"><span>Atualizado em: <time datetime="2026-12-16">16 de dezembro de 2026</time></span><a href="../online-kutuphane/" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){}">Türkçe oku</a> <a href="../study-together/" hreflang="en" lang="en" onclick="try{localStorage.setItem('pomi-lang','en')}catch(e){}">Read in English</a></div>
       </div>
     </header>
 
+    <section class="wrap salon" id="salon" data-lang="pt" aria-labelledby="salon-h">
+      <div class="salon-head">
+        <div>
+          <h2 id="salon-h">Salão Pomi <span class="salon-live">ao vivo</span></h2>
+          <ul class="salon-stats" id="salon-stats" aria-live="polite"></ul>
+        </div>
+        <div class="salon-actions">
+          <button type="button" class="salon-btn" id="salon-find" hidden>Me encontrar</button>
+          <button type="button" class="salon-btn" id="salon-open-board">Mural</button>
+          <button type="button" class="salon-btn" id="salon-login">Entrar para ver os nomes</button>
+        </div>
+      </div>
+      <div class="salon-frame">
+        <canvas id="salon-scene" tabindex="0" role="img" aria-label="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão."></canvas>
+        <div class="salon-overlay" id="salon-overlay"><p id="salon-status" role="status">Carregando o salão…</p><button type="button" class="salon-btn" id="salon-retry" hidden>Tentar de novo</button></div>
+        <div class="salon-zoom" role="group" aria-label="Visão do salão">
+          <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="Afastar">−</button>
+          <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="Aproximar">+</button>
+          <button type="button" class="salon-btn" id="salon-fit">Ajustar</button>
+        </div>
+      </div>
+      <p class="salon-note">Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
+      <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
+      <dialog class="cork" id="salon-board" aria-labelledby="board-title">
+        <div class="cork-head"><h2 id="board-title">Mural</h2><button type="button" class="salon-btn" id="board-close">Fechar</button></div>
+        <div class="cork-surface" tabindex="0" aria-label="Recados, com rolagem"><ul id="salon-notes" class="notes" aria-live="polite"></ul></div>
+        <form id="login-form">
+          <p class="hint">Entre com sua conta Pomi para deixar um recado e ver os apelidos.</p>
+          <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com o Google</span></button>
+          <p class="or">ou com e-mail</p>
+          <input id="login-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required />
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required />
+          <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">Entrar</button></div>
+          <p class="hint">Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.</p>
+        </form>
+        <form id="note-form" autocomplete="off" hidden>
+          <textarea id="note-text" maxlength="60" rows="2" placeholder="Deixe um recado no mural (até 60 caracteres)" aria-label="Seu recado"></textarea>
+          <div class="row">
+            <div class="swatches" role="radiogroup" aria-label="Cor do recado" id="note-swatches"></div>
+            <span class="hint" id="note-count">0/60</span>
+            <button type="submit" class="salon-btn">Fixar no mural</button>
+          </div>
+          <p class="hint" id="note-hint" role="status">Os recados ficam visíveis para todos com seu nome de usuário. Recados impróprios podem ser denunciados.</p>
+        </form>
+      </dialog>
+    </section>
+    <script type="module" src="/salon/web.js"></script>
     <section class="wrap timer-wrap" aria-labelledby="timer-h">
       <div class="timer" id="timer" data-mode="focus">
         <h2 id="timer-h" class="sr-only">Timer Pomodoro</h2>
@@ -278,6 +334,10 @@
 </ol>
 <p class="note">As salas do Pomi são abertas com um código de convite; não há pareamento automático com desconhecidos. Se você ainda não tem um grupo de estudos, comece mandando o código para colegas de turma ou de cursinho. Mesmo estudando sozinho, as suas sessões somam pontos para o seu estado no mapa de conquista, então você continua fazendo parte de um time.</p>
 
+<h2 id="salao">Estudando sem companhia? O Salão Pomi</h2>
+<p>Se você não tem quem convidar, entre no <strong>salão de estudos</strong>. O Salão de Estudos do app mostra nas mesas os Pomis de quem está trabalhando agora (até 100); você vê quem está em foco e quem está em pausa, e cada um continua no próprio timer. É gratuito.</p>
+<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais, e os apelidos não aparecem sem login. Quando você inicia o timer aqui, seu Pomi se senta, mas só você vê; para aparecer no salão dos outros, inicie a sessão no app.</p>
+
 <h2 id="compare">Formas de estudar junto online, comparadas</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Opção</th><th>Com quem</th><th>Câmera</th><th>Timer</th><th>Risco de distração</th></tr></thead>
@@ -305,6 +365,7 @@
 
 <h2 id="faq">Perguntas frequentes</h2>
 <div class="faq">
+  <details><summary>As pessoas no Salão Pomi desta página são reais?</summary><p>Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login não veem os apelidos.</p></details>
   <details><summary>O que é uma biblioteca virtual?</summary><p>Uma biblioteca virtual é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. Transmissões study with me no YouTube, servidores do Discord, chamadas de vídeo e salas em apps como o Pomi são usados para isso.</p></details>
   <details><summary>Como estudar junto com um amigo à distância sem chamada de vídeo?</summary><p>Crie uma sala no Pomi e envie o código de 6 caracteres para o seu amigo. Vocês aparecem na mesma sala e cada um usa o seu próprio timer Pomodoro, sem câmera nem microfone; nas pausas, dá para conversar pelo chat.</p></details>
   <details><summary>Estudar junto no Pomi é gratuito?</summary><p>É. O Pomi é gratuito para baixar, e criar uma sala para estudar com amigos não exige pagamento. Não há anúncios; existe uma assinatura opcional do Pomi Pro.</p></details>

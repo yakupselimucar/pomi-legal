@@ -1,0 +1,72 @@
+/* Web Pomi Salonu (/online-kutuphane/). Renk ve yazı tipleri blog.css'ten gelir. */
+.salon { margin-top: 0.5rem; margin-bottom: 1.5rem; }
+.salon-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 0.75rem; }
+.salon-head h2 { display: flex; align-items: center; gap: 0.6rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin: 0; }
+.salon-live { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; }
+.salon-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #E8455B; }
+.salon-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0.6rem 0 0; padding: 0; min-height: 1.9rem; }
+.salon-stats li { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; padding: 0.2rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.salon-stats li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2FB99B; }
+.salon-stats li[data-state="break"]::before { background: #FFC23D; }
+.salon-stats li[data-state="paused"]::before { background: #A19DB4; }
+.salon-stats li[data-state="done"]::before { background: #FF5B6E; }
+.salon-stats li[data-state="idle"]::before { background: #AD9EE5; }
+.salon-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.salon button { font: 600 0.9rem/1.2 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.salon-btn { min-height: 40px; padding: 0.45rem 0.85rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.salon-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.salon :focus-visible { outline: 3px solid #2FB99B; outline-offset: 2px; }
+.salon [hidden] { display: none !important; }
+
+.salon-frame { position: relative; height: clamp(360px, 68vh, 640px); border-radius: 20px; overflow: hidden; background: #2B2645; box-shadow: 0 24px 48px -30px rgba(39, 34, 61, 0.7); }
+.salon-frame canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.salon-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 1rem; text-align: center; color: #FDFAF2; }
+.salon-overlay p { margin: 0; padding: 0.6rem 1rem; border-radius: 12px; background: rgba(39, 34, 61, 0.92); }
+.salon-overlay .salon-btn { pointer-events: auto; }
+.salon-overlay { pointer-events: none; }
+.salon-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.salon-zoom .salon-btn { min-width: 40px; }
+.salon-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.salon-note a { color: var(--ink); font-weight: 600; }
+
+/* Not panosu: mantar pano */
+.cork { width: min(780px, calc(100% - 24px)); height: min(680px, calc(100dvh - 24px)); max-width: none; max-height: none; margin: auto; padding: 14px; border: 0; border-radius: 18px; color: var(--ink);
+  background: linear-gradient(145deg, #BE8149, #8E5A30); box-shadow: 0 0 0 3px #6B4333, 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #DDB07A; }
+.cork[open] { display: flex; flex-direction: column; overflow-y: auto; }
+.cork::backdrop { background: rgba(39, 34, 61, 0.65); }
+.cork form { flex: none; }
+.cork-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cork-head h2 { margin: 0; font-size: 1.4rem; color: #FFF3DC; text-shadow: 0 2px 0 #6B4333; }
+.cork-surface { flex: 1; min-height: 120px; overflow-y: auto; padding: 18px 16px 22px; border-radius: 10px; background-color: #C8935C;
+  background-image: radial-gradient(rgba(110, 70, 36, 0.35) 1px, transparent 1.4px), radial-gradient(rgba(255, 228, 176, 0.35) 1px, transparent 1.4px);
+  background-size: 11px 13px, 17px 15px; background-position: 0 0, 6px 5px; box-shadow: inset 0 0 16px rgba(70, 40, 20, 0.55); }
+.salon .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 16px; }
+.salon .notes li { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 112px; margin: 0; padding: 20px 12px 12px; background: var(--note, #fff); color: #3A2F45; box-shadow: 2px 4px 0 rgba(70, 40, 20, 0.35); transform: rotate(var(--tilt, 0deg)); font-size: 0.88rem; line-height: 1.3; }
+.salon .notes li::before { content: ''; position: absolute; top: 6px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #E8455B; box-shadow: 1px 2px 0 rgba(70, 40, 20, 0.45); }
+.notes b { display: block; }
+.notes span { flex: 1; overflow-wrap: anywhere; }
+.salon .notes button { align-self: flex-end; padding: 4px 8px; font-size: 0.75rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); }
+.salon .notes li.empty { grid-column: 1 / -1; min-height: 0; padding: 16px; background: none; box-shadow: none; color: #2B1B0E; text-align: center; transform: none; font-weight: 600; }
+.salon .notes li.empty::before { display: none; }
+.cork form { display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #FFF8E6; box-shadow: inset 0 0 0 2px #DDB07A; }
+.cork input, .cork textarea { font: 500 16px 'DM Sans', system-ui, sans-serif; width: 100%; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); background: #fff; resize: none; }
+.salon .google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
+.google svg { width: 18px; height: 18px; }
+.cork .or { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+.cork .hint a { color: var(--ink); }
+.cork .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.cork .hint { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+.swatches { display: flex; gap: 6px; }
+.swatches button { width: 30px; height: 30px; padding: 0; border: 2px solid var(--ink); border-radius: 8px; }
+.swatches button[aria-checked="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .salon-frame { height: 62vh; }
+  .cork .cork-surface { padding: 14px 10px; }
+}
+
+/* Yatay telefon: salon ekrana sığsın, not panosu kendi içinde kaysın. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .salon-frame { height: 82vh; }
+}

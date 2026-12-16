@@ -69,6 +69,14 @@
   };
   const runLabel = () => ({ focus: T.focusRun, short: T.shortRun, long: T.longRun })[mode] || '';
 
+  /* Sayfadaki web salonu (salon/web.js) ziyaretçinin Pomi'sini sayaca göre oturtur. */
+  function announce() {
+    const state = running ? (mode === 'focus' ? 'focus' : 'break')
+      : remaining < duration(mode) ? 'paused' : 'none';
+    window.pomiTimer = { state, endsAt: running ? endAt : null };
+    document.dispatchEvent(new CustomEvent('pomi-timer'));
+  }
+
   function render() {
     const left = running ? endAt - Date.now() : remaining;
     clockEl.textContent = fmt(left);
@@ -111,6 +119,7 @@
     unlockAudio();
     syncNoise();
     render();
+    announce();
   }
 
   function pause() {
@@ -122,6 +131,7 @@
     setState(T.paused || '');
     syncNoise();
     render();
+    announce();
   }
 
   function setMode(next, keepState) {
@@ -134,6 +144,7 @@
     if (!keepState) setState(T.ready || '');
     syncNoise();
     render();
+    announce();
   }
 
   function nextMode() {

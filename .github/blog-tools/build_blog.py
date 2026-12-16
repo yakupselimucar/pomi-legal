@@ -646,6 +646,105 @@ def timer_widget(lang):
     <script src="/assets/timer.js" defer></script>
 """
 
+# Canlı web salonunun sabit metinleri; çalışma anındaki metinler salon/strings.js'te.
+SALON_UI = {
+    "tr": dict(
+        title="Pomi Salonu", live="canlı", find="Beni bul", board="Not panosu", signin="Giriş yap, isimleri gör",
+        canvas="Pomi Salonu: o anda çalışan Pomi'lerin kütüphane masalarında, kafede ve dinlenme köşesinde oturduğu oda. Sayılar salonun üstünde yazar.",
+        loading="Salon yükleniyor…", retry="Tekrar dene", view="Salon görünümü", out="Uzaklaştır", into="Yakınlaştır", fit="Sığdır",
+        note='Aşağıdaki <a href="#timer">sayacı</a> başlatınca düz Pomi\'n masaya oturur (yalnız sen görürsün). Başkalarının salonunda görünmek, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
+        noscript="Canlı salon için JavaScript gerekir.", close="Kapat", notes="Notlar, kaydırılabilir",
+        lead="Not bırakmak ve takma adları görmek için Pomi hesabınla giriş yap.", google="Google ile devam et", or_="ya da e-posta ile",
+        email="E-posta", password="Şifre", submit="Giriş yap",
+        consent='Giriş yaparak <a href="/terms.html">Kullanım Şartları</a>\'nı ve <a href="/privacy.html">Gizlilik Politikası</a>\'nı kabul edersin. Google hesabınla daha önce Pomi\'ye girmediysen yeni bir Pomi hesabı açılır.',
+        note_ph="Panoya bir not bırak (en çok 60 karakter)", note_label="Notun", color="Not rengi", pin="Panoya iğnele",
+        visible="Notlar herkese, takma adınla görünür. Uygunsuz notlar şikâyet edilebilir.",
+    ),
+    "en": dict(
+        title="Pomi Study Hall", live="live", find="Find me", board="Notice board", signin="Sign in to see names",
+        canvas="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall.",
+        loading="Loading the study hall…", retry="Try again", view="Hall view", out="Zoom out", into="Zoom in", fit="Fit",
+        note='Start the <a href="#timer">timer</a> below and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people\'s halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app:',
+        noscript="The live study hall needs JavaScript.", close="Close", notes="Notes, scrollable",
+        lead="Sign in with your Pomi account to leave a note and see nicknames.", google="Continue with Google", or_="or with email",
+        email="Email", password="Password", submit="Sign in",
+        consent='By signing in you accept the <a href="/terms.html">Terms of Use</a> and <a href="/privacy.html">Privacy Policy</a>. If you have never used Pomi with this Google account, a new Pomi account is created.',
+        note_ph="Leave a note on the board (up to 60 characters)", note_label="Your note", color="Note colour", pin="Pin to board",
+        visible="Notes are visible to everyone with your username. Inappropriate notes can be reported.",
+    ),
+    "pt": dict(
+        title="Salão Pomi", live="ao vivo", find="Me encontrar", board="Mural", signin="Entrar para ver os nomes",
+        canvas="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão.",
+        loading="Carregando o salão…", retry="Tentar de novo", view="Visão do salão", out="Afastar", into="Aproximar", fit="Ajustar",
+        note='Inicie o <a href="#timer">timer</a> abaixo e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app:',
+        noscript="O salão ao vivo precisa de JavaScript.", close="Fechar", notes="Recados, com rolagem",
+        lead="Entre com sua conta Pomi para deixar um recado e ver os apelidos.", google="Continuar com o Google", or_="ou com e-mail",
+        email="E-mail", password="Senha", submit="Entrar",
+        consent='Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.',
+        note_ph="Deixe um recado no mural (até 60 caracteres)", note_label="Seu recado", color="Cor do recado", pin="Fixar no mural",
+        visible="Os recados ficam visíveis para todos com seu nome de usuário. Recados impróprios podem ser denunciados.",
+    ),
+}
+GOOGLE_G = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
+            '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
+            '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
+            '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
+
+def salon_widget(lang):
+    """Canlı web salonu. Mantık /salon/web.js'te."""
+    u = SALON_UI[lang]
+    ios, android = STORES[lang]
+    # Play Console "Kullanıcı edinme" raporunda web salonundan gelen kurulum görünsün.
+    android = html.escape(android + "&referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3D" + lang)
+    return f"""    <section class="wrap salon" id="salon" data-lang="{lang}" aria-labelledby="salon-h">
+      <div class="salon-head">
+        <div>
+          <h2 id="salon-h">{u['title']} <span class="salon-live">{u['live']}</span></h2>
+          <ul class="salon-stats" id="salon-stats" aria-live="polite"></ul>
+        </div>
+        <div class="salon-actions">
+          <button type="button" class="salon-btn" id="salon-find" hidden>{u['find']}</button>
+          <button type="button" class="salon-btn" id="salon-open-board">{u['board']}</button>
+          <button type="button" class="salon-btn" id="salon-login">{u['signin']}</button>
+        </div>
+      </div>
+      <div class="salon-frame">
+        <canvas id="salon-scene" tabindex="0" role="img" aria-label="{html.escape(u['canvas'])}"></canvas>
+        <div class="salon-overlay" id="salon-overlay"><p id="salon-status" role="status">{u['loading']}</p><button type="button" class="salon-btn" id="salon-retry" hidden>{u['retry']}</button></div>
+        <div class="salon-zoom" role="group" aria-label="{u['view']}">
+          <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="{u['out']}">−</button>
+          <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="{u['into']}">+</button>
+          <button type="button" class="salon-btn" id="salon-fit">{u['fit']}</button>
+        </div>
+      </div>
+      <p class="salon-note">{u['note']} <a href="{ios}" data-store="ios" rel="noopener">iPhone</a> · <a href="{android}" data-store="android" rel="noopener">Android</a></p>
+      <noscript><p class="salon-note">{u['noscript']}</p></noscript>
+      <dialog class="cork" id="salon-board" aria-labelledby="board-title">
+        <div class="cork-head"><h2 id="board-title">{u['board']}</h2><button type="button" class="salon-btn" id="board-close">{u['close']}</button></div>
+        <div class="cork-surface" tabindex="0" aria-label="{u['notes']}"><ul id="salon-notes" class="notes" aria-live="polite"></ul></div>
+        <form id="login-form">
+          <p class="hint">{u['lead']}</p>
+          <button type="button" class="google" id="login-google">{GOOGLE_G}<span>{u['google']}</span></button>
+          <p class="or">{u['or_']}</p>
+          <input id="login-email" type="email" autocomplete="email" placeholder="{u['email']}" aria-label="{u['email']}" required />
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="{u['password']}" aria-label="{u['password']}" required />
+          <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">{u['submit']}</button></div>
+          <p class="hint">{u['consent']}</p>
+        </form>
+        <form id="note-form" autocomplete="off" hidden>
+          <textarea id="note-text" maxlength="60" rows="2" placeholder="{u['note_ph']}" aria-label="{u['note_label']}"></textarea>
+          <div class="row">
+            <div class="swatches" role="radiogroup" aria-label="{u['color']}" id="note-swatches"></div>
+            <span class="hint" id="note-count">0/60</span>
+            <button type="submit" class="salon-btn">{u['pin']}</button>
+          </div>
+          <p class="hint" id="note-hint" role="status">{u['visible']}</p>
+        </form>
+      </dialog>
+    </section>
+    <script type="module" src="/salon/web.js"></script>
+"""
+
 def landing_group_key(p):
     return p["slug"] if p["lang"] == "tr" else p["pair"]
 
@@ -692,6 +791,9 @@ def landing_page(p):
                       "step": [{"@type": "HowToStep", "position": i+1, "name": n, "text": txt} for i, (n, txt) in enumerate(h["steps"])]})
     extra += ld({"@context": "https://schema.org", "@graph": graph})
 
+    # Salonun stili blog.css'ten sonra gelmeli (head'in sonuna eklenir).
+    salon_css = '  <link rel="stylesheet" href="/salon/web.css" />\n' if p.get("salon") else ""
+
     faq_html = f'<h2 id="faq">{t["faq"]}</h2>\n<div class="faq">\n' + "\n".join(
         f'  <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p["faq"]) + "\n</div>\n"
     by_slug = {q["slug"]: q for q in POSTS}
@@ -715,7 +817,7 @@ def landing_page(p):
       </div>
     </header>
 
-{timer_widget(lang)}
+{salon_widget(lang) if p.get("salon") else ""}{timer_widget(lang)}
     <article class="article-body">
       <div class="tldr">
         <p class="kicker">{t['tldr']}</p>
@@ -745,7 +847,7 @@ def landing_page(p):
 {footer(lang, base="../blog/")}<script src="/assets/lang-menu.js" defer></script></body>
 </html>
 """
-    return head_common(p["title"], p["desc"], url, lang, extra, base="../blog/", og=og_png(p["slug"])) + "</head>\n" + body
+    return head_common(p["title"], p["desc"], url, lang, extra, base="../blog/", og=SITE + f"assets/og/salon-{lang}.jpg" if p.get("salon") else og_png(p["slug"])) + salon_css + "</head>\n" + body
 
 def validate_landing():
     slugs = {q["slug"] for q in POSTS}

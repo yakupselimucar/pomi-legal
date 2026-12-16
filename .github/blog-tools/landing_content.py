@@ -238,8 +238,8 @@ PAGES.append(dict(
 # 3) Online kütüphane: birlikte ders çalış (TR)
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
-  slug="online-kutuphane", lang="tr", pair="study-together", nav="",
-  modified="2026-12-09", modified_human="9 Aralık 2026",
+  slug="online-kutuphane", lang="tr", pair="study-together", nav="", salon=True,
+  modified="2026-12-16", modified_human="16 Aralık 2026",
   title="Online Kütüphane ve Sanal Kütüphanede Ders Çalışma | Pomi",
   desc="Online kütüphane ve online ders çalışma: Pomi'de arkadaşlarınla aynı odada, herkes kendi Pomodoro sayacıyla birlikte çalışır. Kamera ve mikrofon gerekmez. Ücretsiz.",
   short="Online kütüphane",
@@ -258,15 +258,19 @@ PAGES.append(dict(
 <p>Online kütüphane (sanal kütüphane), evde tek başına ders çalışırken kütüphane ortamını yeniden kurma çabasıdır: aynı saatte çalışan başka insanlar, sessizlik ve belirli çalışma blokları. YouTube'daki "study with me" yayınları, Discord çalışma sunucuları ve kameralı Zoom odaları bu fikrin farklı biçimleri.</p>
 <p>İşe yaramasının iki bilinen nedeni var. Birincisi <strong>sosyal kolaylaştırma</strong>: psikolojide, başkalarının yanında basit ve alışılmış işlerde daha istekli çalıştığımız uzun süredir gözlemleniyor. İkincisi <strong>body doubling</strong>: yanında sessizce çalışan birinin varlığı işe başlama eşiğini düşürür; özellikle erteleme ve dikkat sorunu yaşayanlar bunu sık anlatır. Ayrıntıları ve araştırmaları <a href="../blog/study-with-me-birlikte-ders-calisma.html">study with me rehberinde</a> topladık.</p>
 
-<h2 id="pomi">Pomi'de birlikte ders çalışmak nasıl olur?</h2>
+<h2 id="pomi">Pomi'de online kütüphanede ders çalışma nasıl olur?</h2>
 <ol>
   <li><strong>Oda oluştur.</strong> Pomi'de yeni bir oda aç; uygulama 6 haneli bir davet kodu verir.</li>
   <li><strong>Kodu paylaş.</strong> Kodu arkadaşlarına, sınıf grubuna ya da çalışma ekibine gönder; kodu giren odaya katılır.</li>
   <li><strong>Herkes kendi seansını başlatsın.</strong> Odada ortak sayaç yoktur. Biri mola verince diğerlerinin seansı bozulmaz; herkes kendi temposunda çalışır.</li>
   <li><strong>Birbirini gör, sessizce çalış.</strong> Odada kimlerin çalıştığını görürsün; kamera ya da mikrofon açmana gerek yok. Molada oda sohbetinden yazışabilirsin.</li>
-  <li><strong>Emeğin görünür olsun.</strong> Tamamlanan her seans kendi piksel bahçene bir bitki ekler ve şehrinin fetih haritasındaki puanına yazılır.</li>
+  <li><strong>Emeğin görünür olsun.</strong> Tamamlanan her seans kendi piksel bahçene bir bitki ekler ve şehrinin <a href="../blog/pomi-fetih-haritasi-nasil-calisir.html">fetih haritasındaki puanına</a> yazılır.</li>
 </ol>
 <p class="note">Pomi'deki odalar davet koduyla açılır; tanımadığın kişilerle otomatik eşleştirme yoktur. Çalışma grubun yoksa sınıf ya da kurs arkadaşlarına kodu göndererek başlayabilirsin. Tek başına çalışırken de şehrin için fetih haritasında puan toplarsın; yalnız ama bir takımın parçası olarak.</p>
+
+<h2 id="calisma-salonu">Yalnız mı çalışıyorsun? Pomi Salonu</h2>
+<p>Davet edecek kimsen yoksa <strong>salona</strong> gir. Uygulamadaki Çalışma Salonu o anda Pomi'de çalışanların Pomi'lerini masalarda gösterir (en fazla 100 kişi); kimin odakta, kimin molada olduğunu görürsün, herkes yine kendi sayacıyla çalışır. Ücretsizdir.</p>
+<p>Aynı salonu <a href="#salon">bu sayfanın başında</a> canlı izleyebilirsin: kişiler gerçektir, giriş yapmadan takma adlar gösterilmez. Buradaki sayacı başlattığında Pomi'n masaya oturur ama bunu yalnız sen görürsün; başkalarının salonunda görünmek için seansı uygulamada başlatman gerekir. Sayaç, bahçe ve harita dahil uygulamanın tamamını <a href="../blog/pomi-nasil-kullanilir.html">Pomi nasıl kullanılır</a> rehberinde anlattık.</p>
 
 <h2 id="karsilastirma">Online ders çalışma yöntemleri karşılaştırması</h2>
 <div class="table-wrap"><table>
@@ -291,8 +295,9 @@ PAGES.append(dict(
 </ul>
 
 <h2 id="bilgisayar">Bilgisayardan da birlikte çalışabilir miyim?</h2>
-<p>Pomi odaları iPhone ve Android uygulamasında çalışır. Bilgisayar başındaysan bu sayfadaki <a href="../pomodoro-sayaci/">online Pomodoro sayacını</a> kullanabilirsin; ancak web sayacı odaya bağlanmaz, seanslarını kaydetmez. Arkadaşlarınla aynı odada görünmek için telefonda Pomi'yi aç, çalışmayı bilgisayarda sürdür.</p>""",
+<p>Pomi odaları iPhone ve Android uygulamasında çalışır. Bilgisayar başındaysan bu sayfadaki <a href="../pomodoro-sayaci/">online Pomodoro sayacını</a> kullanabilirsin; ancak web sayacı odaya bağlanmaz, seanslarını kaydetmez; salonda Pomi'ni yalnız senin ekranında oturtur. Arkadaşlarınla aynı odada görünmek için telefonda Pomi'yi aç, çalışmayı bilgisayarda sürdür.</p>""",
   faq=[
+    ("Sayfadaki Pomi Salonu'nda görünenler gerçek mi?", "Evet. Salon, o anda Pomi uygulamasında odakta ya da molada olanları ve bugün çalışmış olanları gösterir, en fazla 100 kişi. Giriş yapmamış ziyaretçiye takma adlar gösterilmez."),
     ("Online kütüphane nedir?", "Online kütüphane, insanların aynı saatte, birbirinin çalıştığını bilerek ama konuşmadan ders çalıştığı sanal ortamdır. YouTube study with me yayınları, Discord sunucuları, kameralı görüntülü görüşmeler ve Pomi gibi uygulamalardaki odalar bu amaçla kullanılır."),
     ("Sanal kütüphanede ders çalışma nasıl yapılır?", "Bir çalışma süresi belirle, arkadaşlarınla aynı sanal odaya gir ve herkes kendi Pomodoro sayacını başlatsın. Pomi'de bunun için oda açıp 6 haneli davet kodunu paylaşman yeterli; kamera ve mikrofon gerekmez."),
     ("Pomi'de online kütüphane ücretsiz mi?", "Evet. Pomi ücretsiz indirilir ve oda kurup arkadaşlarınla birlikte çalışmak için ödeme gerekmez. Reklam yoktur; isteğe bağlı bir Pomi Pro aboneliği vardır."),
@@ -310,8 +315,8 @@ PAGES.append(dict(
 # 4) Study together online (EN)
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
-  slug="study-together", lang="en", pair="online-kutuphane", nav="",
-  modified="2026-10-23", modified_human="October 23, 2026",
+  slug="study-together", lang="en", pair="online-kutuphane", nav="", salon=True,
+  modified="2026-12-16", modified_human="December 16, 2026",
   title="Study Together Online: A Virtual Library With Friends | Pomi",
   desc="Study together online in a virtual library: in Pomi rooms you and your friends work in the same room, each on their own Pomodoro timer. No camera or mic. Free.",
   short="Study together",
@@ -340,6 +345,10 @@ PAGES.append(dict(
 </ol>
 <p class="note">Pomi rooms are opened with an invite code; there is no automatic matching with strangers. If you do not have a study group yet, start by sending the code to classmates. Even when you study alone, your sessions score points for your city on the conquest map, so you are still part of a team.</p>
 
+<h2 id="study-hall">Studying on your own? The Pomi Study Hall</h2>
+<p>If you have nobody to invite, walk into the <strong>study hall</strong>. The Study Hall in the app shows the Pomis of people working right now at shared desks (up to 100 of them); you can see who is focusing and who is on a break, and everyone still runs their own timer. It is free.</p>
+<p>You can watch the same hall live <a href="#salon">at the top of this page</a>: the people are real, and nicknames are not shown unless you sign in. When you start the timer here your Pomi sits down, but only you can see it; to appear in other people's halls, start the session in the app.</p>
+
 <h2 id="compare">Ways to study together online, compared</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Option</th><th>Who with</th><th>Camera</th><th>Timer</th><th>Distraction risk</th></tr></thead>
@@ -365,6 +374,7 @@ PAGES.append(dict(
 <h2 id="desktop">Can I study together from my computer?</h2>
 <p>Pomi rooms run in the iPhone and Android app. At your computer you can use the <a href="../pomodoro-timer/">online Pomodoro timer</a> on this site, but the web timer does not join a room or save your sessions. To appear in the room with your friends, open Pomi on your phone and keep working on your computer.</p>""",
   faq=[
+    ("Are the people in the Pomi Study Hall on this page real?", "Yes. The hall shows people who are focusing or on a break in the Pomi app right now, plus people who studied today, up to 100. Visitors who are not signed in do not see nicknames."),
     ("What is a virtual library?", "A virtual library is an online space where people study at the same time, aware of each other but without talking. YouTube study with me streams, Discord servers, video calls and rooms in apps like Pomi are used for this."),
     ("Is studying together in Pomi free?", "Yes. Pomi is free to download, and creating a room to study with friends does not require payment. There are no ads; an optional Pomi Pro subscription is available."),
     ("Do I need to turn on my camera or microphone?", "No. Pomi rooms do not need a camera or microphone; you see who is working in the room and everyone works quietly on their own timer. You can message each other in the room chat on breaks."),
@@ -470,8 +480,8 @@ PAGES.append(dict(
 # 6) Estudar junto online (pt-BR)
 # ═══════════════════════════════════════════════════════════════════════
 PAGES.append(dict(
-  slug="estudar-junto", lang="pt", pair="online-kutuphane", nav="",
-  modified="2026-12-09", modified_human="9 de dezembro de 2026",
+  slug="estudar-junto", lang="pt", pair="online-kutuphane", nav="", salon=True,
+  modified="2026-12-16", modified_human="16 de dezembro de 2026",
   title="Estudar Junto Online: Biblioteca Virtual com Amigos | Pomi",
   desc="Estudar junto online em uma biblioteca virtual: nas salas do Pomi, você e os seus amigos trabalham na mesma sala, cada um no seu timer Pomodoro. Sem câmera e sem microfone. Grátis.",
   short="Estudar junto",
@@ -500,6 +510,10 @@ PAGES.append(dict(
 </ol>
 <p class="note">As salas do Pomi são abertas com um código de convite; não há pareamento automático com desconhecidos. Se você ainda não tem um grupo de estudos, comece mandando o código para colegas de turma ou de cursinho. Mesmo estudando sozinho, as suas sessões somam pontos para o seu estado no mapa de conquista, então você continua fazendo parte de um time.</p>
 
+<h2 id="salao">Estudando sem companhia? O Salão Pomi</h2>
+<p>Se você não tem quem convidar, entre no <strong>salão de estudos</strong>. O Salão de Estudos do app mostra nas mesas os Pomis de quem está trabalhando agora (até 100); você vê quem está em foco e quem está em pausa, e cada um continua no próprio timer. É gratuito.</p>
+<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais, e os apelidos não aparecem sem login. Quando você inicia o timer aqui, seu Pomi se senta, mas só você vê; para aparecer no salão dos outros, inicie a sessão no app.</p>
+
 <h2 id="compare">Formas de estudar junto online, comparadas</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Opção</th><th>Com quem</th><th>Câmera</th><th>Timer</th><th>Risco de distração</th></tr></thead>
@@ -525,6 +539,7 @@ PAGES.append(dict(
 <h2 id="desktop">Dá para estudar junto pelo computador?</h2>
 <p>As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o <a href="../timer-pomodoro/">timer Pomodoro online</a> deste site, mas o timer web não entra em uma sala nem salva as suas sessões. Para aparecer na sala com os seus amigos, abra o Pomi no celular e continue trabalhando no computador.</p>""",
   faq=[
+    ("As pessoas no Salão Pomi desta página são reais?", "Sim. O salão mostra quem está em foco ou em pausa no app Pomi agora, além de quem estudou hoje, até 100 pessoas. Visitantes sem login não veem os apelidos."),
     ("O que é uma biblioteca virtual?", "Uma biblioteca virtual é um espaço online em que as pessoas estudam ao mesmo tempo, cientes umas das outras, mas sem conversar. Transmissões study with me no YouTube, servidores do Discord, chamadas de vídeo e salas em apps como o Pomi são usados para isso."),
     ("Como estudar junto com um amigo à distância sem chamada de vídeo?", "Crie uma sala no Pomi e envie o código de 6 caracteres para o seu amigo. Vocês aparecem na mesma sala e cada um usa o seu próprio timer Pomodoro, sem câmera nem microfone; nas pausas, dá para conversar pelo chat."),
     ("Estudar junto no Pomi é gratuito?", "É. O Pomi é gratuito para baixar, e criar uma sala para estudar com amigos não exige pagamento. Não há anúncios; existe uma assinatura opcional do Pomi Pro."),

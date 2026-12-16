@@ -13,12 +13,12 @@
   <meta property="og:title" content="Study Together Online: A Virtual Library With Friends | Pomi" />
   <meta property="og:description" content="Study together online in a virtual library: in Pomi rooms you and your friends work in the same room, each on their own Pomodoro timer. No camera or mic. Free." />
   <meta property="og:url" content="https://pomifocus.com/study-together/" />
-  <meta property="og:image" content="https://pomifocus.com/assets/og/study-together.png" />
+  <meta property="og:image" content="https://pomifocus.com/assets/og/salon-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://pomifocus.com/assets/og/study-together.png" />
+  <meta name="twitter:image" content="https://pomifocus.com/assets/og/salon-en.jpg" />
   <meta property="og:type" content="website" />
   <link rel="alternate" hreflang="tr" href="https://pomifocus.com/online-kutuphane/" />
   <link rel="alternate" hreflang="en" href="https://pomifocus.com/study-together/" />
@@ -35,7 +35,7 @@
       "name": "Study Together Online: A Virtual Library With Friends | Pomi",
       "description": "Study together online in a virtual library: in Pomi rooms you and your friends work in the same room, each on their own Pomodoro timer. No camera or mic. Free.",
       "inLanguage": "en",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-16",
       "keywords": "study together online, virtual library, online study room, study with friends app, study with me app, body doubling app, co-working, pomi, pomifocus",
       "isPartOf": {
         "@id": "https://pomifocus.com/#website"
@@ -72,6 +72,14 @@
       "@type": "FAQPage",
       "@id": "https://pomifocus.com/study-together/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the people in the Pomi Study Hall on this page real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The hall shows people who are focusing or on a break in the Pomi app right now, plus people who studied today, up to 100. Visitors who are not signed in do not see nicknames."
+          }
+        },
         {
           "@type": "Question",
           "name": "What is a virtual library?",
@@ -164,6 +172,7 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="../blog/blog.css" />
+  <link rel="stylesheet" href="/salon/web.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -198,10 +207,57 @@
         <p class="kicker">Virtual library · Study with friends</p>
         <h1>Study <span class="accent">together</span> online</h1>
         <p class="lead">What keeps you at your desk in a library is not the silence, it is the people working around you. Pomi brings that feeling to your phone: join the same room as your friends, and everyone works on their own timer.</p>
-        <div class="meta"><span>Updated: <time datetime="2026-10-23">October 23, 2026</time></span><a href="../online-kutuphane/" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){}">Türkçe oku</a> <a href="../estudar-junto/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){}">Ler em português</a></div>
+        <div class="meta"><span>Updated: <time datetime="2026-12-16">December 16, 2026</time></span><a href="../online-kutuphane/" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('pomi-lang','tr')}catch(e){}">Türkçe oku</a> <a href="../estudar-junto/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('pomi-lang','pt')}catch(e){}">Ler em português</a></div>
       </div>
     </header>
 
+    <section class="wrap salon" id="salon" data-lang="en" aria-labelledby="salon-h">
+      <div class="salon-head">
+        <div>
+          <h2 id="salon-h">Pomi Study Hall <span class="salon-live">live</span></h2>
+          <ul class="salon-stats" id="salon-stats" aria-live="polite"></ul>
+        </div>
+        <div class="salon-actions">
+          <button type="button" class="salon-btn" id="salon-find" hidden>Find me</button>
+          <button type="button" class="salon-btn" id="salon-open-board">Notice board</button>
+          <button type="button" class="salon-btn" id="salon-login">Sign in to see names</button>
+        </div>
+      </div>
+      <div class="salon-frame">
+        <canvas id="salon-scene" tabindex="0" role="img" aria-label="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall."></canvas>
+        <div class="salon-overlay" id="salon-overlay"><p id="salon-status" role="status">Loading the study hall…</p><button type="button" class="salon-btn" id="salon-retry" hidden>Try again</button></div>
+        <div class="salon-zoom" role="group" aria-label="Hall view">
+          <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="salon-btn" id="salon-fit">Fit</button>
+        </div>
+      </div>
+      <p class="salon-note">Start the <a href="#timer">timer</a> below and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people's halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Den" data-store="android" rel="noopener">Android</a></p>
+      <noscript><p class="salon-note">The live study hall needs JavaScript.</p></noscript>
+      <dialog class="cork" id="salon-board" aria-labelledby="board-title">
+        <div class="cork-head"><h2 id="board-title">Notice board</h2><button type="button" class="salon-btn" id="board-close">Close</button></div>
+        <div class="cork-surface" tabindex="0" aria-label="Notes, scrollable"><ul id="salon-notes" class="notes" aria-live="polite"></ul></div>
+        <form id="login-form">
+          <p class="hint">Sign in with your Pomi account to leave a note and see nicknames.</p>
+          <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+          <p class="or">or with email</p>
+          <input id="login-email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required />
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required />
+          <div class="row"><span class="hint" id="login-hint" role="status"></span><button type="submit" class="salon-btn">Sign in</button></div>
+          <p class="hint">By signing in you accept the <a href="/terms.html">Terms of Use</a> and <a href="/privacy.html">Privacy Policy</a>. If you have never used Pomi with this Google account, a new Pomi account is created.</p>
+        </form>
+        <form id="note-form" autocomplete="off" hidden>
+          <textarea id="note-text" maxlength="60" rows="2" placeholder="Leave a note on the board (up to 60 characters)" aria-label="Your note"></textarea>
+          <div class="row">
+            <div class="swatches" role="radiogroup" aria-label="Note colour" id="note-swatches"></div>
+            <span class="hint" id="note-count">0/60</span>
+            <button type="submit" class="salon-btn">Pin to board</button>
+          </div>
+          <p class="hint" id="note-hint" role="status">Notes are visible to everyone with your username. Inappropriate notes can be reported.</p>
+        </form>
+      </dialog>
+    </section>
+    <script type="module" src="/salon/web.js"></script>
     <section class="wrap timer-wrap" aria-labelledby="timer-h">
       <div class="timer" id="timer" data-mode="focus">
         <h2 id="timer-h" class="sr-only">Pomodoro timer</h2>
@@ -270,6 +326,10 @@
 </ol>
 <p class="note">Pomi rooms are opened with an invite code; there is no automatic matching with strangers. If you do not have a study group yet, start by sending the code to classmates. Even when you study alone, your sessions score points for your city on the conquest map, so you are still part of a team.</p>
 
+<h2 id="study-hall">Studying on your own? The Pomi Study Hall</h2>
+<p>If you have nobody to invite, walk into the <strong>study hall</strong>. The Study Hall in the app shows the Pomis of people working right now at shared desks (up to 100 of them); you can see who is focusing and who is on a break, and everyone still runs their own timer. It is free.</p>
+<p>You can watch the same hall live <a href="#salon">at the top of this page</a>: the people are real, and nicknames are not shown unless you sign in. When you start the timer here your Pomi sits down, but only you can see it; to appear in other people's halls, start the session in the app.</p>
+
 <h2 id="compare">Ways to study together online, compared</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Option</th><th>Who with</th><th>Camera</th><th>Timer</th><th>Distraction risk</th></tr></thead>
@@ -297,6 +357,7 @@
 
 <h2 id="faq">Frequently asked questions</h2>
 <div class="faq">
+  <details><summary>Are the people in the Pomi Study Hall on this page real?</summary><p>Yes. The hall shows people who are focusing or on a break in the Pomi app right now, plus people who studied today, up to 100. Visitors who are not signed in do not see nicknames.</p></details>
   <details><summary>What is a virtual library?</summary><p>A virtual library is an online space where people study at the same time, aware of each other but without talking. YouTube study with me streams, Discord servers, video calls and rooms in apps like Pomi are used for this.</p></details>
   <details><summary>Is studying together in Pomi free?</summary><p>Yes. Pomi is free to download, and creating a room to study with friends does not require payment. There are no ads; an optional Pomi Pro subscription is available.</p></details>
   <details><summary>Do I need to turn on my camera or microphone?</summary><p>No. Pomi rooms do not need a camera or microphone; you see who is working in the room and everyone works quietly on their own timer. You can message each other in the room chat on breaks.</p></details>
