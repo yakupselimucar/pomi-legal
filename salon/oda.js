@@ -53,7 +53,7 @@ const CAFE_TABLE = { k: 0.85, w: 1.8 * 0.85, len: 4.1 * 0.85, side: 1.3, seat: 1
 const CAFE_Y = 3.8;                  // ilk kafe masası
 const MAX_SLEEPERS = 16;
 // Sohbet yalnız kafede ve dinlenme köşesinde; masalar sessiz çalışma alanı.
-const CHAT = { chars: 80, gap: 1500, width: 150, lines: 3, shown: 12, awake: 30000 };
+const CHAT = { chars: 140, gap: 1500, width: 160, lines: 5, shown: 12, awake: 30000 };
 
 /** Tohumlu rastgele — salon her açılışta aynı dolar. */
 function rng(seed) {
@@ -379,16 +379,16 @@ export class Oda extends Salon {
   }
 
   /**
-   * Pomi'nin üstünde konuşma balonu açar. Masadakiler, boş ve sık mesajlar
-   * reddedilir. Gerçek sohbette bu kurallar sunucuda da uygulanmalı.
+   * Pomi'nin üstünde konuşma balonu açar. Salonda olmayanlar, boş ve sık mesajlar
+   * reddedilir. Gerçek sohbetin kuralları sunucudadır.
    */
   say(userId, raw) {
     const text = String(raw).replace(/\s+/g, ' ').trim().slice(0, CHAT.chars);
     const zone = this.zoneOf(userId);
     const now = performance.now();
     const last = this.chat.get(userId);
-    if (!text || (zone !== 'cafe' && zone !== 'lounge') || (last && now - last.at < CHAT.gap)) return false;
-    const ttl = 5000 + text.length * 60;
+    if (!text || !zone || (last && now - last.at < CHAT.gap)) return false;
+    const ttl = 7000 + text.length * 70;
     this.chat.set(userId, { text, at: now, until: now + ttl });
     this.awake.set(userId, now + CHAT.awake);
     this.dirty = true;
@@ -691,7 +691,7 @@ export class Oda extends Salon {
     const now = performance.now();
     const open = [];
     for (const l of this._labels) {
-      const msg = l.seat.zone && this.chat.get(l.person.user_id);
+      const msg = this.chat.get(l.person.user_id);
       if (!msg || msg.until <= now) continue;
       if (l.sx < 0 || l.sx > this.w || l.sy < 0 || l.sy > this.h + 40) continue;
       open.push({ l, msg });

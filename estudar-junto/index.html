@@ -238,7 +238,16 @@
           <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="Afastar">−</button>
           <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="Aproximar">+</button>
           <button type="button" class="salon-btn" id="salon-fit">Ajustar</button>
+          <button type="button" class="salon-btn" id="salon-full" aria-pressed="false">Tela cheia</button>
         </div>
+        <p class="salon-alias" id="salon-alias">Nomes e balões são ilustrativos.</p>
+        <div class="salon-log" id="salon-chat" hidden><ul id="salon-chat-list"></ul></div>
+        <form class="salon-say" id="salon-chat-form">
+          <p class="salon-say-hint" id="salon-chat-hint" role="status"></p>
+          <button type="button" class="salon-btn" id="salon-log-toggle" aria-expanded="false" aria-controls="salon-chat" hidden>Mensagens</button>
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Escreva algo…" aria-label="Escreva algo…" />
+          <button type="submit" class="salon-btn">Enviar</button>
+        </form>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
           <p>Para cultivar seu jardim, usar salas e enfeitar seu Pomi, baixe o app Pomi.</p>
           <div class="salon-cta-links">
@@ -301,16 +310,6 @@
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Pausa curta", "long": "Pausa longa", "start": "Iniciar", "pause": "Pausar", "resume": "Continuar", "ready": "Comece quando estiver pronto.", "focusRun": "Em foco", "shortRun": "Pausa curta", "longRun": "Pausa longa", "paused": "Pausado", "doneFocus": "Sessão concluída. Hora da pausa.", "doneBreak": "A pausa acabou. Pronto para a próxima sessão?", "notifyTitle": "Pomi", "notifyFocus": "25 minutos concluídos. Faça uma pausa curta.", "notifyBreak": "A pausa acabou, hora de focar.", "today": "sessões hoje", "notifyDenied": "O navegador bloqueou as notificações."}</script>
     <script src="/assets/timer.js" defer></script>
       </div>
-      <div class="salon-chat" id="salon-chat">
-        <div class="salon-chat-head"><h3>Chat do café</h3><span class="salon-chat-tag" id="salon-chat-tag">Chat de exemplo</span></div>
-        <ul id="salon-chat-list" aria-live="off"></ul>
-        <form id="salon-chat-form">
-          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Escreva algo…" aria-label="Escreva algo…" />
-          <button type="submit" class="salon-btn">Enviar</button>
-        </form>
-        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
-      </div>
-      <p class="salon-note" id="salon-alias">Os nomes exibidos são aleatórios.</p>
       <p class="salon-note">Entre e inicie o <a href="#timer">timer</a> do salão: sua sessão aparece para todos e conta no ranking. Sem login, só você vê o seu Pomi. Para o jardim, as salas e chapéus, fones e estampas, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">

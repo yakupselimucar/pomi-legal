@@ -87,19 +87,37 @@
   .salon .timer-dock .timer-clock { font-size: 2.2rem; }
 }
 
-/* Kafe sohbeti: salonun (ve telefonda sayacın) altında. */
-.salon-chat { margin-top: 10px; padding: 12px; border: 2px solid var(--ink); border-radius: 16px; background: #FDFAF2; box-shadow: 3px 3px 0 var(--ink); }
-.salon-chat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.salon-chat-head h3 { margin: 0; font-size: 1.05rem; }
-.salon-chat-tag { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1.5px dashed var(--ink); background: #FFF1C2; color: var(--ink); }
-.salon-chat ul { list-style: none; margin: 8px 0; padding: 0; height: 180px; overflow-y: auto; overscroll-behavior: contain; }
-.salon-chat li { margin: 0 0 6px; padding: 5px 10px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
-.salon-chat li b { margin-right: 6px; font-size: 0.8rem; color: #1E7C66; }
-.salon-chat li.mine { margin-left: auto; background: #E4F6F0; }
-.salon-chat li.empty { border: 0; background: none; color: var(--ink-soft); }
-.salon-chat li[tabindex] { cursor: pointer; }
-.salon-chat li div { display: flex; gap: 6px; margin-top: 4px; }
-.salon .salon-chat li button { padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8rem; }
-.salon-chat form { display: flex; gap: 8px; }
-.salon-chat input { flex: 1; min-width: 0; font: 500 16px 'DM Sans', system-ui, sans-serif; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
-.salon-chat-hint { margin: 6px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+/* Salon sayfa sütunundan geniştir; oda tam ekran kullanılmak üzere tasarlandı. */
+#salon.wrap { max-width: 1680px; width: 100%; padding-inline: clamp(8px, 2vw, 24px); }
+.salon-frame { height: clamp(480px, calc(100vh - 150px), 920px); }
+
+.salon-alias { position: absolute; left: 10px; top: 10px; margin: 0; padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; color: #FDFAF2; background: rgba(39, 34, 61, 0.65); pointer-events: none; }
+.salon-say { position: absolute; right: 10px; bottom: 60px; width: min(380px, calc(100% - 296px)); display: flex; gap: 6px; }
+.salon-say input { flex: 1; min-width: 0; height: 40px; font: 500 16px 'DM Sans', system-ui, sans-serif; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
+.salon-say-hint { position: absolute; right: 0; bottom: 46px; margin: 0; max-width: 100%; padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; color: #FDFAF2; background: rgba(39, 34, 61, 0.92); }
+.salon-say-hint:empty { display: none; }
+.salon-log { position: absolute; right: 10px; bottom: 108px; z-index: 2; width: min(380px, calc(100% - 20px)); max-height: calc(100% - 130px); display: flex; border: 2px solid var(--ink); border-radius: 14px; background: #FDFAF2; box-shadow: 3px 3px 0 var(--ink); }
+.salon-log ul { flex: 1; list-style: none; margin: 0; padding: 10px; max-height: 340px; overflow-y: auto; overscroll-behavior: contain; }
+.salon-log li { margin: 0 0 6px; padding: 5px 10px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.88rem; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; }
+.salon-log li b { margin-right: 6px; font-size: 0.78rem; color: #1E7C66; }
+.salon-log li.mine { margin-left: auto; background: #E4F6F0; }
+.salon-log li.empty { border: 0; background: none; color: var(--ink-soft); cursor: default; }
+.salon-log li div { display: flex; gap: 6px; margin-top: 4px; }
+.salon .salon-log li button { padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8rem; }
+
+/* Tam ekran (tarayıcı desteği yoksa .is-full ile aynı görünüm). */
+.salon-stage:fullscreen, .salon-stage.is-full { display: flex; flex-direction: column; background: #2B2645; }
+.salon-stage.is-full { position: fixed; inset: 0; z-index: 1000; height: 100dvh; }
+.salon-stage:fullscreen .salon-frame, .salon-stage.is-full .salon-frame { flex: 1; height: auto; min-height: 0; border-radius: 0; box-shadow: none; }
+.salon-stage:fullscreen canvas, .salon-stage.is-full canvas { touch-action: none; }
+body.salon-locked { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .salon-frame { height: 64vh; }
+  .salon-say { left: 10px; width: auto; }
+  .salon-zoom .salon-btn { min-width: 36px; padding-inline: 0.6rem; }
+  .salon-stage:fullscreen .timer-dock, .salon-stage.is-full .timer-dock { border-radius: 0; max-height: 45dvh; overflow-y: auto; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .salon-frame { height: 86vh; }
+}

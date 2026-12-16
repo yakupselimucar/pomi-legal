@@ -30,7 +30,7 @@ const T = STRINGS[lang];
 let scene = null, chars = null, bodies = null;
 let sb = null, sbLoading = null;
 let session = null, rows = [], timer = null, loading = false, queued = false, onScreen = true;
-let part = null, chat = null;
+let part = null, chat = null, shownPeople = [];
 
 // ── sunucu ───────────────────────────────────────────────────────────────
 /** supabase-js'i ilk gerektiğinde indirir (girişsiz ziyaretçi hiç indirmez). */
@@ -139,6 +139,8 @@ async function paint() {
   const me = localMe();
   const people = rows.map(toPerson);
   if (me) people.unshift(me);
+  people.push(...(chat?.visitors(people) ?? []));
+  shownPeople = people;
   await ensureImages(chars, people, bodies);
   const first = !scene.room;
   scene.setPeople(people);
@@ -230,7 +232,31 @@ function showCta(on) {
   $('salon-cta').hidden = !on;
 }
 
+/** Tam ekran: tarayıcı desteklemiyorsa (iPhone) sahne pencereyi kaplar. */
+function bindFullscreen() {
+  const stage = document.querySelector('.salon-stage'), btn = $('salon-full');
+  const isFull = () => document.fullscreenElement === stage || stage.classList.contains('is-full');
+  const sync = () => {
+    btn.textContent = isFull() ? T.exitFull : T.full;
+    btn.setAttribute('aria-pressed', String(isFull()));
+    document.body.classList.toggle('salon-locked', stage.classList.contains('is-full'));
+    setTimeout(frame, 150);   // yeni boyut ölçülsün, sonra yeniden kadrajla
+  };
+  btn.addEventListener('click', async () => {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (stage.classList.contains('is-full')) stage.classList.remove('is-full');
+    else if (stage.requestFullscreen) await stage.requestFullscreen().catch(() => stage.classList.add('is-full'));
+    else stage.classList.add('is-full');
+    sync();
+  });
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !dialog.open && stage.classList.contains('is-full')) { stage.classList.remove('is-full'); sync(); }
+  });
+}
+
 function bindUi() {
+  bindFullscreen();
   $('salon-zoom-in').addEventListener('click', () => scene.zoomBy(1.3));
   $('salon-zoom-out').addEventListener('click', () => scene.zoomBy(1 / 1.3));
   $('salon-fit').addEventListener('click', () => scene.fit());
@@ -296,7 +322,7 @@ async function start() {
   scene = new Oda(canvas, bodies, oda, chars, { onSelect: select, embedded: true, board: false, text: T.scene });
   scene.showNames = true;
   part = createParticipation({ sb: () => sb, session: () => session, onNotice: notice, onChange: refresh });
-  chat = createChat({ sb: () => sb, session: () => session, lang, T, onLogin: () => openLogin(T.chat.loginLead) });
+  chat = createChat({ sb: () => sb, session: () => session, lang, T, scene: () => scene, people: () => shownPeople, onLogin: () => openLogin(T.chat.loginLead), onVisitors: paint });
   bindUi();
   showAuth();
 

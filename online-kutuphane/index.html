@@ -238,7 +238,16 @@
           <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="Uzaklaştır">−</button>
           <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="Yakınlaştır">+</button>
           <button type="button" class="salon-btn" id="salon-fit">Sığdır</button>
+          <button type="button" class="salon-btn" id="salon-full" aria-pressed="false">Tam ekran</button>
         </div>
+        <p class="salon-alias" id="salon-alias">Adlar ve balonlar temsilîdir.</p>
+        <div class="salon-log" id="salon-chat" hidden><ul id="salon-chat-list"></ul></div>
+        <form class="salon-say" id="salon-chat-form">
+          <p class="salon-say-hint" id="salon-chat-hint" role="status"></p>
+          <button type="button" class="salon-btn" id="salon-log-toggle" aria-expanded="false" aria-controls="salon-chat" hidden>Mesajlar</button>
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Bir şey yaz…" aria-label="Bir şey yaz…" />
+          <button type="submit" class="salon-btn">Gönder</button>
+        </form>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
           <p>Bahçeni büyütmek, odalar ve Pomi'ni süslemek için Pomi uygulamasını indir.</p>
           <div class="salon-cta-links">
@@ -301,16 +310,6 @@
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Kısa mola", "long": "Uzun mola", "start": "Başlat", "pause": "Duraklat", "resume": "Devam et", "ready": "Hazır olduğunda başlat.", "focusRun": "Odak sürüyor", "shortRun": "Kısa mola", "longRun": "Uzun mola", "paused": "Duraklatıldı", "doneFocus": "Seans tamamlandı. Mola zamanı.", "doneBreak": "Mola bitti. Yeni seansa hazır mısın?", "notifyTitle": "Pomi", "notifyFocus": "25 dakika tamam. Biraz mola ver.", "notifyBreak": "Mola bitti, odak zamanı.", "today": "seans bugün", "notifyDenied": "Tarayıcı bildirimlere izin vermedi."}</script>
     <script src="/assets/timer.js" defer></script>
       </div>
-      <div class="salon-chat" id="salon-chat">
-        <div class="salon-chat-head"><h3>Kafe sohbeti</h3><span class="salon-chat-tag" id="salon-chat-tag">Örnek sohbet</span></div>
-        <ul id="salon-chat-list" aria-live="off"></ul>
-        <form id="salon-chat-form">
-          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Bir şey yaz…" aria-label="Bir şey yaz…" />
-          <button type="submit" class="salon-btn">Gönder</button>
-        </form>
-        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
-      </div>
-      <p class="salon-note" id="salon-alias">Görünen adlar rastgeledir.</p>
       <p class="salon-note">Giriş yapıp salondaki <a href="#timer">sayacı</a> başlatırsan seansın herkesin salonunda görünür ve sıralamaya yazılır; giriş yapmadan Pomi'ni yalnız sen görürsün. Bahçe, odalar ve Pomi'ne şapka, kulaklık, desen için uygulamayı indir: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dtr" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">Canlı salon için JavaScript gerekir.</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">

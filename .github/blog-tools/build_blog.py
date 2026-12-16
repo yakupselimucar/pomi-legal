@@ -692,7 +692,7 @@ def timer_widget(lang, dock=False):
 # Canlı web salonunun sabit metinleri; çalışma anındaki metinler salon/strings.js'te.
 SALON_UI = {
     "tr": dict(
-        title="Pomi Salonu", live="canlı", find="Beni bul", signin="Giriş yap, salonda görün", chat="Kafe sohbeti", sample="Örnek sohbet", chat_ph="Bir şey yaz…", chat_send="Gönder",
+        title="Pomi Salonu", live="canlı", find="Beni bul", signin="Giriş yap, salonda görün", log="Mesajlar", full="Tam ekran", chat_ph="Bir şey yaz…", chat_send="Gönder",
         canvas="Pomi Salonu: o anda çalışan Pomi'lerin kütüphane masalarında, kafede ve dinlenme köşesinde oturduğu oda. Sayılar salonun üstünde yazar.",
         loading="Salon yükleniyor…", retry="Tekrar dene", view="Salon görünümü", out="Uzaklaştır", into="Yakınlaştır", fit="Sığdır",
         note='Giriş yapıp salondaki <a href="#timer">sayacı</a> başlatırsan seansın herkesin salonunda görünür ve sıralamaya yazılır; giriş yapmadan Pomi\'ni yalnız sen görürsün. Bahçe, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
@@ -700,10 +700,10 @@ SALON_UI = {
         lead="Giriş yap: web’deki seansların salonda herkese görünsün, sıralamaya yazılsın ve gerçek adları gör.", google="Google ile devam et", or_="ya da e-posta ile",
         email="E-posta", password="Şifre", submit="Giriş yap",
         consent='Giriş yaparak <a href="/terms.html">Kullanım Şartları</a>\'nı ve <a href="/privacy.html">Gizlilik Politikası</a>\'nı kabul edersin. Google hesabınla daha önce Pomi\'ye girmediysen yeni bir Pomi hesabı açılır.',
-        login="Giriş yap", alias="Görünen adlar rastgeledir.", cta="Bahçeni büyütmek, odalar ve Pomi'ni süslemek için Pomi uygulamasını indir.", cta_alt="ya da salondaki sayacı dene",
+        login="Giriş yap", alias="Adlar ve balonlar temsilîdir.", cta="Bahçeni büyütmek, odalar ve Pomi'ni süslemek için Pomi uygulamasını indir.", cta_alt="ya da salondaki sayacı dene",
     ),
     "en": dict(
-        title="Pomi Study Hall", live="live", find="Find me", signin="Sign in and join the hall", chat="Café chat", sample="Sample chat", chat_ph="Write something…", chat_send="Send",
+        title="Pomi Study Hall", live="live", find="Find me", signin="Sign in and join the hall", log="Messages", full="Full screen", chat_ph="Write something…", chat_send="Send",
         canvas="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall.",
         loading="Loading the study hall…", retry="Try again", view="Hall view", out="Zoom out", into="Zoom in", fit="Fit",
         note='Sign in and start the <a href="#timer">timer</a> in the hall: your session shows in everyone\'s hall and counts on the leaderboard. Signed out, only you see your Pomi. For your garden, rooms, and hats, headphones and patterns, get the app:',
@@ -711,10 +711,10 @@ SALON_UI = {
         lead="Sign in so your web sessions show to everyone in the hall and count on the leaderboard, and see real names.", google="Continue with Google", or_="or with email",
         email="Email", password="Password", submit="Sign in",
         consent='By signing in you accept the <a href="/terms.html">Terms of Use</a> and <a href="/privacy.html">Privacy Policy</a>. If you have never used Pomi with this Google account, a new Pomi account is created.',
-        login="Sign in", alias="The names shown are random.", cta="To grow your garden, use rooms and dress up your Pomi, get the Pomi app.", cta_alt="or try the timer in the hall",
+        login="Sign in", alias="Names and bubbles are illustrative.", cta="To grow your garden, use rooms and dress up your Pomi, get the Pomi app.", cta_alt="or try the timer in the hall",
     ),
     "pt": dict(
-        title="Salão Pomi", live="ao vivo", find="Me encontrar", signin="Entrar e aparecer no salão", chat="Chat do café", sample="Chat de exemplo", chat_ph="Escreva algo…", chat_send="Enviar",
+        title="Salão Pomi", live="ao vivo", find="Me encontrar", signin="Entrar e aparecer no salão", log="Mensagens", full="Tela cheia", chat_ph="Escreva algo…", chat_send="Enviar",
         canvas="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão.",
         loading="Carregando o salão…", retry="Tentar de novo", view="Visão do salão", out="Afastar", into="Aproximar", fit="Ajustar",
         note='Entre e inicie o <a href="#timer">timer</a> do salão: sua sessão aparece para todos e conta no ranking. Sem login, só você vê o seu Pomi. Para o jardim, as salas e chapéus, fones e estampas, baixe o app:',
@@ -722,7 +722,7 @@ SALON_UI = {
         lead="Entre para que suas sessões na web apareçam no salão e contem no ranking, e veja os nomes reais.", google="Continuar com o Google", or_="ou com e-mail",
         email="E-mail", password="Senha", submit="Entrar",
         consent='Ao entrar você aceita os <a href="/terms.html">Termos de Uso</a> e a <a href="/privacy.html">Política de Privacidade</a>. Se você nunca usou o Pomi com essa conta Google, uma nova conta Pomi é criada.',
-        login="Entrar", alias="Os nomes exibidos são aleatórios.", cta="Para cultivar seu jardim, usar salas e enfeitar seu Pomi, baixe o app Pomi.", cta_alt="ou teste o timer do salão",
+        login="Entrar", alias="Nomes e balões são ilustrativos.", cta="Para cultivar seu jardim, usar salas e enfeitar seu Pomi, baixe o app Pomi.", cta_alt="ou teste o timer do salão",
     ),
 }
 GOOGLE_G = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
@@ -755,7 +755,16 @@ def salon_widget(lang):
           <button type="button" class="salon-btn" id="salon-zoom-out" aria-label="{u['out']}">−</button>
           <button type="button" class="salon-btn" id="salon-zoom-in" aria-label="{u['into']}">+</button>
           <button type="button" class="salon-btn" id="salon-fit">{u['fit']}</button>
+          <button type="button" class="salon-btn" id="salon-full" aria-pressed="false">{u['full']}</button>
         </div>
+        <p class="salon-alias" id="salon-alias">{u['alias']}</p>
+        <div class="salon-log" id="salon-chat" hidden><ul id="salon-chat-list"></ul></div>
+        <form class="salon-say" id="salon-chat-form">
+          <p class="salon-say-hint" id="salon-chat-hint" role="status"></p>
+          <button type="button" class="salon-btn" id="salon-log-toggle" aria-expanded="false" aria-controls="salon-chat" hidden>{u['log']}</button>
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="{u['chat_ph']}" aria-label="{u['chat_ph']}" />
+          <button type="submit" class="salon-btn">{u['chat_send']}</button>
+        </form>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
           <p>{u['cta']}</p>
           <div class="salon-cta-links">
@@ -767,16 +776,6 @@ def salon_widget(lang):
         </div>
       </div>
 {timer_widget(lang, dock=True)}      </div>
-      <div class="salon-chat" id="salon-chat">
-        <div class="salon-chat-head"><h3>{u['chat']}</h3><span class="salon-chat-tag" id="salon-chat-tag">{u['sample']}</span></div>
-        <ul id="salon-chat-list" aria-live="off"></ul>
-        <form id="salon-chat-form">
-          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="{u['chat_ph']}" aria-label="{u['chat_ph']}" />
-          <button type="submit" class="salon-btn">{u['chat_send']}</button>
-        </form>
-        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
-      </div>
-      <p class="salon-note" id="salon-alias">{u['alias']}</p>
       <p class="salon-note">{u['note']} <a href="{ios}" data-store="ios" rel="noopener">iPhone</a> · <a href="{android}" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">{u['noscript']}</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
