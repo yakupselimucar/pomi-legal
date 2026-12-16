@@ -13,6 +13,7 @@ import { loadKatman, ensureImages } from './katman.js';
 import { STRINGS } from './strings.js';
 import { createParticipation } from './katilim.js';
 import { createChat } from './sohbet.js';
+import { decodePomicon } from './pomicon.js';
 
 // Publishable anahtar uygulamadakiyle aynı; istemcide taşınması güvenlidir
 // (tablolar RLS ile kapalı, her şey RPC'den geçer).
@@ -31,6 +32,9 @@ let scene = null, chars = null, bodies = null;
 let sb = null, sbLoading = null;
 let session = null, rows = [], timer = null, loading = false, queued = false, onScreen = true;
 let part = null, chat = null, shownPeople = [];
+let ready = false;   // salon verisi bir kez geldi mi (ya da geleneyeceği anlaşıldı mı)
+// "Yanıma otur" bağlantısıyla gelen ziyaretçi: davet edenin salon anahtarı.
+const nearKey = new URLSearchParams(location.search).get('yanina')?.slice(0, 64) || null;
 
 // ── sunucu ───────────────────────────────────────────────────────────────
 /** supabase-js'i ilk gerektiğinde indirir (girişsiz ziyaretçi hiç indirmez). */
@@ -95,10 +99,15 @@ function status(text, retry = false) {
 }
 
 /** Sayfadaki sayaç çalışıyorsa ziyaretçinin düz Pomi'si (uygulamadan zaten salonda değilse). */
+let doneAt = 0;   // ziyaretçinin son bitirdiği odak seansı (salonda "az önce bitirdi" olarak kalır)
+const DONE_FOR = 10 * 60000;
 function localMe() {
   const t = window.pomiTimer;
-  if (!t || t.state === 'none' || rows.some((r) => r.me)) return null;
-  return { user_id: 'web-me', username: T.you, me: true, pomicon: '', state: t.state, ends_at: t.endsAt ? new Date(t.endsAt).toISOString() : null };
+  if (!t || rows.some((r) => r.me)) return null;
+  // Seans bitince Pomi masadan kalkmaz: 10 dakika "az önce bitirdi" olarak oturur (uygulamadaki gibi).
+  const state = t.state === 'none' && Date.now() - doneAt < DONE_FOR ? 'done' : t.state;
+  if (state === 'none') return null;
+  return { user_id: 'web-me', username: T.you, me: true, pomicon: '', state, ends_at: t.endsAt ? new Date(t.endsAt).toISOString() : null, near: nearKey };
 }
 
 /** Girişsiz ziyaretçiye gösterilen rastgele ad: anahtardan türer, yenilemede değişmez. */
@@ -136,6 +145,9 @@ function stats() {
 
 /** Eldeki veriyi sahneye basar. Görseller inmeden çizilmez. */
 async function paint() {
+  // Veri gelmeden çizilirse sohbet yazarlarının hepsi "salonda değil" sayılıp bir an
+  // kafede molada görünür, sonra kaybolur. İlk çizim veriyi bekler.
+  if (!ready) return;
   const me = localMe();
   const people = rows.map(toPerson);
   if (me) people.unshift(me);
@@ -145,7 +157,73 @@ async function paint() {
   const first = !scene.room;
   scene.setPeople(people);
   if (first) frame();
-  $('salon-find').hidden = !people.some((p) => p.me);
+  const here = people.some((p) => p.me);
+  $('salon-find').hidden = !here;
+  $('salon-invite').hidden = !here;
+}
+
+// ── odak modu ────────────────────────────────────────────────────────────
+/** Ziyaretçinin seansı sürerken sohbet susar: balon çizilmez, yazı kutusu gizlenir. */
+function focusMode() {
+  const on = window.pomiTimer?.state === 'focus';
+  if (on && nearKey) toast('');   // davet notu işini yaptı
+  root.classList.toggle('is-focus', on);
+  $('salon-focus').hidden = !on;
+  if (scene) { scene.quiet = on; scene.dirty = true; }
+}
+
+// ── kısa bildirim ────────────────────────────────────────────────────────
+let toastTimer = 0;
+function toast(text, ms = 6000) {
+  const el = $('salon-toast');
+  clearTimeout(toastTimer);
+  el.textContent = text;
+  el.hidden = !text;
+  if (text) toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ── davet ve paylaşım ────────────────────────────────────────────────────
+/** Davet bağlantısı: girişli ve salonda görünen ziyaretçinin anahtarı, arkadaşı yanına oturtur. */
+function inviteUrl() {
+  const url = new URL(location.origin + location.pathname);
+  const mine = rows.find((r) => r.me);
+  if (mine?.key) url.searchParams.set('yanina', mine.key);
+  url.hash = 'salon';
+  return url.href;
+}
+
+async function invite() {
+  const url = inviteUrl();
+  track('invite');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ text: T.invite.text, url }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(`${T.invite.text} ${url}`);
+    toast(T.invite.copied);
+  } catch {
+    toast(T.invite.failed);
+  }
+}
+
+let lastSession = { minutes: 25 };
+async function shareDay() {
+  const btn = $('salon-share');
+  btn.disabled = true;
+  try {
+    const { makeCard, shareCard } = await import('./paylas.js');
+    const count = Number($('timerCount')?.textContent) || 1;
+    const me = shownPeople.find((p) => p.me);
+    const url = location.origin + location.pathname;
+    const blob = await makeCard({ scene, meId: me?.user_id, T, count, minutes: lastSession.minutes, people: shownPeople.length, url });
+    const result = await shareCard(blob, T, url);
+    if (result !== 'cancelled') track('share');
+    if (result === 'saved') toast(T.share.saved);
+  } catch {
+    toast(T.failed);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /** İlk kadraj: dar ekranda bütün salon okunmayacak kadar küçülür; yakından başla. */
@@ -165,12 +243,14 @@ async function refresh() {
     const midnight = new Date();
     midnight.setHours(0, 0, 0, 0);
     rows = await fetchSalon(midnight.toISOString());
+    ready = true;
     stats();
     await paint();
     status(rows.length ? '' : T.quiet);
     track('view');
   } catch {
     // Veri gelemese de oda ve ziyaretçinin kendi Pomi'si görünsün; sahte kişi konmaz.
+    ready = true;
     await paint().catch(() => {});
     status(T.unreachable, true);
   } finally {
@@ -226,10 +306,27 @@ function notice(kind) {
   if (state && kind !== 'saved') state.textContent = T.web[kind];
 }
 
+/** Seans sonu: uygulamada olsaydı bahçede kaç bitki olacaktı. */
+function garden() {
+  return T.gardenLost(Number($('timerCount')?.textContent) || 1);
+}
+
 // ── indirme çağrısı ──────────────────────────────────────────────────────
 /** Ziyaretçi bir Pomi'ye ya da boş masaya dokunduğunda: en istekli olduğu an. */
-function showCta(on) {
+function showCta(on, person = null) {
+  const text = $('salon-cta-text');
+  text.dataset.base ??= text.textContent;
+  text.textContent = (person && extrasOf(person)) || text.dataset.base;
   $('salon-cta').hidden = !on;
+}
+
+/** Kişinin uygulamada taktığı süsler ("şapka, kulaklık"); yoksa null. Web'de herkes düz Pomi'dir. */
+function extrasOf(person) {
+  if (!person.pomicon || person.me) return null;
+  const p = decodePomicon(person.pomicon, bodies);
+  const items = [p.hat !== 'none' && 'hat', p.ear !== 'none' && 'ear', p.pat !== 'none' && 'pat', p.gl !== 'none' && 'gl']
+    .filter(Boolean).map((k) => T.items[k]);
+  return items.length ? T.cta(person.username, items.join(', ')) : null;
 }
 
 /** Tam ekran: tarayıcı desteklemiyorsa (iPhone) sahne pencereyi kaplar. */
@@ -240,8 +337,12 @@ function bindFullscreen() {
     btn.textContent = isFull() ? T.exitFull : T.full;
     btn.setAttribute('aria-pressed', String(isFull()));
     document.body.classList.toggle('salon-locked', stage.classList.contains('is-full'));
-    setTimeout(frame, 150);   // yeni boyut ölçülsün, sonra yeniden kadrajla
+    // macOS tam ekran geçişi yarım saniyeyi bulur; boyut oturana dek her değişimde kadrajla.
+    refitUntil = performance.now() + 1500;
+    setTimeout(frame, 150);
   };
+  let refitUntil = 0;
+  new ResizeObserver(() => { if (performance.now() < refitUntil && scene?.room) frame(); }).observe(canvas);
   btn.addEventListener('click', async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
     else if (stage.classList.contains('is-full')) stage.classList.remove('is-full');
@@ -271,6 +372,8 @@ function bindUi() {
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // arka plana tıklama
   $('salon-cta-close').addEventListener('click', () => showCta(false));
   $('salon-cta-timer').addEventListener('click', () => showCta(false));
+  $('salon-invite').addEventListener('click', invite);
+  $('salon-share').addEventListener('click', shareDay);
 
   const hint = $('login-hint');
   loginForm.addEventListener('submit', async (e) => {
@@ -303,7 +406,7 @@ function bindUi() {
 
 /** Salonda bir kişiye ya da boş masaya dokunma. Kendi Pomi'ne dokunmak çağrı açmaz. */
 function select(target) {
-  showCta(!!target && !target.person?.me);
+  showCta(!!target && !target.person?.me, target?.person);
 }
 
 async function start() {
@@ -342,10 +445,24 @@ async function start() {
 
   document.addEventListener('pomi-timer', () => {
     if (window.pomiTimer?.state === 'focus') track('timer');
+    focusMode();
     part.sync(window.pomiTimer);
     paint();
   });
-  document.addEventListener('pomi-done', (e) => part.finish(e.detail));
+  document.addEventListener('pomi-done', (e) => {
+    part.finish(e.detail);
+    const d = e.detail ?? {};
+    lastSession = { minutes: Number(d.minutes) || 25 };
+    doneAt = Date.now();
+    setTimeout(paint, DONE_FOR + 1000);
+    paint();
+    // Girişsiz: seans kaydolmadı; uygulamada olsaydı bahçede kaç bitki olacaktı.
+    const text = $('timerUpsell')?.querySelector('p');
+    if (text && !session) text.textContent = garden();
+    $('salon-share').hidden = false;
+  });
+  if (nearKey) { toast(T.invite.arrived, 12000); track('invite_open'); }
+  focusMode();
   window.addEventListener('pagehide', () => part.leave(SB.url, SB.key));
   // Sayfa kapanırsa süren seans kaybolur; kaydı olan ziyaretçi uyarılır.
   window.addEventListener('beforeunload', (e) => { if (part.live() && window.pomiTimer?.state === 'focus') e.preventDefault(); });

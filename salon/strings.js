@@ -2,6 +2,12 @@
 // metinler build_blog.py → SALON_UI'dadır.
 export const STRINGS = {
   tr: {
+    focusMode: 'Odak modu · sohbet molada açılır',
+    cta: (n, items) => `${n}, Pomi'sini uygulamada süsledi (${items}). Sen de Pomi'ni süsle:`,
+    items: { hat: 'şapka', ear: 'kulaklık', pat: 'desen', gl: 'gözlük' },
+    gardenLost: (n) => `Bu seans kaydolmadı. Uygulamada olsaydı bahçene bir bitki eklenirdi; bugün ${n} seans = ${n} bitki. Sıradakini Pomi uygulamasından başlat.`,
+    share: { text: "Bugün Pomi Salonu'nda çalıştım 🍅", saved: 'Görsel indirildi, hikâyende paylaşabilirsin.', title: (n) => `Bugün ${n} pomodoro`, minutes: (m) => `${m} dakika odak`, with: (k) => k > 1 ? `Pomi Salonu'nda ${k} kişiyle birlikte` : "Pomi Salonu'nda", file: 'pomi-salon.png' },
+    invite: { text: "Pomi Salonu'nda yanıma otur, birlikte çalışalım 🍅", copied: 'Bağlantı kopyalandı. Arkadaşına gönder.', failed: 'Bağlantı kopyalanamadı.', arrived: "Arkadaşın seni yanına çağırdı. Sayacı başlat, Pomi'n yanına otursun." },
     you: 'sen',
     names: ['zeynep', 'mert', 'elif', 'kaan', 'ayşe', 'deniz', 'ece', 'burak', 'selin', 'emre', 'nehir', 'arda', 'irem', 'ozan', 'defne', 'yusuf', 'melis', 'can', 'duru', 'efe', 'lara', 'kerem', 'ada', 'baran', 'sude', 'tuna', 'beren', 'alp', 'nil', 'umut'],
     states: { focus: 'odakta', break: 'molada', paused: 'duraklattı', done: 'az önce bitirdi', idle: 'bugün çalıştı' },
@@ -21,6 +27,12 @@ export const STRINGS = {
     },
   },
   en: {
+    focusMode: 'Focus mode · chat opens on your break',
+    cta: (n, items) => `${n} dressed up their Pomi in the app (${items}). Dress up yours:`,
+    items: { hat: 'hat', ear: 'headphones', pat: 'pattern', gl: 'glasses' },
+    gardenLost: (n) => `This session wasn't saved. In the app it would have grown a plant in your garden; today ${n} sessions = ${n} plants. Start the next one in the Pomi app.`,
+    share: { text: 'I studied in the Pomi Study Hall today 🍅', saved: 'Image saved. Share it in your story.', title: (n) => `${n} pomodoros today`, minutes: (m) => `${m} minutes of focus`, with: (k) => k > 1 ? `in the Pomi Study Hall with ${k} people` : 'in the Pomi Study Hall', file: 'pomi-study-hall.png' },
+    invite: { text: 'Sit next to me in the Pomi Study Hall and study with me 🍅', copied: 'Link copied. Send it to a friend.', failed: 'Could not copy the link.', arrived: 'A friend invited you to sit next to them. Start the timer and your Pomi takes the seat.' },
     you: 'you',
     names: ['olivia', 'noah', 'emma', 'liam', 'mia', 'leo', 'ava', 'owen', 'ivy', 'ethan', 'ruby', 'lucas', 'nora', 'finn', 'zoe', 'max', 'lily', 'sam', 'ella', 'theo', 'maya', 'jack', 'chloe', 'eli', 'hazel', 'ben'],
     states: { focus: 'focusing', break: 'on a break', paused: 'paused', done: 'just finished', idle: 'studied today' },
@@ -40,6 +52,12 @@ export const STRINGS = {
     },
   },
   pt: {
+    focusMode: 'Modo foco · o chat abre na pausa',
+    cta: (n, items) => `${n} personalizou o Pomi no app (${items}). Personalize o seu:`,
+    items: { hat: 'chapéu', ear: 'fone', pat: 'estampa', gl: 'óculos' },
+    gardenLost: (n) => `Esta sessão não foi salva. No app, ela teria virado uma planta no seu jardim; hoje ${n} sessões = ${n} plantas. Comece a próxima no app Pomi.`,
+    share: { text: 'Estudei hoje no Salão Pomi 🍅', saved: 'Imagem salva. Compartilhe no seu story.', title: (n) => `${n} pomodoros hoje`, minutes: (m) => `${m} minutos de foco`, with: (k) => k > 1 ? `no Salão Pomi com ${k} pessoas` : 'no Salão Pomi', file: 'salao-pomi.png' },
+    invite: { text: 'Senta do meu lado no Salão Pomi e estuda comigo 🍅', copied: 'Link copiado. Mande para um amigo.', failed: 'Não foi possível copiar o link.', arrived: 'Um amigo te chamou para sentar do lado dele. Inicie o timer e seu Pomi ocupa o lugar.' },
     you: 'você',
     names: ['ana', 'joão', 'maria', 'pedro', 'julia', 'lucas', 'bia', 'gabriel', 'larissa', 'rafa', 'camila', 'mateus', 'sofia', 'davi', 'laura', 'bruno', 'alice', 'caio', 'luiza', 'theo', 'isa', 'enzo', 'clara', 'igor'],
     states: { focus: 'em foco', break: 'em pausa', paused: 'pausaram', done: 'acabaram agora', idle: 'estudaram hoje' },

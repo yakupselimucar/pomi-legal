@@ -501,13 +501,22 @@ export class Salon {
     this._resize();
     new ResizeObserver(() => { this._resize(); }).observe(canvas);
     const loop = (t) => {
-      // saniyelik sayaç + hafif animasyon: en fazla ~8 fps; kamera anında
-      if (this.dirty || (!this.reduced && t - (this._lastAnim || 0) > 125)) {
-        this._lastAnim = t;
-        this._draw(t);
-        this.dirty = false;
-      }
+      // Sonraki kare önce istenir: çizimdeki bir hata döngüyü öldürmesin. Eskiden tam
+      // ekrana geçişte kanvas bir an 0 boyuta inince çizim hata veriyor, döngü
+      // duruyordu; sahne boş kalıyor, yakınlaştırma düğmeleri de "çalışmıyordu".
       this._raf = requestAnimationFrame(loop);
+      if (!this.w || !this.h) return;
+      // saniyelik sayaç + hafif animasyon: en fazla ~8 fps; kamera anında
+      if (this.dirty || (!this.reduced && t - (this._lastAnim || 0) > (this.frameGap ?? 125))) {
+        this._lastAnim = t;
+        try {
+          this._draw(t);
+          this.dirty = false;
+        } catch (err) {
+          if (!this._drawFailed) console.warn('salon çizimi', err);
+          this._drawFailed = true;
+        }
+      }
     };
     this._raf = requestAnimationFrame(loop);
     document.addEventListener('visibilitychange', () => {
@@ -596,11 +605,17 @@ export class Salon {
   // ── kamera ──
   _resize() {
     const r = this.cv.getBoundingClientRect();
+    // Tam ekran geçişinde kanvas bir an 0 boyutta görünür: eski ölçüyle kal.
+    if (r.width < 2 || r.height < 2) return;
+    const first = !this.w;
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.w = r.width; this.h = r.height;
     this.cv.width = Math.round(r.width * this.dpr);
     this.cv.height = Math.round(r.height * this.dpr);
-    if (this.layout) this._clamp();
+    if (this.layout) {
+      if (first) this.fit();
+      else this._clamp();
+    }
     this.dirty = true;
   }
 
@@ -639,6 +654,12 @@ export class Salon {
   }
 
   _clamp() {
+    // Bozuk kamera (NaN, 0) bir daha düzelmez: sığdırmaya dön.
+    if (!(this.cam.z > 0) || !Number.isFinite(this.cam.x) || !Number.isFinite(this.cam.y)) {
+      const fz = this.w && this.h ? this.fitZoom() : 1;
+      this.cam.z = fz > 0 ? fz : 1;
+      this.cam.x = 0; this.cam.y = 0;
+    }
     const b = this.worldBounds();
     const hw = this.w / 2 / this.cam.z, hh = this.h / 2 / this.cam.z;
     const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;

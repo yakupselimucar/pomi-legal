@@ -50,7 +50,8 @@ export async function loadKatman({ preload = true } = {}) {
 
 /** Bir durumdaki Pomi'yi çizmek için gereken görsel adları. */
 function imageKeys(lib, species, state) {
-  if (state === 'idle' && SLEEP_ART.includes(species)) return [`${species}_uyku`];
+  // Uyuyan yazınca doğrulup kahvesini alır: o görsel de hazır olmalı, yoksa çizim yarıda kalır.
+  if (state === 'idle' && SLEEP_ART.includes(species)) return [`${species}_uyku`, ...(lib.mola[species] ? [`${species}_mola_0`] : [])];
   const resting = (state === 'break' || state === 'idle') && lib.mola[species];
   return [0, 1, 2, 3].map((i) => (resting ? `${species}_mola_${i}` : `${species}_${i}`));
 }
@@ -363,7 +364,8 @@ export function composePomi(lib, code, view, bodies, pose = '') {
   drawFace(g, species, view, PAD + dx, PAD + dy, p, { lightInk, glassTint });
   if (p.pat === 'sparkle') sparkle(g, meta.w, meta.h, PAD);
   if (hat) layer(hat, hatHex);
-  hit = { canvas: cv, cx: meta.cx + PAD + dx, h: meta.h, pad: PAD + dy };
+  // `body`: şapkasız, boyasız ham görsel; oturma hizası onun gövdesinden ölçülür (oda.js bodyCore).
+  hit = { canvas: cv, cx: meta.cx + PAD + dx, h: meta.h, pad: PAD + dy, body: lib.images[alt ? `${species}_mola_${view}` : `${species}_${view}`], ox: PAD + dx, oy: PAD + dy };
   if (lib.cache.size > 600) lib.cache.clear();
   lib.cache.set(key, hit);
   return hit;

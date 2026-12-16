@@ -31,6 +31,7 @@ import json, html, os, re, sys, unicodedata
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(__file__))
 from brand_mark import BRAND_SVG
+import qr
 import posts, posts_technique, posts_students, posts_product, posts_en, posts_pt, posts_changelog, posts_countries, landing_content, seo_meta
 
 POSTS = (posts.POSTS + posts_technique.POSTS + posts_students.POSTS + posts_product.POSTS
@@ -599,8 +600,9 @@ TIMER_UPSELL = {
     "pt": dict(title="Você completou {m} minutos!", text="Esta sessão não foi salva. Faça a próxima virar uma planta no seu jardim: comece no app Pomi.", close="Agora não"),
 }
 
-def timer_upsell(lang):
+def timer_upsell(lang, share=""):
     u = TIMER_UPSELL[lang]
+    share_btn = f'\n          <button type="button" class="store salon-share" id="salon-share" hidden>{share}</button>' if share else ""
     ios, android = STORES[lang]
     android = html.escape(android + "&referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_timer_done%26utm_campaign%3D" + lang)
     return f"""<div class="timer-upsell" id="timerUpsell" role="status" hidden>
@@ -609,7 +611,7 @@ def timer_upsell(lang):
           <div class="stores">
             <a class="store" href="{ios}" data-store="ios" rel="noopener">App Store</a>
             <a class="store" href="{android}" data-store="android" rel="noopener">Google Play</a>
-          </div>
+          </div>{share_btn}
           <button type="button" id="timerUpsellClose">{u['close']}</button>
         </div>"""
 
@@ -666,7 +668,7 @@ def timer_widget(lang, dock=False):
           <button type="button" class="btn btn-ghost timer-icon" id="timerReset" aria-label="{u['reset']}" title="{u['reset']}">↺</button>
           <button type="button" class="btn btn-ghost timer-icon" id="timerSkip" aria-label="{u['skip']}" title="{u['skip']}">⏭\ufe0e</button>
         </div>
-        {timer_upsell(lang)}
+        {timer_upsell(lang, SALON_UI[lang]['share'])}
         <details class="timer-settings">
           <summary>{u['settings']}</summary>
 {garden}{panel}        </details>
@@ -692,7 +694,7 @@ def timer_widget(lang, dock=False):
 # Canlı web salonunun sabit metinleri; çalışma anındaki metinler salon/strings.js'te.
 SALON_UI = {
     "tr": dict(
-        title="Pomi Salonu", live="canlı", find="Beni bul", signin="Giriş yap, salonda görün", log="Mesajlar", full="Tam ekran", chat_ph="Bir şey yaz…", chat_send="Gönder",
+        title="Pomi Salonu", invite="Arkadaşını çağır", share="Bugünü paylaş", focus="Odak modu · sohbet molada açılır", qr="Telefonun kamerasıyla okut", live="canlı", find="Beni bul", signin="Giriş yap, salonda görün", log="Mesajlar", full="Tam ekran", chat_ph="Bir şey yaz…", chat_send="Gönder",
         canvas="Pomi Salonu: o anda çalışan Pomi'lerin kütüphane masalarında, kafede ve dinlenme köşesinde oturduğu oda. Sayılar salonun üstünde yazar.",
         loading="Salon yükleniyor…", retry="Tekrar dene", view="Salon görünümü", out="Uzaklaştır", into="Yakınlaştır", fit="Sığdır",
         note='Giriş yapıp salondaki <a href="#timer">sayacı</a> başlatırsan seansın herkesin salonunda görünür ve sıralamaya yazılır; giriş yapmadan Pomi\'ni yalnız sen görürsün. Bahçe, odalar ve Pomi\'ne şapka, kulaklık, desen için uygulamayı indir:',
@@ -703,7 +705,7 @@ SALON_UI = {
         login="Giriş yap", alias="Adlar ve balonlar temsilîdir.", cta="Bahçeni büyütmek, odalar ve Pomi'ni süslemek için Pomi uygulamasını indir.", cta_alt="ya da salondaki sayacı dene",
     ),
     "en": dict(
-        title="Pomi Study Hall", live="live", find="Find me", signin="Sign in and join the hall", log="Messages", full="Full screen", chat_ph="Write something…", chat_send="Send",
+        title="Pomi Study Hall", invite="Invite a friend", share="Share today", focus="Focus mode · chat opens on your break", qr="Scan with your phone camera", live="live", find="Find me", signin="Sign in and join the hall", log="Messages", full="Full screen", chat_ph="Write something…", chat_send="Send",
         canvas="Pomi Study Hall: a room where the Pomis of people working right now sit at library desks, in the café and in the lounge. The numbers are listed above the hall.",
         loading="Loading the study hall…", retry="Try again", view="Hall view", out="Zoom out", into="Zoom in", fit="Fit",
         note='Sign in and start the <a href="#timer">timer</a> in the hall: your session shows in everyone\'s hall and counts on the leaderboard. Signed out, only you see your Pomi. For your garden, rooms, and hats, headphones and patterns, get the app:',
@@ -714,7 +716,7 @@ SALON_UI = {
         login="Sign in", alias="Names and bubbles are illustrative.", cta="To grow your garden, use rooms and dress up your Pomi, get the Pomi app.", cta_alt="or try the timer in the hall",
     ),
     "pt": dict(
-        title="Salão Pomi", live="ao vivo", find="Me encontrar", signin="Entrar e aparecer no salão", log="Mensagens", full="Tela cheia", chat_ph="Escreva algo…", chat_send="Enviar",
+        title="Salão Pomi", invite="Chamar um amigo", share="Compartilhar o dia", focus="Modo foco · o chat abre na pausa", qr="Aponte a câmera do celular", live="ao vivo", find="Me encontrar", signin="Entrar e aparecer no salão", log="Mensagens", full="Tela cheia", chat_ph="Escreva algo…", chat_send="Enviar",
         canvas="Salão Pomi: uma sala onde os Pomis de quem está trabalhando agora se sentam nas mesas da biblioteca, no café e no cantinho de descanso. Os números aparecem acima do salão.",
         loading="Carregando o salão…", retry="Tentar de novo", view="Visão do salão", out="Afastar", into="Aproximar", fit="Ajustar",
         note='Entre e inicie o <a href="#timer">timer</a> do salão: sua sessão aparece para todos e conta no ranking. Sem login, só você vê o seu Pomi. Para o jardim, as salas e chapéus, fones e estampas, baixe o app:',
@@ -730,19 +732,26 @@ GOOGLE_G = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d=
             '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
             '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
 
-def salon_widget(lang):
-    """Canlı web salonu. Mantık /salon/web.js'te."""
+def salon_widget(lang, head=""):
+    """Canlı web salonu. Mantık /salon/web.js'te.
+
+    `head`: sayfanın H1'i (ve kırıntı yolu). Ziyaretçi sayfaya salonu görmeye gelir;
+    bu yüzden H1 salonun başlığı olur, açıklama metni salonun altına iner. H1 yine
+    DOM'da ilk başlıktır, metin sayfada kalır (SEO/GEO için bir şey kaybolmaz).
+    """
     u = SALON_UI[lang]
+    head = head or f"""          <h2 id="salon-h">{u['title']} <span class="salon-live">{u['live']}</span></h2>"""
     ios, android = STORES[lang]
     # Play Console "Kullanıcı edinme" raporunda web salonundan gelen kurulum görünsün.
     android = html.escape(android + "&referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3D" + lang)
     return f"""    <section class="wrap salon" id="salon" data-lang="{lang}" aria-labelledby="salon-h">
       <div class="salon-head">
         <div>
-          <h2 id="salon-h">{u['title']} <span class="salon-live">{u['live']}</span></h2>
+{head}
           <ul class="salon-stats" id="salon-stats" aria-live="polite"></ul>
         </div>
         <div class="salon-actions">
+          <button type="button" class="salon-btn" id="salon-invite" hidden>{u['invite']}</button>
           <button type="button" class="salon-btn" id="salon-find" hidden>{u['find']}</button>
           <button type="button" class="salon-btn" id="salon-login">{u['signin']}</button>
         </div>
@@ -758,6 +767,8 @@ def salon_widget(lang):
           <button type="button" class="salon-btn" id="salon-full" aria-pressed="false">{u['full']}</button>
         </div>
         <p class="salon-alias" id="salon-alias">{u['alias']}</p>
+        <p class="salon-focus" id="salon-focus" hidden>{u['focus']}</p>
+        <p class="salon-toast" id="salon-toast" role="status" hidden></p>
         <div class="salon-log" id="salon-chat" hidden><ul id="salon-chat-list"></ul></div>
         <form class="salon-say" id="salon-chat-form">
           <p class="salon-say-hint" id="salon-chat-hint" role="status"></p>
@@ -766,7 +777,8 @@ def salon_widget(lang):
           <button type="submit" class="salon-btn">{u['chat_send']}</button>
         </form>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
-          <p>{u['cta']}</p>
+          <p id="salon-cta-text">{u['cta']}</p>
+          <div class="salon-cta-qr" aria-hidden="true">{qr.svg(f"https://pomifocus.com/indir?utm_source=pomifocus&utm_medium=web_salon_qr&utm_campaign={lang}")}<span>{u['qr']}</span></div>
           <div class="salon-cta-links">
             <a class="salon-btn" href="{ios}" data-store="ios" rel="noopener">App Store</a>
             <a class="salon-btn" href="{android}" data-store="android" rel="noopener">Google Play</a>
@@ -850,23 +862,42 @@ def landing_page(p):
     blog_index = blog_href(lang, "../blog/")
     lang_link = " ".join(switch_link(l, f"../{sibs[l]['slug']}/") for l in LANGS if l in sibs)
     st = STORES[lang]
-    body = f"""<body>
-{nav(lang, p.get("nav", ""), {l: f"../{q['slug']}/" for l, q in sibs.items()}, base="../blog/")}
-  <main id="main">
-    <header class="article-head landing-head">
-      <div class="wrap">
-        <ol class="breadcrumb" aria-label="Breadcrumb">
+    crumbs = f"""<ol class="breadcrumb" aria-label="Breadcrumb">
           <li><a href="{HOME_REL[lang]}">Pomi</a></li>
           <li aria-current="page">{html.escape(p['short'])}</li>
-        </ol>
+        </ol>"""
+    meta_line = f"""<div class="meta"><span>{t['updated']}: <time datetime="{p['modified']}">{p['modified_human']}</time></span>{lang_link}</div>"""
+    if p.get("salon"):
+        u = SALON_UI[lang]
+        # Salon sayfası: açılışta salonun kendisi görünür. H1 salonun başlığıdır.
+        salon_head = f"""          {crumbs}
+          <h1 id="salon-h">{p['h1']}</h1>
+          <p class="salon-name"><span class="salon-live">{u['live']}</span> {u['title']}</p>"""
+        top = f"""{salon_widget(lang, salon_head)}
+    <div class="article-head landing-head salon-about">
+      <div class="wrap">
+        <p class="kicker">{p['kicker']}</p>
+        <p class="lead">{p['lead']}</p>
+        {meta_line}
+      </div>
+    </div>
+"""
+    else:
+        top = f"""    <header class="article-head landing-head">
+      <div class="wrap">
+        {crumbs}
         <p class="kicker">{p['kicker']}</p>
         <h1>{p['h1']}</h1>
         <p class="lead">{p['lead']}</p>
-        <div class="meta"><span>{t['updated']}: <time datetime="{p['modified']}">{p['modified_human']}</time></span>{lang_link}</div>
+        {meta_line}
       </div>
     </header>
 
-{salon_widget(lang) if p.get("salon") else timer_widget(lang)}
+{timer_widget(lang)}"""
+    body = f"""<body>
+{nav(lang, p.get("nav", ""), {l: f"../{q['slug']}/" for l, q in sibs.items()}, base="../blog/")}
+  <main id="main">
+{top}
     <article class="article-body">
       <div class="tldr">
         <p class="kicker">{t['tldr']}</p>

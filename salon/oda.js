@@ -9,6 +9,7 @@
 
 import { Salon } from './salon.js';
 import { composePomi, composeSleep, load } from './katman.js';
+import { ambientAt, createWindows, rgb } from './ortam.js';
 
 const TW = 32, TH = 16;
 const P = (gx, gy, z = 0) => [(gx - gy) * (TW / 2), (gx + gy) * (TH / 2) - z];
@@ -20,15 +21,19 @@ const SEAT_Z = 11;
 /** Tabure oturağının üst yüzü: (ay 154,3 − yüz merkezi ~17) / 9. 17 iken kafedekiler havada oturuyordu. */
 const STOOL_Z = 15.3;
 /**
- * Sırtı dönük görsellerde (2, 3) gövde merkezi oturma noktasının solunda ve üstünde
- * kalıyor; karakter sandalyenin arkasında yerde oturuyor gibi duruyordu. Değerler
- * KARAKTER pikseli cinsinden [sağa, aşağı] (dünyada ×0,123): kıç oturağın üstüne,
- * sırt arkalığın arkasına gelir. Canlı sahnede gözle ayarlandı.
+ * Sırtı dönük oturuş (görsel 2, 3): gövde çekirdeğinin alt kenarı oturma
+ * noktasının bu kadar altına (karakter pikseli, dünyada ×0,123) iner: kıç
+ * oturağın üstünde, sırt arkalığın arkasında kalır. Eskiden boyun oranıyla
+ * hizalanıyordu; bacağı uzun ya da gövdesi alçak türler (çilek, nilüfer, ağaç)
+ * 2-3 piksel aşağıda, sandalyenin arkasında yerde oturuyor gibi duruyordu.
  */
-const BACK_SHIFT = { 2: [20, 34], 3: [30, 34] };
+const BACK_SINK = 46;
 const BACK_CUT = 75;
-/** Arkalığın yatay ortası, oturma noktasının (sandalye_yakin ax=65,2) dünya pikseli cinsinden sağında: (125 − 65,2) / 9. */
-const BACK_X = 4;
+/**
+ * Arkalığın görünen ortası, oturma noktasının (sandalye_yakin ax=65,2) dünya pikseli cinsinden sağında.
+ * Görselden (125 − 65,2) / 9 ≈ 4 çıkıyor; 28 türle gözle bakınca gövde 1,5 px solda kalıyordu.
+ */
+const BACK_X = 5.5;
 /**
  * Tezgâh görselinin ölçüleri (esya/tezgah.webp'den çıkarıldı): sol ön köşesi
  * (gx0, gy1) çapadır, üst yüzey `len` × `wid` karo ve `z` yüksekliktedir.
@@ -336,19 +341,38 @@ function buildRoom(plan) {
   return { X, Y, cx, wall, board, lights, rugs, groups: depthSort(groups), desks, breaks, sleeps };
 }
 
-/** Görselin yatay ağırlık merkezi (kanvas pikseli). Önbellekli: `composePomi` aynı kanvası yeniden verir. */
-const centers = new WeakMap();
-function bodyCenter(cv) {
-  let c = centers.get(cv);
-  if (c === undefined) {
-    const { data } = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height);
-    let sum = 0, mass = 0;
-    for (let y = 0; y < cv.height; y++) {
-      for (let x = 0; x < cv.width; x++) { const a = data[(y * cv.width + x) * 4 + 3]; sum += a * x; mass += a; }
+/**
+ * Sırtı dönük oturuşta hizanın ölçüsü: gövdenin "çekirdeği". Kollar, bacaklar,
+ * yaprak ve sap ince sütunlardır; gövde ise boydan boya dolu. Bu yüzden sütun
+ * başına dolu piksel sayılır, en dolu sütunun %60'ını geçenler gövde sayılır.
+ * `cx` çekirdeğin yatay ortası, `bottom` çekirdek sütunlarının alt kenarının
+ * ortancası (görsel pikseli). Ham görselden ölçülür: şapka ve boya etkilemez.
+ * 28 türün her biri kendi ölçüsüyle oturur; elle tür başına ayar gerekmez.
+ */
+const cores = new WeakMap();
+function bodyCore(img) {
+  let c = cores.get(img);
+  if (c) return c;
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const { data } = g.getImageData(0, 0, w, h);
+  const count = new Uint16Array(w), low = new Int16Array(w).fill(-1);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 40) { count[x]++; low[x] = y; }
     }
-    c = mass ? sum / mass : cv.width / 2;
-    centers.set(cv, c);
   }
+  const max = Math.max(...count);
+  const core = [];
+  for (let x = 0; x < w; x++) if (count[x] >= max * 0.6) core.push(x);
+  const bottoms = core.map((x) => low[x]).sort((a, b) => a - b);
+  c = core.length
+    ? { cx: (core[0] + core.at(-1)) / 2, bottom: bottoms[bottoms.length >> 1] }
+    : { cx: w / 2, bottom: h };
+  cores.set(img, c);
   return c;
 }
 
@@ -370,6 +394,26 @@ export class Oda extends Salon {
     this.chat = new Map();       // user_id → son mesaj
     this.awake = new Map();      // user_id → ne zamana kadar uyanık
     this.notes = [];             // pano notları: { id, user, text, color, at }
+    // Gece/gündüz ve mevsim (ortam.js).
+    this.params = new URLSearchParams(location.search);
+    this.amb = ambientAt(new Date(), this.params);
+    this.windows = createWindows(oda.images.pencere);
+    this._lights = [];
+    this._lightMap = document.createElement('canvas');
+    this._onScreen = true;
+    this._arrive = new Map();    // user_id → gelip oturma animasyonunun başlangıcı
+    this._seatNow = new Map();   // user_id → 'bölge:koltuk' (yer değişince yeniden gelir)
+    new IntersectionObserver(([entry]) => { this._onScreen = entry.isIntersecting; this.dirty = true; }).observe(canvas);
+    setInterval(() => { this.dirty = true; }, 60000);   // saat ilerledikçe ışık da değişir
+  }
+
+  /**
+   * Salon ekrandayken hep oynar: nefes, yazarken baş sallama, buhar, toz zerresi.
+   * Eskiden uzak bakışta yalnız bir şey değişince çiziliyordu; salon donuk duruyordu.
+   * Hareketi azalt tercihinde ve ekran dışındayken durur.
+   */
+  get _animating() {
+    return !this.reduced && this._onScreen;
   }
 
   /** Kişinin bulunduğu yer: 'desk', 'cafe', 'lounge' ya da salonda değilse null. */
@@ -470,10 +514,22 @@ export class Oda extends Salon {
         this.seatOf.set(p.user_id, { zone, i });
       }
     };
-    assign(desk, this.deskOrder, 'desk');
+    // "Yanıma otur" daveti: davet edilen, davet edenin masasındaki en yakın boş koltuğa.
+    const near = desk.filter((p) => p.near);
+    assign(desk.filter((p) => !p.near), this.deskOrder, 'desk');
+    for (const p of near) {
+      const host = [...at].find(([, q]) => q.user_id === p.near)?.[0];
+      const free = this.deskOrder.map((seat, i) => [seat, i]).filter(([seat]) => !at.has(seat));
+      if (!free.length) break;
+      const d = ([seat]) => (host ? Math.hypot(seat.gx - host.gx, seat.gy - host.gy) : 0);
+      const [seat, i] = host ? free.reduce((a, b) => (d(b) < d(a) ? b : a)) : free[0];
+      at.set(seat, p);
+      this.seatOf.set(p.user_id, { zone: 'desk', i });
+    }
     assign(resting, this.room.breaks, 'break');
     assign(idle, this.room.sleeps, 'idle');
     this.at = at;
+    this._arrivals();
 
     if (first) this.fit();
     else this._clamp();
@@ -484,6 +540,129 @@ export class Oda extends Salon {
       idle: idle.length,
       empty: this.room.desks.length - desk.length,
     };
+  }
+
+  /**
+   * Salona yeni gelen ya da yer değiştiren (masadan kafeye) kişi yukarıdan
+   * hoplayıp oturur. İlk açılışta herkes kısa aralıklarla iner: salon "dolar".
+   */
+  _arrivals() {
+    const now = performance.now();
+    const first = !this._seatNow.size;
+    const next = new Map();
+    for (const p of this.at.values()) {
+      const s = this.seatOf.get(p.user_id);
+      const key = s ? `${s.zone}:${s.i}` : '';
+      next.set(p.user_id, key);
+      if (this._seatNow.get(p.user_id) !== key) this._arrive.set(p.user_id, now + (first ? 120 + Math.random() * 1300 : 0));
+    }
+    this._seatNow = next;
+  }
+
+  /**
+   * Kişinin o anki küçük hareketi: { dy (dünya px, + aşağı), sx, sy (alttan ölçek), alpha, hide, land }.
+   * Hepsi kişiye özgü tohumla kayar; aynı anda baş sallayan iki kişi olmaz.
+   */
+  _motion(person) {
+    if (this.reduced) return null;
+    const now = this._t;
+    const id = person.user_id;
+    let dy = 0, sx = 1, sy = 1, alpha = 1, land = 0;
+    const t0 = this._arrive.get(id);
+    if (t0 !== undefined) {
+      const u = (now - t0) / 700;
+      if (u < 0) return { hide: true };
+      if (u >= 1) this._arrive.delete(id);
+      else if (u < 0.5) {
+        const f = u / 0.5;
+        dy = -16 * (1 - f * f); alpha = Math.min(1, f * 2.5); sy = 1.06; sx = 0.95;
+      } else {
+        const f = (u - 0.5) / 0.5;
+        const sq = Math.sin(f * Math.PI) * (1 - f * 0.6);
+        sy = 1 - 0.15 * sq; sx = 1 + 0.12 * sq; land = f;
+      }
+    }
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    h = (h % 1000) / 1000;
+    const t = now / 1000 + h * 60;
+    const breath = Math.sin(t * 1.7);
+    sy *= 1 + 0.02 * breath; sx *= 1 - 0.01 * breath;
+    if (person.state === 'focus') {
+      // Yazarken iki kısa baş sallama; ara sıra gerinme.
+      const c = t % (5 + h * 6);
+      if (c < 0.8) dy += Math.abs(Math.sin((c / 0.8) * Math.PI * 2)) * 1.2;
+      const d = t % (29 + h * 19);
+      if (d < 1.2) { const f = Math.sin((d / 1.2) * Math.PI); sy *= 1 + 0.08 * f; sx *= 1 - 0.035 * f; dy -= 1.5 * f; }
+    } else if (person.state === 'break') {
+      const c = t % (6 + h * 5);   // kahvesinden bir yudum
+      if (c < 1.3) dy -= Math.sin((c / 1.3) * Math.PI) * 1.8;
+    } else if (person.state === 'done') {
+      const c = t % (3.5 + h * 2);   // bitirdi: sevinçle zıplar
+      if (c < 0.45) { const f = Math.sin((c / 0.45) * Math.PI); dy -= 3.2 * f; sy *= 1 + 0.05 * f; }
+    }
+    return { dy, sx, sy, alpha, land };
+  }
+
+  /** İnişte ayakların çevresinde kısa bir toz bulutu. */
+  _puff(x, y, f) {
+    const { ctx } = this;
+    ctx.save();
+    ctx.fillStyle = `rgba(255,250,235,${0.75 * (1 - f)})`;
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI * (0.05 + i * 0.225);
+      const r = 3 + f * 7;
+      ctx.beginPath(); ctx.arc(x - Math.cos(a) * r, y - Math.sin(a) * r * 0.35, 1.3 + f * 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** Sıcak içeceğin buharı: yükselip kıvrılan, sönen iki ince iz. */
+  _steam(gx, gy, z, seed = 0) {
+    if (this.reduced) return;
+    const { ctx } = this;
+    const [x, y] = P(gx, gy, z);
+    const t = this._t / 1000 + seed * 3.7;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < 2; i++) {
+      const u = (t * 0.4 + i * 0.5) % 1;
+      ctx.strokeStyle = `rgba(255,255,255,${Math.sin(u * Math.PI) * 0.8})`;
+      ctx.beginPath();
+      for (let k = 0; k <= 6; k++) {
+        const q = k / 6;
+        const py = y - 1 - u * 7 - q * 4.5;
+        const px = x + (i ? 0.7 : -0.6) + Math.sin(q * 5 + t * 2.2 + i * 2) * (0.4 + q) * 0.9;
+        if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /** Gündüz pencereden giren ışıkta süzülen toz zerreleri. */
+  _motes(room) {
+    if (this.reduced || this.amb.lamp > 0.55) return;
+    const { ctx } = this;
+    const t = this._t / 1000;
+    const day = 1 - this.amb.lamp / 0.55;
+    ctx.save();
+    let n = 0;
+    for (const [name, , gy] of room.wall) {
+      if (name !== 'pencere') continue;
+      for (let i = 0; i < 9; i++, n++) {
+        const r = (k) => { const v = Math.sin(n * 91.7 + k * 13.3) * 43758.5; return v - Math.floor(v); };
+        const gx = 0.5 + r(1) * 2.6 + Math.sin(t * 0.21 + n) * 0.25;
+        const yy = gy + r(2) * 2.6 - 1.3;
+        const z = 8 + ((r(3) * 60 + t * (1.4 + r(4) * 1.4)) % 62);
+        const [x, y] = P(gx, yy, z);
+        const a = (0.35 + 0.45 * Math.sin(t * 1.3 + n * 2.1) ** 2) * day;
+        ctx.fillStyle = `rgba(255,244,210,${a})`;
+        ctx.beginPath(); ctx.arc(x, y, 0.55 + r(5) * 0.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
   }
 
   worldBounds() {
@@ -541,13 +720,33 @@ export class Oda extends Salon {
     const r = composePomi(this.chars, person.pomicon, view, this.bodies, pose);
     const k = CHAR_H / 300;
     const [px, py] = P(seat.gx, seat.gy, seat.z);
-    const bob = !this.reduced && person.state !== 'paused' ? Math.sin(this._t / 900 + seat.gy * 1.7) * 0.4 : 0;
+    const mo = person.state === 'paused' ? null : this._motion(person);
+    if (mo?.hide) return;
     const w = r.canvas.width * k, h = r.canvas.height * k;
-    const [sx, sy] = BACK_SHIFT[view] ?? [0, 0];
-    // Sırtı dönükte gövde, türün ölçüsünden bağımsız, arkalığın tam ortasına hizalanır.
-    const x = backX === null ? px - r.cx * k + sx * k : px + backX - bodyCenter(r.canvas) * k;
-    const y = py - (r.pad + r.h * lift) * k + bob + sy * k;
-    this.ctx.drawImage(person.state === 'paused' ? this._faded(r.canvas) : r.canvas, x, y, w, h);
+    let x, y;
+    if (backX === null) {
+      x = px - r.cx * k;
+      y = py - (r.pad + r.h * lift) * k;
+    } else {
+      // Sırtı dönük: her türün kendi gövde çekirdeği arkalığın ortasına ve oturağa oturur.
+      const core = bodyCore(r.body);
+      x = px + backX - (r.ox + core.cx) * k;
+      y = py + (BACK_SINK - r.oy - core.bottom) * k;
+    }
+    const img = person.state === 'paused' ? this._faded(r.canvas) : r.canvas;
+    if (!mo) this.ctx.drawImage(img, x, y, w, h);
+    else {
+      // Ölçek gövdenin altından: nefes alırken oturduğu yerden kalkmaz.
+      const { ctx } = this;
+      const bx = x + w / 2, by = y + h;
+      if (mo.land) this._puff(px, py + 1, mo.land);
+      ctx.save();
+      ctx.globalAlpha = mo.alpha;
+      ctx.translate(bx, by + mo.dy);
+      ctx.scale(mo.sx, mo.sy);
+      ctx.drawImage(img, x - bx, y - by, w, h);
+      ctx.restore();
+    }
     this._target(person, seat, x + w * 0.15, y + (h * r.pad) / r.canvas.height, x + w * 0.85, y + h);
   }
 
@@ -569,9 +768,14 @@ export class Oda extends Salon {
     }
     const w = 33, h = (img.height / img.width) * w;
     const [px, py] = P(seat.gx, seat.gy, seat.z);
-    const breathe = this.reduced ? 0 : Math.sin(this._t / 1100 + seat.gx) * 0.35;
+    const breathe = this.reduced ? 0 : Math.sin(this._t / 1100 + seat.gx) * 0.6;
     const x = px - w / 2, y = py - h * 0.78;
-    this.ctx.drawImage(img, x, y - breathe, w, h + breathe);
+    const mo = this._motion(person);
+    if (mo?.hide) return;
+    this.ctx.save();
+    this.ctx.globalAlpha = mo?.alpha ?? 1;
+    this.ctx.drawImage(img, x, y - breathe + Math.min(0, mo?.dy ?? 0) * 0.5, w, h + breathe);
+    this.ctx.restore();
     this._target(person, seat, x, y, x + w, y + h);
     this._zzz.push([x + w * 0.62, y + 4, seat.gx]);
   }
@@ -603,8 +807,15 @@ export class Oda extends Salon {
     const { ctx, dpr, cam } = this;
     if (!this.room) return;
     // Uzaktan bakarken nefes hareketi görünmez: yalnız bir şey değişince çiz.
-    if (!this.dirty && cam.z < 1.6) return;
+    if (!this.dirty && !this._animating) return;
     this._t = this.reduced ? 0 : t;
+    this.amb = ambientAt(new Date(), this.params);
+    // Uzakta küçük hareketler için ~7 fps yeter; yakında ~10 fps.
+    this.frameGap = cam.z < 1.6 ? 140 : 100;
+    // Odanın dışı da günün rengine hafifçe döner.
+    const backdrop = rgb(this.amb.top.map((v, i) => [43, 38, 69][i] * 0.78 + v * 0.22));
+    if (backdrop !== this._backdrop) this.cv.style.background = this._backdrop = backdrop;
+    this._lights = [];
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.cv.width, this.cv.height);
     const z = cam.z * dpr;
@@ -616,9 +827,14 @@ export class Oda extends Salon {
     const room = this.room;
     this._hits = []; this._labels = []; this._zzz = [];
     this._shell(room);
+    let pane = 0;
     for (const [name, gx, gy, zz] of room.wall) {
-      if (this.hasBoard && name === 'pano' && room.board?.gx === gx) this._board(room.board); else this._thing(name, gx, gy, zz);
+      if (name === 'pencere') this._window(gx, gy, zz, pane++ % 2);
+      else if (this.hasBoard && name === 'pano' && room.board?.gx === gx) this._board(room.board);
+      else this._thing(name, gx, gy, zz);
+      if (name === 'duvar_saati') this._clock(gx, gy, zz);
     }
+    this._garland(room);
     // Halılar zemindir: bütün eşyalardan önce serilir.
     for (const [name, gx, gy, flip, scale] of room.rugs) this._thing(name, gx, gy, 0, scale, flip);
 
@@ -637,6 +853,8 @@ export class Oda extends Salon {
       else for (const [name, gx, gy, z2, flip] of g.items) this._thing(name, gx, gy, z2, 1, flip);
     }
     this.hits = this._hits;
+    this._motes(room);
+    this._relight();
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z >= 1.2) {
@@ -687,6 +905,8 @@ export class Oda extends Salon {
 
   /** Konuşma balonları, ekran uzayında; en yeni mesaj en üstte çizilir. */
   _bubbles() {
+    // Odak modu: ziyaretçinin kendi seansı sürerken sohbet balonu çizilmez.
+    if (this.quiet) return;
     const { ctx } = this;
     const now = performance.now();
     const open = [];
@@ -805,8 +1025,15 @@ export class Oda extends Salon {
     items.sort((a, b) => (a.x + a.y) - (b.x + b.y));
     for (const it of items) {
       const [gx, gy] = f.at(it.x, it.y);
-      if (it.glow) this._glow(...f.at(it.x + 0.35, it.y + 0.1), TABLE.z);
+      if (it.glow) {
+        const at = f.at(it.x + 0.35, it.y + 0.1);
+        this._glow(...at, TABLE.z);
+        this._light(...at, TABLE.z, 62, '255,192,112', 1, 0.62);
+        this._light(...f.at(it.x, it.y), TABLE.z + 16, 15, '255,222,150', 1, 1, 0.55);
+      }
+      if (it.name.startsWith('laptop')) this._light(gx, gy, TABLE.z + 6, 13, '150,205,255', 0.8, 1, 0.14);
       this._thing(it.name, gx, gy, TABLE.z, 1, f.rot);
+      if (it.name === 'kupa') this._steam(gx, gy, TABLE.z + 5, gx + gy);
     }
   }
 
@@ -902,13 +1129,185 @@ export class Oda extends Salon {
     }
   }
 
+  /** Sol duvardaki pencere: cam, saate ve mevsime göre canlı manzara (ortam.js). */
+  _window(gx, gy, z, index) {
+    const m = this.oda.meta.pencere;
+    const [x, y] = P(gx, gy, z);
+    const art = this.windows.render(this.amb, index, this._t / 1000);
+    this.ctx.drawImage(art, x - m.ax / m.s, y - m.ay / m.s, m.w / m.s, m.h / m.s);
+  }
+
+  /**
+   * Işık kaynağı: karanlıkta çevresini aydınlatır (`_relight`). `halo` > 0 ise
+   * ayrıca parıltı yayar (ampul, mum, ekran).
+   */
+  _light(gx, gy, z, r, color, power = 1, squash = 0.6, halo = 0) {
+    const [x, y] = P(gx, gy, z);
+    this._lights.push({ x, y, r, color, power, squash, halo });
+  }
+
+  /**
+   * Gece: odayı ortam rengiyle çarpar, lambaların çevresini açık bırakır. Işık
+   * haritası yarı çözünürlükte hazırlanır ve sahnenin saydamlığıyla kırpılır,
+   * yoksa odanın dışındaki zemin de boyanır.
+   */
+  _relight() {
+    const { ctx, cam, dpr, amb } = this;
+    if (amb.room.every((v) => v > 251) || !this.cv.width || !this.cv.height) return;
+    const map = this._lightMap;
+    const w = Math.ceil(this.cv.width / 2), h = Math.ceil(this.cv.height / 2);
+    if (map.width !== w || map.height !== h) { map.width = w; map.height = h; }
+    const g = map.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = rgb(amb.room);
+    g.fillRect(0, 0, w, h);
+
+    const z = (cam.z * dpr) / 2;
+    const ox = ((this.w / 2 - cam.x * cam.z) * dpr) / 2, oy = ((this.h / 2 - cam.y * cam.z) * dpr) / 2;
+    g.setTransform(z, 0, 0, z, ox, oy);
+    // Pencereler kendi gökyüzünü gösterir; karartılmaz.
+    g.fillStyle = 'rgba(255,255,255,0.9)';
+    const m = this.oda.meta.pencere;
+    for (const [name, gx, gy, zz] of this.room.wall) {
+      if (name !== 'pencere') continue;
+      const [x, y] = P(gx, gy, zz);
+      const pw = m.w / m.s, ph = 409 / m.s;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + pw, y - pw / 2); g.lineTo(x + pw, y - pw / 2 - ph); g.lineTo(x, y - ph); g.fill();
+    }
+
+    const pool = (target, l, radius, alpha) => {
+      target.save();
+      target.translate(l.x, l.y);
+      target.scale(1, l.squash);
+      const grad = target.createRadialGradient(0, 0, 0, 0, 0, radius);
+      grad.addColorStop(0, `rgba(${l.color},${alpha})`);
+      grad.addColorStop(0.45, `rgba(${l.color},${alpha * 0.55})`);
+      grad.addColorStop(1, `rgba(${l.color},0)`);
+      target.fillStyle = grad;
+      target.fillRect(-radius, -radius, radius * 2, radius * 2);
+      target.restore();
+    };
+    g.globalCompositeOperation = 'lighter';
+    for (const l of this._lights) pool(g, l, l.r, l.power * amb.lamp * 0.62);
+    g.globalCompositeOperation = 'destination-in';
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(this.cv, 0, 0, w, h);
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(map, 0, 0, this.cv.width, this.cv.height);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const l of this._lights) if (l.halo) pool(ctx, l, l.r * 0.85, l.halo * amb.lamp * 0.55);
+    ctx.restore();
+  }
+
+  /** Masa mumu: gündüz sönük, akşam titreyerek yanar. */
+  _candle(gx, gy, z) {
+    const { ctx } = this;
+    const [x, y] = P(gx, gy, z);
+    ctx.fillStyle = '#FFF4DE'; ctx.strokeStyle = '#6B4333'; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.roundRect(x - 1.8, y - 5, 3.6, 5, 0.8); ctx.fill(); ctx.stroke();
+    if (this.amb.lamp < 0.4) return;
+    const flicker = this.reduced ? 1 : 1 + Math.sin(this._t / 130 + gx * 7) * 0.12;
+    ctx.fillStyle = '#FFB43D';
+    ctx.beginPath(); ctx.ellipse(x, y - 7.2, 1.2, 2.2 * flicker, 0, 0, Math.PI * 2); ctx.fill();
+    this._light(gx, gy, z + 7, 26 * flicker, '255,180,90', 0.9, 0.7, 0.55);
+  }
+
+  /** Duvar saati ziyaretçinin saatini gösterir: görseldeki hazır kollar örtülür. */
+  _clock(gx, gy, z) {
+    const { ctx } = this;
+    const [x, y] = P(gx, gy, z);
+    const { hour } = this.amb;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.transform(1, 0.5, 0, 1, 0, 0);
+    ctx.fillStyle = '#FBF3DC';
+    ctx.beginPath(); ctx.arc(0, 0, 4.7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#27223D'; ctx.lineCap = 'round';
+    for (const [turn, len, width] of [[(hour % 12) / 12, 2.7, 1], [hour % 1, 4, 0.7]]) {
+      const a = turn * Math.PI * 2;
+      ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * len, -Math.cos(a) * len); ctx.stroke();
+    }
+    // Saniye kolu: salonun "şu an" olduğunu en sessiz anlatan şey.
+    const sec = (Date.now() / 1000) % 60;
+    const sa = (this.reduced ? Math.floor(sec) : sec) / 60 * Math.PI * 2;
+    ctx.strokeStyle = '#E8455B'; ctx.lineWidth = 0.35;
+    ctx.beginPath(); ctx.moveTo(-Math.sin(sa) * 0.9, Math.cos(sa) * 0.9); ctx.lineTo(Math.sin(sa) * 4.2, -Math.cos(sa) * 4.2); ctx.stroke();
+    ctx.fillStyle = '#E8455B';
+    ctx.beginPath(); ctx.arc(0, 0, 0.8, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /**
+   * Duvar üstünde mevsim süsü: kışın ampullü çam girlandı, ilkbaharda çiçek,
+   * yazın bayrak, sonbaharda kuru yaprak.
+   */
+  _garland({ Y, cx }) {
+    const { ctx } = this;
+    const { season } = this.amb;
+    const Z = WH - 4, SPAN = 2.6;
+    const runs = [
+      { len: Y - 0.2, at: (d) => [0, d] },
+      { len: cx - 0.2, at: (d) => [d, 0] },
+      { len: CAFE_W - 0.2, at: (d) => [cx + d, -NICHE] },
+    ];
+    const bulbs = ['#FF5B6E', '#FFC23D', '#2FB99B', '#4FA3E3'];
+    let n = 0;
+    ctx.save();
+    for (const { len, at } of runs) {
+      const count = Math.max(1, Math.round(len / SPAN)), span = len / count;
+      for (let i = 0; i < count; i++) {
+        const point = (k) => P(...at((i + k) * span), Z - Math.sin(Math.PI * k) * 8);
+        ctx.strokeStyle = season === 'winter' ? '#3E6B4C' : season === 'summer' ? '#8A5A34' : '#7A8A4A';
+        ctx.lineWidth = season === 'winter' ? 2.6 : 0.9;
+        ctx.beginPath(); ctx.moveTo(...point(0));
+        for (let k = 1; k <= 8; k++) ctx.lineTo(...point(k / 8));
+        ctx.stroke();
+        for (let k = 1; k <= 5; k++, n++) {
+          const [x, y] = point(k / 6);
+          if (season === 'summer') {
+            ctx.fillStyle = bulbs[n % bulbs.length];
+            ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y); ctx.lineTo(x, y + 7); ctx.fill();
+          } else if (season === 'spring') {
+            ctx.fillStyle = n % 3 ? '#FFB3C9' : '#FFF3F7';
+            for (let p = 0; p < 5; p++) {
+              ctx.beginPath(); ctx.arc(x + Math.cos(p * 1.257) * 2, y + 1 + Math.sin(p * 1.257) * 2, 1.6, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.fillStyle = '#FFC23D';
+            ctx.beginPath(); ctx.arc(x, y + 1, 1.2, 0, Math.PI * 2); ctx.fill();
+          } else if (season === 'autumn') {
+            ctx.fillStyle = ['#D9682E', '#E8A72E', '#B4462C'][n % 3];
+            ctx.beginPath(); ctx.ellipse(x, y + 2.5, 2.2, 3.8, (n % 2 ? 0.6 : -0.6), 0, Math.PI * 2); ctx.fill();
+          } else {
+            const color = bulbs[n % bulbs.length];
+            const twinkle = this.reduced ? 1 : 0.75 + Math.sin(this._t / 420 + n * 1.9) * 0.25;
+            ctx.fillStyle = color;
+            ctx.beginPath(); ctx.arc(x, y + 3, 1.9, 0, Math.PI * 2); ctx.fill();
+            if (this.amb.lamp > 0.3) {
+              const [r, g, b] = [1, 3, 5].map((s) => parseInt(color.slice(s, s + 2), 16));
+              this._lights.push({ x, y: y + 3, r: 8, color: `${r},${g},${b}`, power: twinkle * 0.8, squash: 1, halo: 0.32 * twinkle });
+            }
+          }
+        }
+      }
+    }
+    ctx.restore();
+  }
+
   _glow(gx, gy, z) {
     const { ctx } = this;
     const [x, y] = P(gx, gy, z);
     ctx.save();
     ctx.translate(x, y); ctx.scale(1, 0.5);
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 22);
-    g.addColorStop(0, 'rgba(255,226,140,0.8)');
+    g.addColorStop(0, `rgba(255,226,140,${0.25 + this.amb.lamp * 0.55})`);
     g.addColorStop(1, 'rgba(255,226,140,0)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
@@ -943,6 +1342,8 @@ export class Oda extends Salon {
     top(7.3, 'demlik');
     top(8.15, 'kese');
     top(8.75, 'kupa');
+    const steam = (a, h) => this._steam(bx + COUNTER.dx + a, back + COUNTER.dy - COUNTER.wid / 2, COUNTER.z + h, a);
+    steam(1.9, 5); steam(7.3, 15); steam(8.75, 5);
     top(9.3, 'saksi_kucuk');
     for (const s of stools) {
       this._thing('tabure', s.gx, s.gy);
@@ -953,7 +1354,10 @@ export class Oda extends Salon {
     for (const dx of [2.1, 5.0]) {
       this._cord(bx + dx, back + 4.2, 98, 150, { dx: 0.8, rgb: '62,62,62', w: 1 });
       this._thing('sarkit', bx + dx, back + 4.2, 98);
+      this._light(bx + dx, back + 4.2, 72, 24, '255,214,130', 1, 1, 0.6);
+      this._light(bx + dx, back + 4.6, COUNTER.z, 76, '255,190,110', 1, 0.62);
     }
+    this._light(cx + CAFE_W / 2, back + 1.2, 44, 90, '255,200,130', 0.7, 0.6);
     // Asılı bitki: yan duvara yakın, tezgâhın üstünde.
     this._cord(cx + 2.4, back + 3.6, 76, 130, { dx: 0, rgb: '168,138,112', w: 0.6 });
     this._thing('asili', cx + 2.4, back + 3.6, 76);
@@ -1029,6 +1433,7 @@ export class Oda extends Salon {
       if (p) this._sit(s, p, 0, 0.82, 'mola');
     }
     this._thing('masa', gx - CAFE_TABLE.w / 2, gy - CAFE_TABLE.len / 2, TABLE.z * CAFE_TABLE.k, CAFE_TABLE.k);
+    this._candle(gx, gy, TABLE.z * CAFE_TABLE.k);
     for (const s of seats.filter((q) => !q.far)) {
       this._backSeat(s, this.at.get(s), 3, 0.86, false, 'mola');
     }
@@ -1043,6 +1448,8 @@ export class Oda extends Salon {
     this._sleep(left); this._sleep(right);
     pouf(front);
     this._thing('sehpa', ux, uy + 2.5);
+    this._candle(ux, uy + 2.5, 15);
+    this._light(ux - 0.8, uy + 1.8, 8, 74, '255,178,120', 0.6, 0.55);
   }
 
   /** Zemin + duvarlar (A'nın paleti: krem duvar, beyaz üst kenar, sıcak parke). */
@@ -1098,7 +1505,11 @@ export class Oda extends Salon {
     poly([P(0, 0, 6), P(cx, 0, 6), P(cx, 0), P(0, 0)], '#C8864F', LINE);
     poly([P(cx, -N, 6), P(cx, 0, 6), P(cx, 0), P(cx, -N)], '#B07040', LINE);
     poly([P(cx, -N, 6), P(X, -N, 6), P(X, -N), P(cx, -N)], '#C8864F', LINE);
-    for (const y of lights) poly([P(0, y), P(0, y + 2.3), P(4.6, y + 3.6), P(4.6, y + 1.3)], 'rgba(255,240,180,0.34)');
+    // Güneş alçaldıkça leke uzar, gün boyunca yana kayar; gece soluk ay ışığı.
+    const { sun, patch, orbit, daytime } = this.amb;
+    const low = daytime ? 1 - Math.sin(Math.PI * orbit) : 0.5;
+    const reach = 3.2 + low * 2.8, slide = (orbit - 0.5) * -3.2;
+    for (const y of lights) poly([P(0, y), P(0, y + 2.3), P(reach, y + 2.3 + slide), P(reach, y + slide)], rgb(sun, patch));
   }
 
   /**

@@ -10,7 +10,7 @@ __pycache__/
 .github/salon-tools/
 
 # Salon geliştirme denemeleri — yayına girmesin (canlı salon: web.js, oda.js, salon.js,
-# katman.js, yuz.js, pomicon.js, strings.js, web.css, pomicon-bodies.json, esya/, karakter-sprites/)
+# ortam.js, paylas.js, katman.js, yuz.js, pomicon.js, strings.js, web.css, pomicon-bodies.json, esya/, karakter-sprites/)
 salon/index.html
 salon/oda.html
 salon/katman.html

@@ -121,3 +121,37 @@ body.salon-locked { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 500px) {
   .salon-frame { height: 86vh; }
 }
+
+/* Salon sayfası açılışı: H1 salonun başlığıdır, salon ilk ekranı doldurur, açıklama altta. */
+.salon-head .breadcrumb { margin: 0 0 0.35rem; font-size: 0.8rem; }
+.salon-head h1 { margin: 0; font-size: clamp(1.35rem, 1rem + 1.3vw, 2.1rem); line-height: 1.15; }
+.salon-name { display: flex; align-items: center; gap: 0.5rem; margin: 0.35rem 0 0; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+.salon-head:has(h1) { align-items: flex-end; margin-bottom: 0.6rem; }
+.salon-head:has(h1) > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.salon-head:has(h1) > div:first-child > :is(ol, h1) { flex-basis: 100%; }
+.salon-head:has(h1) .salon-name { margin: 0.2rem 0 0; }
+.salon-head:has(h1) .salon-stats { margin: 0.2rem 0 0; min-height: 0; }
+#salon.wrap:has(h1) { margin-top: clamp(0.75rem, 2vw, 1.5rem); }
+/* Başlık + nav kadar pay bırakıp ilk ekranın kalanını salona ver. */
+#salon:has(h1) .salon-frame { height: clamp(420px, calc(100svh - 200px), 920px); }
+.salon-about { padding-top: clamp(1rem, 3vw, 2rem); }
+.salon-about .lead { margin-top: 0.6rem; }
+
+/* Odak modu: ziyaretçinin seansı sürerken sohbet susar. */
+.salon.is-focus .salon-say, .salon.is-focus .salon-log { display: none !important; }
+.salon-focus { position: absolute; right: 10px; bottom: 60px; margin: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #FDFAF2; background: rgba(39, 34, 61, 0.82); pointer-events: none; }
+.salon-focus::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #2FB99B; vertical-align: 1px; }
+
+/* Kısa bildirim (davet, paylaşım). */
+.salon-toast { position: absolute; left: 50%; top: 12px; z-index: 3; transform: translateX(-50%); max-width: min(460px, calc(100% - 24px)); margin: 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #FDFAF2; color: var(--ink); font-size: 0.9rem; font-weight: 600; box-shadow: 3px 3px 0 var(--ink); text-align: center; }
+
+/* İndirme kartında QR: yalnız fareli geniş ekranda (telefondan okutulur). */
+.salon-cta-qr { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .salon-cta { max-width: 540px; display: grid; grid-template-columns: 1fr 112px; column-gap: 16px; align-items: start; }
+  .salon-cta > p, .salon-cta-links { grid-column: 1; }
+  .salon-cta-qr { display: flex; grid-column: 2; grid-row: 1 / span 2; flex-direction: column; align-items: center; gap: 4px; margin-top: 30px; font-size: 0.7rem; line-height: 1.2; text-align: center; color: var(--ink-soft); }
+  .salon-cta-qr svg { width: 104px; height: 104px; border: 2px solid var(--ink); border-radius: 8px; }
+  .salon-cta p { margin-right: 0; }
+}
+.salon .timer-dock .timer-upsell .salon-share { width: 100%; margin-top: 6px; justify-content: center; cursor: pointer; }

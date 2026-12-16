@@ -5,6 +5,7 @@
 
 const DRAFT_KEY = 'pomi-salon-draft';
 const POLL = 6000;
+const FRESH = 30000;           // bu kadar yeni mesaj uyuyan Pomi'yi doğrultur
 const RECENT = 10 * 60000;   // bu süreden yeni mesajın yazarı salonda değilse kafeye oturtulur
 
 export function createChat({ sb, session, lang, T, scene, people, onLogin, onVisitors }) {
@@ -82,6 +83,8 @@ export function createChat({ sb, session, lang, T, scene, people, onLogin, onVis
     for (const r of rows.slice().reverse()) {
       if (bubbled.has(r.id) || Date.now() - Date.parse(r.created_at) > RECENT) continue;
       const who = r.mine ? people().find((p) => p.me) : people().find((p) => p.user_id === r.key);
+      // Eski mesaj, uyuyanı kaldırmasın (ilk açılışta herkes bir anda doğrulmasın).
+      if (who && who.state === 'idle' && Date.now() - Date.parse(r.created_at) > FRESH) continue;
       if (who && scene().say(who.user_id, r.body)) bubbled.add(r.id);
     }
   }
@@ -103,7 +106,8 @@ export function createChat({ sb, session, lang, T, scene, people, onLogin, onVis
   function sample() {
     clearTimeout(sampleTimer);
     const next = () => {
-      const others = people().filter((p) => !p.me);
+      // Uyuyanlar temsilî balon açmaz: açsalar doğrulup kahve alır, sonra yeniden yatarlar.
+      const others = people().filter((p) => !p.me && p.state !== 'idle');
       const resting = others.filter((p) => p.state !== 'focus');
       const pool = resting.length >= 4 ? resting : others;
       if (!pool.length) return;
