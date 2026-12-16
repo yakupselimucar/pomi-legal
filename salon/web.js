@@ -1,13 +1,18 @@
 // Web Pomi Salonu — /online-kutuphane/, /study-together/, /estudar-junto/ canlı bölümü.
 //
+// Girişli ziyaretçinin web seansı salonda herkese görünür ve sıralamaya yazılır
+// (katilim.js); kafe sohbeti sohbet.js'tedir.
+//
 // Veri: girişsiz ziyaretçi 30 sn önbellekli `salon-web` Edge Function'ından, girişli
 // kullanıcı doğrudan `salon_web` RPC'sinden okur. Oturumsuz yanıtta takma ad ve
-// kullanıcı kimliği yoktur; gerçek kişiler rastgele adlarla gösterilir. Web sayacını başlatan ziyaretçinin Pomi'si YALNIZ kendi
+// kullanıcı kimliği yoktur; gerçek kişiler rastgele adlarla gösterilir. Girişsiz ziyaretçinin Pomi'si YALNIZ kendi
 // ekranında masaya oturur. supabase-js yalnız giriş gerektiğinde indirilir.
 
 import { Oda, loadOda } from './oda.js';
 import { loadKatman, ensureImages } from './katman.js';
 import { STRINGS } from './strings.js';
+import { createParticipation } from './katilim.js';
+import { createChat } from './sohbet.js';
 
 // Publishable anahtar uygulamadakiyle aynı; istemcide taşınması güvenlidir
 // (tablolar RLS ile kapalı, her şey RPC'den geçer).
@@ -25,6 +30,7 @@ const T = STRINGS[lang];
 let scene = null, chars = null, bodies = null;
 let sb = null, sbLoading = null;
 let session = null, rows = [], timer = null, loading = false, queued = false, onScreen = true;
+let part = null, chat = null;
 
 // ── sunucu ───────────────────────────────────────────────────────────────
 /** supabase-js'i ilk gerektiğinde indirir (girişsiz ziyaretçi hiç indirmez). */
@@ -41,7 +47,7 @@ function client() {
         showAuth();
         if (next && dialog.open) dialog.close();
         // Supabase geri çağrısının içinden yeni istek atmak kilitlenir; sıraya al.
-        setTimeout(refresh, 0);
+        setTimeout(() => { joinWeb(); refresh(); }, 0);
       });
       resolve(sb);
     };
@@ -189,13 +195,33 @@ function errorText(err) {
 const dialog = $('salon-dialog');
 const loginForm = $('login-form');
 
-function openLogin() {
+function openLogin(lead) {
+  $('salon-login-lead').textContent = lead || T.loginLead;
   if (!dialog.open) dialog.showModal();
 }
 
 function showAuth() {
   $('salon-login').textContent = session ? T.signOut : T.signIn;
   $('salon-alias').hidden = !!session;
+  // Seans sonu kartı çıkışta girişsiz metnine döner.
+  const upsell = $('timerUpsell')?.querySelector('p');
+  if (upsell) { upsell.dataset.anon ??= upsell.textContent; if (!session) upsell.textContent = upsell.dataset.anon; }
+  chat?.auth();
+}
+
+/** Girişte süren sayacı salona taşır ve bekleyen seansları yazar. */
+function joinWeb() {
+  if (!session) return;
+  part.resume();
+  if (window.pomiTimer?.state === 'focus') part.sync(window.pomiTimer);
+}
+
+// ── web seansı ───────────────────────────────────────────────────────────
+/** Sayacın altındaki durum satırı ve seans sonu kartı. */
+function notice(kind) {
+  const state = $('timerState'), text = $('timerUpsell')?.querySelector('p');
+  if ((kind === 'saved' || kind === 'notSaved') && text) text.textContent = T.web[kind];
+  if (state && kind !== 'saved') state.textContent = T.web[kind];
 }
 
 // ── indirme çağrısı ──────────────────────────────────────────────────────
@@ -210,7 +236,11 @@ function bindUi() {
   $('salon-fit').addEventListener('click', () => scene.fit());
   $('salon-find').addEventListener('click', () => scene.focusOn((localMe() ?? rows.map(toPerson).find((p) => p.me))?.user_id));
   $('salon-retry').addEventListener('click', () => { status(T.loading); refresh(); });
-  $('salon-login').addEventListener('click', () => (session ? sb.auth.signOut() : openLogin()));
+  $('salon-login').addEventListener('click', async () => {
+    if (!session) { openLogin(); return; }
+    await part.stop();
+    await sb.auth.signOut();
+  });
   $('login-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // arka plana tıklama
   $('salon-cta-close').addEventListener('click', () => showCta(false));
@@ -265,6 +295,8 @@ async function start() {
   }
   scene = new Oda(canvas, bodies, oda, chars, { onSelect: select, embedded: true, board: false, text: T.scene });
   scene.showNames = true;
+  part = createParticipation({ sb: () => sb, session: () => session, onNotice: notice, onChange: refresh });
+  chat = createChat({ sb: () => sb, session: () => session, lang, T, onLogin: () => openLogin(T.chat.loginLead) });
   bindUi();
   showAuth();
 
@@ -284,8 +316,13 @@ async function start() {
 
   document.addEventListener('pomi-timer', () => {
     if (window.pomiTimer?.state === 'focus') track('timer');
+    part.sync(window.pomiTimer);
     paint();
   });
+  document.addEventListener('pomi-done', (e) => part.finish(e.detail));
+  window.addEventListener('pagehide', () => part.leave(SB.url, SB.key));
+  // Sayfa kapanırsa süren seans kaybolur; kaydı olan ziyaretçi uyarılır.
+  window.addEventListener('beforeunload', (e) => { if (part.live() && window.pomiTimer?.state === 'focus') e.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); schedule(); });
   new IntersectionObserver(([entry]) => {
     const back = entry.isIntersecting && !onScreen;
@@ -294,6 +331,7 @@ async function start() {
     schedule();
   }).observe(root);
 
+  joinWeb();
   await refresh();
   schedule();
 }

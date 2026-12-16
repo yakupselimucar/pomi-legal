@@ -227,7 +227,7 @@
         </div>
         <div class="salon-actions">
           <button type="button" class="salon-btn" id="salon-find" hidden>Me encontrar</button>
-          <button type="button" class="salon-btn" id="salon-login">Entrar para ver os nomes reais</button>
+          <button type="button" class="salon-btn" id="salon-login">Entrar e aparecer no salão</button>
         </div>
       </div>
       <div class="salon-stage">
@@ -240,7 +240,7 @@
           <button type="button" class="salon-btn" id="salon-fit">Ajustar</button>
         </div>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
-          <p>Para que todos vejam você aqui, inicie a sessão no app Pomi.</p>
+          <p>Para cultivar seu jardim, usar salas e enfeitar seu Pomi, baixe o app Pomi.</p>
           <div class="salon-cta-links">
             <a class="salon-btn" href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">App Store</a>
             <a class="salon-btn" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Google Play</a>
@@ -301,13 +301,22 @@
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Pausa curta", "long": "Pausa longa", "start": "Iniciar", "pause": "Pausar", "resume": "Continuar", "ready": "Comece quando estiver pronto.", "focusRun": "Em foco", "shortRun": "Pausa curta", "longRun": "Pausa longa", "paused": "Pausado", "doneFocus": "Sessão concluída. Hora da pausa.", "doneBreak": "A pausa acabou. Pronto para a próxima sessão?", "notifyTitle": "Pomi", "notifyFocus": "25 minutos concluídos. Faça uma pausa curta.", "notifyBreak": "A pausa acabou, hora de focar.", "today": "sessões hoje", "notifyDenied": "O navegador bloqueou as notificações."}</script>
     <script src="/assets/timer.js" defer></script>
       </div>
+      <div class="salon-chat" id="salon-chat">
+        <div class="salon-chat-head"><h3>Chat do café</h3><span class="salon-chat-tag" id="salon-chat-tag">Chat de exemplo</span></div>
+        <ul id="salon-chat-list" aria-live="off"></ul>
+        <form id="salon-chat-form">
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Escreva algo…" aria-label="Escreva algo…" />
+          <button type="submit" class="salon-btn">Enviar</button>
+        </form>
+        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
+      </div>
       <p class="salon-note" id="salon-alias">Os nomes exibidos são aleatórios.</p>
-      <p class="salon-note">Inicie o <a href="#timer">timer</a> do salão e um Pomi simples se senta numa mesa por você (só você vê). Para aparecer no salão dos outros, usar salas e dar ao seu Pomi chapéu, fones ou estampa, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
+      <p class="salon-note">Entre e inicie o <a href="#timer">timer</a> do salão: sua sessão aparece para todos e conta no ranking. Sem login, só você vê o seu Pomi. Para o jardim, as salas e chapéus, fones e estampas, baixe o app: <a href="https://apps.apple.com/br/app/id6784132034?l=pt-BR" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;hl=pt_BR&amp;gl=BR&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dpt" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">O salão ao vivo precisa de JavaScript.</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
         <div class="dialog-head"><h2 id="login-title">Entrar</h2><button type="button" class="salon-btn" id="login-close">Fechar</button></div>
         <form id="login-form">
-          <p class="hint">Entre com sua conta Pomi para ver os nomes reais de quem está no salão.</p>
+          <p class="hint" id="salon-login-lead">Entre para que suas sessões na web apareçam no salão e contem no ranking, e veja os nomes reais.</p>
           <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com o Google</span></button>
           <p class="or">ou com e-mail</p>
           <input id="login-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required />
@@ -343,7 +352,7 @@
 
 <h2 id="salao">Estudando sem companhia? O Salão Pomi</h2>
 <p>Se você não tem quem convidar, entre no <strong>salão de estudos</strong>. O Salão de Estudos do app mostra nas mesas os Pomis de quem está trabalhando agora (até 100); você vê quem está em foco e quem está em pausa, e cada um continua no próprio timer. É gratuito.</p>
-<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais; sem login, aparecem nomes aleatórios no lugar dos apelidos. Quando você inicia o timer aqui, seu Pomi se senta, mas só você vê; para aparecer no salão dos outros, inicie a sessão no app.</p>
+<p>Você pode ver o mesmo salão ao vivo <a href="#salon">no topo desta página</a>: as pessoas são reais; sem login, aparecem nomes aleatórios no lugar dos apelidos. Entre e inicie o timer do salão: sua sessão aparece para todos, conta no ranking quando termina e você pode participar do chat do café; sem login, só você vê o seu Pomi. Moedas e jardim crescem com as sessões iniciadas no app.</p>
 
 <h2 id="compare">Formas de estudar junto online, comparadas</h2>
 <div class="table-wrap"><table>
@@ -368,7 +377,7 @@
 </ul>
 
 <h2 id="desktop">Dá para estudar junto pelo computador?</h2>
-<p>As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o <a href="../timer-pomodoro/">timer Pomodoro online</a> deste site, mas o timer web não entra em uma sala nem salva as suas sessões. Para aparecer na sala com os seus amigos, abra o Pomi no celular e continue trabalhando no computador.</p>
+<p>As salas do Pomi funcionam no app para iPhone e Android. No computador, você pode usar o <a href="../timer-pomodoro/">timer Pomodoro online</a> deste site, mas o timer web não entra em uma sala. Se você entrar na sua conta, a sessão aparece no salão e conta no ranking; o jardim e as moedas ficam no app. Para aparecer na sala com os seus amigos, abra o Pomi no celular e continue trabalhando no computador.</p>
 
 <h2 id="faq">Perguntas frequentes</h2>
 <div class="faq">

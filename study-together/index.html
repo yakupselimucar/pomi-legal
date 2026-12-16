@@ -219,7 +219,7 @@
         </div>
         <div class="salon-actions">
           <button type="button" class="salon-btn" id="salon-find" hidden>Find me</button>
-          <button type="button" class="salon-btn" id="salon-login">Sign in to see real names</button>
+          <button type="button" class="salon-btn" id="salon-login">Sign in and join the hall</button>
         </div>
       </div>
       <div class="salon-stage">
@@ -232,7 +232,7 @@
           <button type="button" class="salon-btn" id="salon-fit">Fit</button>
         </div>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
-          <p>To be seen by everyone here, start your session in the Pomi app.</p>
+          <p>To grow your garden, use rooms and dress up your Pomi, get the Pomi app.</p>
           <div class="salon-cta-links">
             <a class="salon-btn" href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">App Store</a>
             <a class="salon-btn" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Den" data-store="android" rel="noopener">Google Play</a>
@@ -293,13 +293,22 @@
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Short break", "long": "Long break", "start": "Start", "pause": "Pause", "resume": "Resume", "ready": "Start when you are ready.", "focusRun": "Focusing", "shortRun": "Short break", "longRun": "Long break", "paused": "Paused", "doneFocus": "Session complete. Time for a break.", "doneBreak": "Break is over. Ready for the next session?", "notifyTitle": "Pomi", "notifyFocus": "25 minutes done. Take a short break.", "notifyBreak": "Break is over, time to focus.", "today": "sessions today", "notifyDenied": "Your browser blocked notifications."}</script>
     <script src="/assets/timer.js" defer></script>
       </div>
+      <div class="salon-chat" id="salon-chat">
+        <div class="salon-chat-head"><h3>Café chat</h3><span class="salon-chat-tag" id="salon-chat-tag">Sample chat</span></div>
+        <ul id="salon-chat-list" aria-live="off"></ul>
+        <form id="salon-chat-form">
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Write something…" aria-label="Write something…" />
+          <button type="submit" class="salon-btn">Send</button>
+        </form>
+        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
+      </div>
       <p class="salon-note" id="salon-alias">The names shown are random.</p>
-      <p class="salon-note">Start the <a href="#timer">timer</a> in the hall and a plain Pomi sits down at a desk for you (only you can see it). To appear in other people's halls, use rooms, and give your Pomi a hat, headphones or a pattern, get the app: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Den" data-store="android" rel="noopener">Android</a></p>
+      <p class="salon-note">Sign in and start the <a href="#timer">timer</a> in the hall: your session shows in everyone's hall and counts on the leaderboard. Signed out, only you see your Pomi. For your garden, rooms, and hats, headphones and patterns, get the app: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Den" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">The live study hall needs JavaScript.</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
         <div class="dialog-head"><h2 id="login-title">Sign in</h2><button type="button" class="salon-btn" id="login-close">Close</button></div>
         <form id="login-form">
-          <p class="hint">Sign in with your Pomi account to see the real names of people in the hall.</p>
+          <p class="hint" id="salon-login-lead">Sign in so your web sessions show to everyone in the hall and count on the leaderboard, and see real names.</p>
           <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
           <p class="or">or with email</p>
           <input id="login-email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required />
@@ -335,7 +344,7 @@
 
 <h2 id="study-hall">Studying on your own? The Pomi Study Hall</h2>
 <p>If you have nobody to invite, walk into the <strong>study hall</strong>. The Study Hall in the app shows the Pomis of people working right now at shared desks (up to 100 of them); you can see who is focusing and who is on a break, and everyone still runs their own timer. It is free.</p>
-<p>You can watch the same hall live <a href="#salon">at the top of this page</a>: the people are real; unless you sign in you see random names instead of their nicknames. When you start the timer here your Pomi sits down, but only you can see it; to appear in other people's halls, start the session in the app.</p>
+<p>You can watch the same hall live <a href="#salon">at the top of this page</a>: the people are real; unless you sign in you see random names instead of their nicknames. Sign in and start the timer in the hall and your session shows in everyone's hall, counts on the leaderboard when it ends, and you can join the café chat; signed out, only you see your Pomi. Coins and the garden grow with sessions started in the app.</p>
 
 <h2 id="compare">Ways to study together online, compared</h2>
 <div class="table-wrap"><table>
@@ -360,7 +369,7 @@
 </ul>
 
 <h2 id="desktop">Can I study together from my computer?</h2>
-<p>Pomi rooms run in the iPhone and Android app. At your computer you can use the <a href="../pomodoro-timer/">online Pomodoro timer</a> on this site, but the web timer does not join a room or save your sessions. To appear in the room with your friends, open Pomi on your phone and keep working on your computer.</p>
+<p>Pomi rooms run in the iPhone and Android app. At your computer you can use the <a href="../pomodoro-timer/">online Pomodoro timer</a> on this site, but the web timer does not join a room. If you sign in, your session shows in the study hall and counts on the leaderboard; the garden and coins stay in the app. To appear in the room with your friends, open Pomi on your phone and keep working on your computer.</p>
 
 <h2 id="faq">Frequently asked questions</h2>
 <div class="faq">

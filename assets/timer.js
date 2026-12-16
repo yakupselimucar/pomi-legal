@@ -61,6 +61,7 @@
   let endAt = 0;
   let remaining = settings.focus * 60000;
   let tickId = 0;
+  let session = null;   // süren/duraklayan odak seansı: { id, minutes }
 
   /* ── Görünüm ── */
   const fmt = ms => {
@@ -73,7 +74,11 @@
   function announce() {
     const state = running ? (mode === 'focus' ? 'focus' : 'break')
       : remaining < duration(mode) ? 'paused' : 'none';
-    window.pomiTimer = { state, endsAt: running ? endAt : null };
+    window.pomiTimer = {
+      state, mode, endsAt: running ? endAt : null,
+      remaining: running ? endAt - Date.now() : remaining,
+      id: session?.id ?? null, minutes: session?.minutes ?? null
+    };
     document.dispatchEvent(new CustomEvent('pomi-timer'));
   }
 
@@ -112,6 +117,7 @@
     if (running) return;
     running = true;
     endAt = Date.now() + remaining;
+    if (mode === 'focus' && !session && window.crypto?.randomUUID) session = { id: crypto.randomUUID(), minutes: settings.focus };
     clearInterval(tickId);
     tickId = setInterval(tick, 250);
     toggleBtn.textContent = T.pause || 'Pause';
@@ -137,6 +143,7 @@
   function setMode(next, keepState) {
     running = false;
     clearInterval(tickId);
+    session = null;
     mode = next;
     remaining = duration(mode);
     renderMode();
@@ -154,7 +161,9 @@
 
   function finish() {
     const wasFocus = mode === 'focus';
-    const minutes = settings.focus;
+    const minutes = session?.minutes ?? settings.focus;
+    /* Web salonu girişli ziyaretçinin seansını kaydeder (salon/katilim.js). */
+    if (wasFocus && session) document.dispatchEvent(new CustomEvent('pomi-done', { detail: { ...session, endedAt: Math.min(endAt, Date.now()) } }));
     if (wasFocus) { completed += 1; saveCount(); renderGarden(); }
     if (settings.chime) chime();
     if (settings.notify) notify(wasFocus ? T.notifyFocus : T.notifyBreak);
@@ -263,7 +272,7 @@
       inputs[k].value = v;
       settings[k] = v;
       save();
-      if (!running && k === mode) { remaining = duration(mode); render(); }
+      if (!running && k === mode) { session = null; remaining = duration(mode); render(); announce(); }
     });
   });
   inputs.noise.addEventListener('change', () => { settings.noise = inputs.noise.value; save(); syncNoise(); });

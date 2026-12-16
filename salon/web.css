@@ -86,3 +86,20 @@
   .salon-frame { height: 82vh; }
   .salon .timer-dock .timer-clock { font-size: 2.2rem; }
 }
+
+/* Kafe sohbeti: salonun (ve telefonda sayacın) altında. */
+.salon-chat { margin-top: 10px; padding: 12px; border: 2px solid var(--ink); border-radius: 16px; background: #FDFAF2; box-shadow: 3px 3px 0 var(--ink); }
+.salon-chat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.salon-chat-head h3 { margin: 0; font-size: 1.05rem; }
+.salon-chat-tag { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1.5px dashed var(--ink); background: #FFF1C2; color: var(--ink); }
+.salon-chat ul { list-style: none; margin: 8px 0; padding: 0; height: 180px; overflow-y: auto; overscroll-behavior: contain; }
+.salon-chat li { margin: 0 0 6px; padding: 5px 10px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
+.salon-chat li b { margin-right: 6px; font-size: 0.8rem; color: #1E7C66; }
+.salon-chat li.mine { margin-left: auto; background: #E4F6F0; }
+.salon-chat li.empty { border: 0; background: none; color: var(--ink-soft); }
+.salon-chat li[tabindex] { cursor: pointer; }
+.salon-chat li div { display: flex; gap: 6px; margin-top: 4px; }
+.salon .salon-chat li button { padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8rem; }
+.salon-chat form { display: flex; gap: 8px; }
+.salon-chat input { flex: 1; min-width: 0; font: 500 16px 'DM Sans', system-ui, sans-serif; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
+.salon-chat-hint { margin: 6px 0 0; font-size: 0.8rem; color: var(--ink-soft); }

@@ -645,16 +645,44 @@ export class Oda extends Salon {
         this._drawZzz(ctx, sx, sy, this._t, seed);
       }
     }
+    const far = [];
     for (const l of this._labels) {
       const strong = l.person.me || this.hover?.person === l.person || this.selected?.person === l.person;
       if (l.person.state === 'done' && cam.z >= 1.6) this._drawSparkle(ctx, l.sx, l.sy, this._t);
       l.tag = strong || (this.showNames && cam.z >= 2.1);
-      if (!l.tag) continue;
+      if (!l.tag) { if (this.showNames) far.push(l); continue; }
       const left = l.person.state === 'focus' && l.person.ends_at
         ? `${Math.max(0, Math.ceil((Date.parse(l.person.ends_at) - Date.now()) / 60000))} ${this.text.min}` : null;
       this._drawTag(ctx, l.sx, l.sy - 2, l.person, strong || cam.z >= 3 ? left : null, strong);
     }
+    this._farNames(far);
     this._bubbles();
+  }
+
+  /** Uzak bakışta adlar: küçük etiket; çakışırsa bir iki basamak yukarı kayar, yer yoksa atlanır. */
+  _farNames(labels) {
+    if (!labels.length) return;
+    const { ctx } = this;
+    ctx.save();
+    ctx.font = '600 9.5px "DM Sans", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const placed = this._labels.filter((l) => l.tag).map((l) => ({ x0: l.sx - 34, x1: l.sx + 34, y0: l.sy - 22, y1: l.sy }));
+    for (const l of [...labels].sort((a, b) => b.sy - a.sy)) {
+      if (l.sx < 0 || l.sx > this.w || l.sy < 0 || l.sy > this.h + 20) continue;
+      const w = ctx.measureText(l.person.username).width + 7;
+      for (const dy of [0, -12.5, -25]) {
+        const box = { x0: l.sx - w / 2, x1: l.sx + w / 2, y0: l.sy - 11 + dy, y1: l.sy + 1 + dy };
+        if (placed.some((r) => box.x0 < r.x1 && box.x1 > r.x0 && box.y0 < r.y1 && box.y1 > r.y0)) continue;
+        placed.push(box);
+        ctx.fillStyle = 'rgba(39,34,61,0.82)';
+        ctx.beginPath(); ctx.roundRect(box.x0, box.y0, w, 12, 4); ctx.fill();
+        ctx.fillStyle = '#FFFDF6';
+        ctx.fillText(l.person.username, l.sx, box.y0 + 6.5);
+        break;
+      }
+    }
+    ctx.restore();
   }
 
   /** Konuşma balonları, ekran uzayında; en yeni mesaj en üstte çizilir. */

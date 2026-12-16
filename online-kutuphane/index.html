@@ -227,7 +227,7 @@
         </div>
         <div class="salon-actions">
           <button type="button" class="salon-btn" id="salon-find" hidden>Beni bul</button>
-          <button type="button" class="salon-btn" id="salon-login">Giriş yap, gerçek adları gör</button>
+          <button type="button" class="salon-btn" id="salon-login">Giriş yap, salonda görün</button>
         </div>
       </div>
       <div class="salon-stage">
@@ -240,7 +240,7 @@
           <button type="button" class="salon-btn" id="salon-fit">Sığdır</button>
         </div>
         <div class="salon-cta" id="salon-cta" role="status" hidden>
-          <p>Burada herkesin seni görmesi için seansı Pomi uygulamasından başlat.</p>
+          <p>Bahçeni büyütmek, odalar ve Pomi'ni süslemek için Pomi uygulamasını indir.</p>
           <div class="salon-cta-links">
             <a class="salon-btn" href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">App Store</a>
             <a class="salon-btn" href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dtr" data-store="android" rel="noopener">Google Play</a>
@@ -301,13 +301,22 @@
       <script type="application/json" id="timerText">{"focus": "Pomodoro", "short": "Kısa mola", "long": "Uzun mola", "start": "Başlat", "pause": "Duraklat", "resume": "Devam et", "ready": "Hazır olduğunda başlat.", "focusRun": "Odak sürüyor", "shortRun": "Kısa mola", "longRun": "Uzun mola", "paused": "Duraklatıldı", "doneFocus": "Seans tamamlandı. Mola zamanı.", "doneBreak": "Mola bitti. Yeni seansa hazır mısın?", "notifyTitle": "Pomi", "notifyFocus": "25 dakika tamam. Biraz mola ver.", "notifyBreak": "Mola bitti, odak zamanı.", "today": "seans bugün", "notifyDenied": "Tarayıcı bildirimlere izin vermedi."}</script>
     <script src="/assets/timer.js" defer></script>
       </div>
+      <div class="salon-chat" id="salon-chat">
+        <div class="salon-chat-head"><h3>Kafe sohbeti</h3><span class="salon-chat-tag" id="salon-chat-tag">Örnek sohbet</span></div>
+        <ul id="salon-chat-list" aria-live="off"></ul>
+        <form id="salon-chat-form">
+          <input id="salon-chat-input" maxlength="140" autocomplete="off" placeholder="Bir şey yaz…" aria-label="Bir şey yaz…" />
+          <button type="submit" class="salon-btn">Gönder</button>
+        </form>
+        <p class="salon-chat-hint" id="salon-chat-hint" role="status"></p>
+      </div>
       <p class="salon-note" id="salon-alias">Görünen adlar rastgeledir.</p>
-      <p class="salon-note">Salondaki <a href="#timer">sayacı</a> başlatınca düz Pomi'n masaya oturur (yalnız sen görürsün). Başkalarının salonunda görünmek, odalar ve Pomi'ne şapka, kulaklık, desen için uygulamayı indir: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dtr" data-store="android" rel="noopener">Android</a></p>
+      <p class="salon-note">Giriş yapıp salondaki <a href="#timer">sayacı</a> başlatırsan seansın herkesin salonunda görünür ve sıralamaya yazılır; giriş yapmadan Pomi'ni yalnız sen görürsün. Bahçe, odalar ve Pomi'ne şapka, kulaklık, desen için uygulamayı indir: <a href="https://apps.apple.com/tr/app/id6784132034" data-store="ios" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&amp;referrer=utm_source%3Dpomifocus%26utm_medium%3Dweb_salon%26utm_campaign%3Dtr" data-store="android" rel="noopener">Android</a></p>
       <noscript><p class="salon-note">Canlı salon için JavaScript gerekir.</p></noscript>
       <dialog class="salon-dialog" id="salon-dialog" aria-labelledby="login-title">
         <div class="dialog-head"><h2 id="login-title">Giriş yap</h2><button type="button" class="salon-btn" id="login-close">Kapat</button></div>
         <form id="login-form">
-          <p class="hint">Salondakilerin gerçek adlarını görmek için Pomi hesabınla giriş yap.</p>
+          <p class="hint" id="salon-login-lead">Giriş yap: web’deki seansların salonda herkese görünsün, sıralamaya yazılsın ve gerçek adları gör.</p>
           <button type="button" class="google" id="login-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google ile devam et</span></button>
           <p class="or">ya da e-posta ile</p>
           <input id="login-email" type="email" autocomplete="email" placeholder="E-posta" aria-label="E-posta" required />
@@ -343,7 +352,7 @@
 
 <h2 id="calisma-salonu">Yalnız mı çalışıyorsun? Pomi Salonu</h2>
 <p>Davet edecek kimsen yoksa <strong>salona</strong> gir. Uygulamadaki Çalışma Salonu o anda Pomi'de çalışanların Pomi'lerini masalarda gösterir (en fazla 100 kişi); kimin odakta, kimin molada olduğunu görürsün, herkes yine kendi sayacıyla çalışır. Ücretsizdir.</p>
-<p>Aynı salonu <a href="#salon">bu sayfanın başında</a> canlı izleyebilirsin: kişiler gerçektir; giriş yapmadan gerçek takma adlar yerine rastgele adlar görünür. Buradaki sayacı başlattığında Pomi'n masaya oturur ama bunu yalnız sen görürsün; başkalarının salonunda görünmek için seansı uygulamada başlatman gerekir. Sayaç, bahçe ve harita dahil uygulamanın tamamını <a href="../blog/pomi-nasil-kullanilir.html">Pomi nasıl kullanılır</a> rehberinde anlattık.</p>
+<p>Aynı salonu <a href="#salon">bu sayfanın başında</a> canlı izleyebilirsin: kişiler gerçektir; giriş yapmadan gerçek takma adlar yerine rastgele adlar görünür. Giriş yapıp salondaki sayacı başlattığında seansın herkesin salonunda görünür, bitince sıralamaya yazılır ve kafe sohbetine katılabilirsin; giriş yapmadan Pomi'ni yalnız sen görürsün. Coin ve bahçe uygulamada başlatılan seanslarla büyür. Sayaç, bahçe ve harita dahil uygulamanın tamamını <a href="../blog/pomi-nasil-kullanilir.html">Pomi nasıl kullanılır</a> rehberinde anlattık.</p>
 
 <h2 id="karsilastirma">Online ders çalışma yöntemleri karşılaştırması</h2>
 <div class="table-wrap"><table>
@@ -368,7 +377,7 @@
 </ul>
 
 <h2 id="bilgisayar">Bilgisayardan da birlikte çalışabilir miyim?</h2>
-<p>Pomi odaları iPhone ve Android uygulamasında çalışır. Bilgisayar başındaysan bu sayfadaki <a href="../pomodoro-sayaci/">online Pomodoro sayacını</a> kullanabilirsin; ancak web sayacı odaya bağlanmaz, seanslarını kaydetmez; salonda Pomi'ni yalnız senin ekranında oturtur. Arkadaşlarınla aynı odada görünmek için telefonda Pomi'yi aç, çalışmayı bilgisayarda sürdür.</p>
+<p>Pomi odaları iPhone ve Android uygulamasında çalışır. Bilgisayar başındaysan bu sayfadaki <a href="../pomodoro-sayaci/">online Pomodoro sayacını</a> kullanabilirsin; ancak web sayacı odaya bağlanmaz. Giriş yaparsan seansın salonda görünür ve sıralamaya yazılır; bahçe ve coin uygulamadadır. Arkadaşlarınla aynı odada görünmek için telefonda Pomi'yi aç, çalışmayı bilgisayarda sürdür.</p>
 
 <h2 id="faq">Sık sorulan sorular</h2>
 <div class="faq">
