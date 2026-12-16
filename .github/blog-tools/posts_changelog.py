@@ -133,7 +133,7 @@ POSTS.append(dict(
 <li>O mapa ganhou ligas de outros países. A liga do Brasil continua com os 27 estados.</li>
 </ul>
 <h2 id="atualizar">Como atualizar</h2>
-<p>É só atualizar o Pomi na <a href="@@IOS@@">App Store</a> ou no <a href="@@ANDROID@@">Google Play</a>.</p>""",
+<p>É só atualizar o Pomi na <a href="@@IOS@@">App Store</a> ou no <a href="@@ANDROID@@">Google Play</a>.</p>""".replace("@@IOS@@", "https://apps.apple.com/br/app/id6784132034?l=pt-BR").replace("@@ANDROID@@", "https://play.google.com/store/apps/details?id=com.yakupselimucar.pomi&hl=pt_BR&gl=BR"),
   faq=[
     ("O Salão de Estudos é pago?", "Não. Ele é gratuito e é o cenário de foco padrão no Pomi 1.6.0."),
     ("No salão, todo mundo usa o mesmo timer?", "Não. Cada pessoa usa o próprio timer; o salão só mostra quem está focando ou em pausa."),
