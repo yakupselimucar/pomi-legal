@@ -573,7 +573,7 @@ def feed(all_posts):
 </rss>
 """
 
-STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23"), ("about.html", "2026-12-09"), ("support.html", "2026-10-22"), ("privacy.html", "2026-10-22"), ("terms.html", "2026-10-22")]
+STATIC_PAGES = [("", "2026-10-23"), ("en/", "2026-10-23"), ("pt/", "2026-10-23"), ("about.html", "2026-12-09"), ("support.html", "2026-10-22"), ("privacy.html", "2026-10-22"), ("terms.html", "2026-10-22"), ("aydinlatma.html", "2026-12-19")]
 # Elle yazılmış, dizine açık hukuki sayfalar (noindex olanlar bilerek yok: indir, oda, dogrula, sifre, arkadas)
 STATIC_PAGES += [("pt/privacidade.html", "2026-11-03"), ("pt/termos.html", "2026-11-03"), ("pt/pais.html", "2026-11-03")]
 STATIC_PAGES += [(f"{l}/{n}.html", "2026-11-26") for l in ("de", "id", "sq", "es", "fr", "ar") for n in ("privacy", "terms")]

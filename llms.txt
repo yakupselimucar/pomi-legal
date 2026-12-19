@@ -125,3 +125,4 @@ Guides written by the Pomi developer: 19 Turkish, 15 English and 15 Brazilian Po
 - [Privacy Policy](https://pomifocus.com/privacy.html)
 - [Política de Privacidade (LGPD, pt-BR)](https://pomifocus.com/pt/privacidade.html)
 - [Terms of Use](https://pomifocus.com/terms.html)
+- [KVKK Aydınlatma Metni (Türkçe)](https://pomifocus.com/aydinlatma.html)
